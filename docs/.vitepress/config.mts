@@ -1,0 +1,88 @@
+import { defineConfig } from "vitepress";
+
+export default defineConfig({
+  title: "LabourLens Docs",
+  description: "Documentation for LabourLens Operators, Editorial Managers, Developers, and API Consumers",
+  cleanUrls: true,
+  lastUpdated: true,
+
+  themeConfig: {
+    search: { provider: "local" },
+    socialLinks: [
+      { icon: "github", link: "https://github.com/lavatti/AIHOT" },
+    ],
+  },
+
+  locales: {
+    root: {
+      label: "English",
+      lang: "en",
+      themeConfig: {
+        nav: [
+          { text: "User Guide", link: "/guide/overview" },
+          { text: "Editorial & LinkedIn", link: "/editorial/workflow" },
+          { text: "Operators", link: "/operators/admin-msp" },
+          { text: "Developers", link: "/developers/data-api" },
+          { text: "Roadmap", link: "/guide/roadmap" },
+        ],
+        sidebar: {
+          "/guide/": [
+            {
+              text: "User Guide & Methodology",
+              items: [
+                { text: "Overview", link: "/guide/overview" },
+                { text: "Market Indices", link: "/guide/indices" },
+                { text: "Country Intelligence", link: "/guide/countries" },
+                { text: "Research Reports", link: "/guide/research-reports" },
+                { text: "Product Roadmap", link: "/guide/roadmap" },
+              ],
+            },
+          ],
+          "/editorial/": [
+            {
+              text: "Content & LinkedIn Managers",
+              items: [
+                { text: "Editorial Workflow", link: "/editorial/workflow" },
+                { text: "Research Reports Publishing", link: "/editorial/research-publishing" },
+                { text: "LinkedIn Share Kit", link: "/editorial/linkedin-share-kit" },
+              ],
+            },
+          ],
+          "/operators/": [
+            {
+              text: "Platform Operators",
+              items: [
+                { text: "Admin MSP Overview", link: "/operators/admin-msp" },
+                { text: "Data API Administration", link: "/operators/data-api-admin" },
+                { text: "Admin MCP & Agent Guide", link: "/operators/admin-mcp" },
+                { text: "Portainer & Deployment", link: "/operators/deployment" },
+              ],
+            },
+          ],
+          "/developers/": [
+            {
+              text: "Developers & API Consumers",
+              items: [
+                { text: "Data API Reference", link: "/developers/data-api" },
+                { text: "Module Development", link: "/developers/module-development" },
+                { text: "Local Testing & Gates", link: "/developers/local-testing" },
+                { text: "Upstream Sync Workflow", link: "/developers/upstream-sync" },
+              ],
+            },
+          ],
+        },
+      },
+    },
+    ru: {
+      label: "Русский",
+      lang: "ru",
+      link: "/ru/",
+      themeConfig: {
+        nav: [
+          { text: "Главная", link: "/ru/" },
+          { text: "English", link: "/" },
+        ],
+      },
+    },
+  },
+});
