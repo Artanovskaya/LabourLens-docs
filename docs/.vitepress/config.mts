@@ -1,4 +1,19 @@
+import { execSync } from "node:child_process";
 import { defineConfig } from "vitepress";
+
+function resolveBuildStamp(): string {
+  const cfSha = process.env.CF_PAGES_COMMIT_SHA?.trim();
+  let sha = cfSha ? cfSha.slice(0, 7) : "dev";
+  if (!cfSha) {
+    try {
+      sha = execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+    } catch {
+      sha = "dev";
+    }
+  }
+  const utc = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  return `Build: ${sha} · ${utc}`;
+}
 
 export default defineConfig({
   title: "LabourLens Docs",
@@ -8,6 +23,10 @@ export default defineConfig({
 
   themeConfig: {
     search: { provider: "local" },
+    footer: {
+      message: "LabourLens by Artanovskaya",
+      copyright: resolveBuildStamp(),
+    },
   },
 
   vite: {
