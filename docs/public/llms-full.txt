@@ -1,0 +1,21 @@
+# LabourLens — Full LLM Context
+
+> Real-time global labour-market intelligence platform built on AIHOT.
+> Live app: https://career.artanovskaya.com/
+> Docs portal: https://labourlens.pages.dev/
+
+## Core Modules
+- `research-reports`: Grounded weekly reports with `[C#]` citations, KPIs, deterministic fallback, 1200x630 OG cards, and LinkedIn Share Kit (`/reports`).
+- `labor-indices`: 4 rolling 0–100 Media Signal Indices (*Hiring Momentum*, *Layoff Pressure*, *Remote & RTO Friction*, *AI & Skills Shift*) (`/indices`).
+- `country-intelligence`: Country-level labour-market dossiers and signal counts (`/countries`).
+- `industry-intelligence`: Sector-level hiring, layoff, and compensation signal dashboards (`/industries`).
+- `data-api`: B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas (`/developers`).
+
+## Source Governance (Two-Stage Funnel)
+1. **Stage 1 — Community Candidates (`labourlens.pages.dev`):** candidates are scored against `/guide/source-rubric` (100-point rubric: Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10).
+2. **Stage 2 — Admin Approval (`/admin/approvals`):** approved candidates enter via Admin MCP `sources.create` with normalized `feedUrl` duplicate check and evidence card (sample headlines, score, `tier`, `participation_mode`, rationale).
+3. **30-Day Pruning:** sources with 0% selected items or persistent noise are flagged for demotion/disabling in `/admin/sources`.
+
+## Authentication Policy
+- Do not build custom user auth/passwords. Future community/personal sign-in uses the existing `logto.io` (OIDC) provider.
+- Public `/feedback` stays open with built-in HMAC rate limits, bans, and LLM spam guards.

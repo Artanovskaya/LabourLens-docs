@@ -1,0 +1,22 @@
+# LabourLens Documentation
+
+> Real-time global labour-market intelligence: curated sources, market indices, country/industry dossiers, grounded weekly research reports, and B2B Data API.
+
+- Live app: https://career.artanovskaya.com/
+- Docs portal: https://labourlens.pages.dev/
+
+## Key Pages
+- [Overview](/guide/overview)
+- [Product Roadmap](/guide/roadmap)
+- [Source Intake Rubric](/guide/source-rubric)
+- [Market Indices Methodology](/guide/indices)
+- [Country Intelligence](/guide/countries)
+- [Research Reports](/guide/research-reports)
+- [Data API](/developers/data-api)
+- [Module Development](/developers/module-development)
+- [Admin MSP](/operators/admin-msp)
+- [Admin MCP](/operators/admin-mcp)
+- [Data API Admin](/operators/data-api-admin)
+- [Deployment](/operators/deployment)
+- [LinkedIn Share Kit](/editorial/linkedin-share-kit)
+- [Research Publishing](/editorial/research-publishing)
