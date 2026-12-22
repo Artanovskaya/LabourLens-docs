@@ -105,9 +105,27 @@ export default defineConfig({
       link: "/ru/",
       themeConfig: {
         nav: [
-          { text: "Главная", link: "/ru/" },
+          { text: "Обзор", link: "/ru/guide/overview" },
+          { text: "Roadmap", link: "/ru/guide/roadmap" },
+          { text: "Публикации", link: "/ru/editorial/research-publishing" },
+          { text: "Операторам", link: "/ru/operators/admin-msp" },
+          { text: "Data API", link: "/ru/developers/data-api" },
           { text: "English", link: "/" },
         ],
+        sidebar: {
+          "/ru/": [
+            {
+              text: "Документация (RU)",
+              items: [
+                { text: "Обзор LabourLens", link: "/ru/guide/overview" },
+                { text: "Дорожная карта", link: "/ru/guide/roadmap" },
+                { text: "Research Reports и LinkedIn", link: "/ru/editorial/research-publishing" },
+                { text: "Admin MSP (Операторам)", link: "/ru/operators/admin-msp" },
+                { text: "Справочник Data API", link: "/ru/developers/data-api" },
+              ],
+            },
+          ],
+        },
       },
     },
   },

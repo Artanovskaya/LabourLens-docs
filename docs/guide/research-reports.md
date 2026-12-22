@@ -1,5 +1,14 @@
-# Research Reports
+# Research Reports Methodology
 
-Weekly evidence-backed synthesis reports with `[C#]` citations, deterministic fallback, and LinkedIn Share Kit (`/reports`).
+**Research Reports** (`/reports`, `/en/reports`) combine Market Indices, Country Intelligence, and curated publications into weekly, LinkedIn-ready briefs.
 
-> Detailed methodology and limitations will be expanded in Package 2.
+---
+
+## Grounding & Citation Verification
+
+1. **Deterministic Evidence Window:** Collects the latest index values, top country cohorts, and up to 25 non-suppressed, public (`selected OR eligible`) publications.
+2. **SHA-256 `inputs_hash`:** Guarantees reproducible evidence snapshots.
+3. **Strict `[C#]` Citation Validation:**
+   - Reports work **100% deterministically** even when LLM calls are disabled (`generation_mode: "deterministic"`).
+   - When LLM narrative enhancement is enabled (`llm_grounded`), every `[C#]` token is validated against `research_report_citations`. Any uncited takeaway or unknown citation key triggers automatic fallback to the deterministic baseline (`llm_fallback`).
+4. **Human Publication Gate:** Scheduled jobs only create private `draft` reports; public visibility requires human publication in `/admin/research-reports` or L2 approval in `/admin/approvals`.
