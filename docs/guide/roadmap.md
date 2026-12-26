@@ -21,7 +21,7 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 ### Wave 0 — Reliability, i18n Gate, `/hot` & Feedback Safety *(1.5–2 days)*
 - **Epic 0.1 — Systemic i18n Root-Cause Fix & CJK-Zero API Gate:** scan and enforce zero hardcoded Chinese literals across all reader-facing backend/API error messages and responses.
 - **Epic 0.2 — Fix `/changelog` & Release History:** align `site/changelog.json` and `changelog.tsx` on language-neutral `kind` keys and populate real LabourLens releases.
-- **Epic 0.3 — Feedback Hardening:** keep `/feedback` open with **Cloudflare Turnstile**, tag `source-nomination` submissions, and reserve user sign-in for existing **`logto.io` (OIDC)**.
+- **Epic 0.3 — Feedback Protection Decision:** keep `/feedback` open using built-in HMAC rate-limit, bans, and LLM spam checks (no Turnstile bloat); integrate existing **`logto.io` (OIDC)** only later where auth is actually needed (community cabinets / `personal-intelligence`).
 - **Epic 0.4 — `/hot` Pipeline Verification:** verify live fetch of `hot_signal` feeds, `embeddings`, `events.ts` story grouping, and the 48-hour `/hot` ranking job (no fallback hacks).
 
 ### Wave 1 — First-10-Seconds Wow & Source Trust *(4–5 days)*

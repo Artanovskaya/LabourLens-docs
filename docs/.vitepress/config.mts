@@ -20,6 +20,21 @@ export default defineConfig({
   description: "Documentation for LabourLens Operators, Editorial Managers, Developers, and API Consumers",
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: "https://labourlens.pages.dev",
+  },
+  head: [
+    ["link", { rel: "icon", href: "/favicon.ico", sizes: "any" }],
+    ["link", { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" }],
+    ["link", { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" }],
+    ["link", { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }],
+    ["meta", { property: "og:type", content: "website" }],
+    ["meta", { property: "og:site_name", content: "LabourLens Docs" }],
+    ["meta", { property: "og:title", content: "LabourLens Docs" }],
+    ["meta", { property: "og:description", content: "Documentation for LabourLens Operators, Editorial Managers, Developers, and API Consumers" }],
+    ["meta", { property: "og:image", content: "https://labourlens.pages.dev/og-labourlens-docs.png" }],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+  ],
 
   themeConfig: {
     search: { provider: "local" },
@@ -60,6 +75,7 @@ export default defineConfig({
                 { text: "Market Indices", link: "/guide/indices" },
                 { text: "Country Intelligence", link: "/guide/countries" },
                 { text: "Research Reports", link: "/guide/research-reports" },
+                { text: "Source Intake Rubric", link: "/guide/source-rubric" },
                 { text: "Product Roadmap", link: "/guide/roadmap" },
               ],
             },
@@ -118,6 +134,7 @@ export default defineConfig({
               text: "Документация (RU)",
               items: [
                 { text: "Обзор LabourLens", link: "/ru/guide/overview" },
+                { text: "Критерии отбора источников", link: "/ru/guide/source-rubric" },
                 { text: "Дорожная карта", link: "/ru/guide/roadmap" },
                 { text: "Research Reports и LinkedIn", link: "/ru/editorial/research-publishing" },
                 { text: "Admin MSP (Операторам)", link: "/ru/operators/admin-msp" },
