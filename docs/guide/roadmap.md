@@ -34,3 +34,20 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 | **Wave 4 / PM-23** | Clean cutover to private `artanovskaya/LabourLens` and `Artanovskaya/labourlens-docs` | `IN_PROGRESS` | `101f221` | Hygiene complete; awaiting owner staging sign-off (`PM-08`) |
 | **Wave 3 / LI-06a** | `modules/profession-intelligence/` (24 official O*NET-SOC 2019 roles, `/professions`, `/professions/:slug`, Share Kit) | `DONE` | `4061833` | [Profession Intelligence](/guide/professions) |
 | **Wave 2 / LI-06b** | `modules/personal-intelligence/` (`starred`/`read` sync via `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Live verified (`401` unauth guard, `LOGTO_*` active in Portainer) |
+
+---
+
+## Approved Refinement Plan (Target Audience & User Scenarios)
+
+*Source specification: `docs/Целевая_аудитория_пользовательские_сценарии.md` (audited against `AIHOT-productization@0432377`). Note: `JSON` (`/api/v1/*`, `/api/data/v1/*`), `Markdown` (`/items/:id/markdown`, `/agent/*.md`), `RSS` (`/rss`), and `PNG` (`/og/*.png`) exports are already live.*
+
+| ID | Refinement over Existing Modules | Status | Source Ref | Notes / Audit Basis |
+|---|---|---|---|---|
+| **D-EXP** | Tabular & document export (`CSV`, `Excel`, `PDF`) for `/reports` and `/indices` with methodology/version metadata | `PLANNED` | `§2.11` | Complements existing `JSON`, `Markdown`, and `RSS` exports |
+| **D-WAGE** | Compensation & salary bands layer in `modules/profession-intelligence/` (distinguishing official wages vs job-post ranges) | `PLANNED` | `§2.5 (#5, #16)`, `§2.9`, `§2.20` | Extends `O*NET-SOC 2019` roles (`4061833`) with numeric pay series |
+| **D-SUB** | Change alerts/subscriptions (by country, profession, company, skill) & saved comparisons in `modules/personal-intelligence/` | `PLANNED` | `§2.5`, `§2.15`, `§2.18` | Extends `user_reader_state` (`starred`/`read`, `52a70df`) |
+| **D-ASK** | Public natural-language AI research assistant UI on the site backed by existing `/api/mcp` | `PLANNED` | `§2.8`, `§2.17`, `§2.19` | Backend MCP (`7` read-only tools) is live; adds public web UI |
+| **D-LANG** | Arabic (`AR`) for MENA + `ES` / `DE` / `FR` UI and multilingual non-EN/ZH feed ingestion & normalization | `PLANNED` | `§2.12`, `§2.13` | Extends `EN / RU / 中文` UI and `editorial/english.ts` |
+| **D-LAW** | Structured country labour & migration law cards in `/countries/:code` (statutory norm vs practice, effective date, non-legal disclaimer) | `PLANNED` | `§2.14` | Extends `14` country dossiers (`countries.ts`) |
+| **D-SPACE** | Dedicated collaborative `Business`, `Research`, and `Education & Policy` spaces | `DEFERRED` | `§2.8`, `§2.10`, `§2.18` | Deferred until `D-SUB` and core stabilization |
+| **D-AI-MATRIX** | Task-level AI impact matrix (automation vs augmentation vs demand) & multi-factor country hiring comparator | `DEFERRED` | `§2.20`, `§2.21`, `§2.22` | Deferred until `D-WAGE` and `Wave 3 / Epic 3.2` complete |
