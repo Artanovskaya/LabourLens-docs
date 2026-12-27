@@ -1,6 +1,6 @@
 # Source Intake Rubric & Two-Stage Approval
 
-LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter the live PostgreSQL `sources` database or clutter `/admin/approvals`.
+LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter the live PostgreSQL `sources` database without review.
 
 ---
 
@@ -35,15 +35,17 @@ This documentation portal holds the **pre-production candidate rules** (not the 
 
 ---
 
-## Stage 2 — Admin Approval → Live `sources` (PostgreSQL)
+## Stage 2 — Admin Review & Bulk Import → Live `sources` (PostgreSQL)
 
-Only candidates that pass **Community Approval** enter `/admin/approvals` via Admin MCP `sources.create` with:
-1. Clickable normalized `feedUrl` (checked for duplicates against existing `sources`).
-2. 3–5 sample recent headlines from the live feed.
-3. Rubric score, assigned `tier`, and `participation_mode`.
-4. One-sentence rationale naming the gap it fills.
+Candidates that pass **Community Approval** enter `/admin/sources` either via:
+- **Bulk Import (`POST /api/admin/sources/import` or `/admin/sources` UI):** supports **CSV, TSV, semicolon-delimited, OPML, and JSON** with UTF-8 BOM stripping, automatic delimiter detection, `dry-run` preview, invalid-row diagnostics, `long_tail` tiering, and country/industry tagging.
+- **Admin MCP (`sources.create`):** creates a draft (`enabled: false`) or L2-gated active source with:
+  1. Clickable normalized `feedUrl` (checked for duplicates against existing `sources`).
+  2. 3–5 sample recent headlines from the live feed.
+  3. Rubric score, assigned `tier`, and `participation_mode`.
+  4. One-sentence rationale naming the gap it fills.
 
-A human administrator reviews the evidence card and clicks **Approve** to promote the source into PostgreSQL `sources`.
+A human administrator reviews the evidence and activates the source in `/admin/sources` (or approves the L2 `apr_<id>` request).
 
 ---
 

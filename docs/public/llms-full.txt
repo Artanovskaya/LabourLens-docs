@@ -7,13 +7,15 @@
 ## Core Modules
 - `research-reports`: Grounded weekly reports with `[C#]` citations, KPIs, deterministic fallback, 1200x630 OG cards, and LinkedIn Share Kit (`/reports`).
 - `labor-indices`: 4 rolling 0–100 Media Signal Indices (*Hiring Momentum*, *Layoff Pressure*, *Remote & RTO Friction*, *AI & Skills Shift*) (`/indices`).
-- `country-intelligence`: Country-level labour-market dossiers and signal counts (`/countries`).
+- `country-intelligence`: 14 country/region labour-market dossiers and signal counts (`/countries`).
 - `industry-intelligence`: Sector-level hiring, layoff, and compensation signal dashboards (`/industries`).
-- `data-api`: B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas (`/developers`).
+- `company-tracker`: Deterministic employer leaderboard for Hiring, Layoffs, RTO, and tracked skills (`/companies`).
+- `editorial-briefing`: Sidecar structured briefings on `/items/:id` with grounded LLM enrichment and LinkedIn Share Kit.
+- `data-api`: B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas (`/developers`, linked under `/more → Tools`).
 
 ## Source Governance (Two-Stage Funnel)
 1. **Stage 1 — Community Candidates (`labourlens.pages.dev`):** candidates are scored against `/guide/source-rubric` (100-point rubric: Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10).
-2. **Stage 2 — Admin Approval (`/admin/approvals`):** approved candidates enter via Admin MCP `sources.create` with normalized `feedUrl` duplicate check and evidence card (sample headlines, score, `tier`, `participation_mode`, rationale).
+2. **Stage 2 — Admin Review & Bulk Import (`/admin/sources`):** approved candidates enter via `/api/admin/sources/import` (CSV/TSV/OPML/JSON with `dry-run` and `long_tail` tiering) or Admin MCP `sources.create` with normalized `feedUrl` duplicate check and evidence card.
 3. **30-Day Pruning:** sources with 0% selected items or persistent noise are flagged for demotion/disabling in `/admin/sources`.
 
 ## Authentication Policy

@@ -24,7 +24,7 @@ features:
     details: Генерация еженедельных отчётов, проверка цитат [C#] и публикация через LinkedIn Share Kit.
     link: /ru/editorial/research-publishing
   - title: Операторам платформы
-    details: Admin MSP, токены, очередь одобрений L2, журнал аудита и деплой в Portainer.
+    details: Admin MSP, токены, L2-подтверждения, журнал аудита, массовый импорт источников и деплой в Portainer.
     link: /ru/operators/admin-msp
   - title: Разработчикам
     details: Защищённый Data API (/api/data/v1/*), квоты RPM и месячные лимиты UTC.

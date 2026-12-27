@@ -1,13 +1,13 @@
 # LinkedIn Share Kit
 
-Every published Research Report includes a built-in **LinkedIn Share Kit** designed for high-trust, high-engagement LinkedIn distribution.
+Every published Research Report and curated News Item includes a built-in **LinkedIn Share Kit** designed for high-trust, high-engagement LinkedIn distribution.
 
 ---
 
-## How to Share a Published Report
+## How to Share a Report or News Item
 
-1. Open the published report at `/reports/:slug` (or `/en/reports/:slug`).
-2. Locate the **LinkedIn Share Kit** card directly below **Key Takeaways**.
+1. Open a published report at `/reports/:slug` (or `/en/reports/:slug`), or open any curated article at `/items/:id`.
+2. Locate the **LinkedIn Share Kit** card (below **Key Takeaways** on reports, or in the item detail view).
 3. **Copy LinkedIn Post:**
    - Click **Copy LinkedIn Post**.
    - This copies the pre-formatted data-backed summary (`linkedin_post_en`) together with the canonical public URL (`SITE_URL`, e.g., `https://career.artanovskaya.com/reports/<slug>`).

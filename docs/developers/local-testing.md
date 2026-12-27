@@ -6,6 +6,12 @@ LabourLens uses a **local-first gate** before pushing to `lavatti/AIHOT` (`test-
 
 ## Core Checks
 
+Run the unified Allure 3 gate before pushing:
+```bash
+npm run allure:gate
+```
+
+Or run individual checks:
 ```bash
 npm run typecheck
 npm run test:i18n

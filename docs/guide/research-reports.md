@@ -11,4 +11,4 @@
 3. **Strict `[C#]` Citation Validation:**
    - Reports work **100% deterministically** even when LLM calls are disabled (`generation_mode: "deterministic"`).
    - When LLM narrative enhancement is enabled (`llm_grounded`), every `[C#]` token is validated against `research_report_citations`. Any uncited takeaway or unknown citation key triggers automatic fallback to the deterministic baseline (`llm_fallback`).
-4. **Human Publication Gate:** Scheduled jobs only create private `draft` reports; public visibility requires human publication in `/admin/research-reports` or L2 approval in `/admin/approvals`.
+4. **Human Publication Gate:** Scheduled jobs only create private `draft` reports; public visibility requires human publication in `/admin/research-reports` or human-approved L2 execution (`research_reports.publish`).

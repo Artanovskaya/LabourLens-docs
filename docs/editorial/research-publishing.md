@@ -22,4 +22,4 @@ LabourLens **Research Reports** (`/reports`, `/en/reports`) synthesize Market In
 
 3. **Publish or Archive:**
    - Click **Publish** and enter an audit reason. The report immediately becomes public at `/reports/:slug` and `/en/reports/:slug`, and generates dynamic 1200×630 Open Graph cards.
-   - *(AI agents can list reports via `research_reports.list` and prepare publication via L2 `research_reports.publish`, which requires human approval in `/admin/approvals`. Archiving is human-only.)*
+   - *(AI agents can list reports via `research_reports.list` and prepare publication via L2 `research_reports.publish`, which requires human L2 approval (`approvals:decide`). Archiving is human-only.)*

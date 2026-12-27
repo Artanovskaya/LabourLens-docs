@@ -6,10 +6,10 @@ This guide is for content editors and growth managers operating LabourLens throu
 
 ## Daily Routine
 
-1. **Check System Health (`/admin`):** Verify active worker heartbeats and check badges in the sidebar (`Sources`, `Feedback`, `Approvals Queue`, `Runs`).
-2. **Review AI Agent Proposals (`/admin/approvals`):**
-   - If an AI agent proposed a source update, content moderation, or report publication (`pending_human`), inspect the structured diff, safety checks, and clickable source links.
-   - Click **Approve** only after verifying the evidence and URLs, or **Reject** with a clear reason.
+1. **Check System Health (`/admin`):** Verify active worker heartbeats and check badges in the sidebar (`Sources`, `Feedback`, `Runs`).
+2. **Review Pending Operations:**
+   - Check `/admin/sources` for new candidate/draft feeds (`isolated` or `enabled: false`) and `/admin/research-reports` for generated weekly drafts.
+   - If an AI agent prepared an L2 change (`apr_<id>`), inspect the diff and approve/reject via the human-only L2 approval API before the 15-minute execution window expires.
 3. **Content Diagnostics (`/admin/content`):**
    - Search items, inspect the full extraction -> analysis -> publication chain (`/admin/content/:id`), adjust visibility (`public`, `summary-only`, `withdrawn`), or rerun individual pipeline steps when needed.
 4. **Source Hygiene (`/admin/sources`):**
