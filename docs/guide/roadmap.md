@@ -51,3 +51,17 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 | **D-LAW** | Structured country labour & migration law cards in `/countries/:code` (statutory norm vs practice, effective date, non-legal disclaimer) | `PLANNED` | `§2.14` | Extends `14` country dossiers (`countries.ts`) |
 | **D-SPACE** | Dedicated collaborative `Business`, `Research`, and `Education & Policy` spaces | `DEFERRED` | `§2.8`, `§2.10`, `§2.18` | Deferred until `D-SUB` and core stabilization |
 | **D-AI-MATRIX** | Task-level AI impact matrix (automation vs augmentation vs demand) & multi-factor country hiring comparator | `DEFERRED` | `§2.20`, `§2.21`, `§2.22` | Deferred until `D-WAGE` and `Wave 3 / Epic 3.2` complete |
+
+---
+
+## Traffic & Distribution Plan (Low-Complexity Growth)
+
+*Source: `docs/LabourLens_Application_Roadmap_v0.3.md` (§1, §7, §9) & `docs/Playbook_LabourLens_v3.docx` (audited against `AIHOT-productization@3a20cc1`).*
+
+| ID | Growth / Traffic Item | Status | Source Ref | Notes / Audit Basis |
+|---|---|---|---|---|
+| **T-1** | Expose `/indices/*` and `/countries/*` in `sitemap.xml` | `PLANNED` | `Roadmap v0.3 §7` | `companies`, `industries`, `professions`, `reports` already register `sitemap` in `server.ts`; `indices` and `countries` do not |
+| **T-2** | Cross-module `Related Dossiers` internal linking on `/items/:id` and `/reports/:slug` | `PLANNED` | `Roadmap v0.3 §7` | Link articles/reports to matching Country, Industry, Profession, and Company dossiers |
+| **T-3** | Unified `OG PNG 1200×630` + `LinkedIn Share Kit` on `/countries/:code` and `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Reuses existing `OG PNG` pattern from `reports` and `indices` |
+| **T-4** | Lightweight feed / webhook of published `linkedin_post_en`/`ru` for external distribution (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Keeps social posting outside core AIHOT |
+| **T-5** | Public EN+RU glossary & FAQ (*How to Read Labour-Market Metrics*, JOLTS, vacancy rate) | `PLANNED` | `Playbook v3` / `§7` | Accessible Layer explainer pages linking to `/indices` and `/reports` |

@@ -51,3 +51,17 @@ LabourLens развивается поэтапно поверх движка AIH
 | **D-LAW** | Структурированные карточки трудовых и миграционных норм в `/countries/:code` («норма vs практика», дата актуальности, дисклеймер) | `PLANNED` | `§2.14` | Расширяет `14` страновых досье (`countries.ts`) |
 | **D-SPACE** | Командные пространства `Business`, `Research` и `Education & Policy` | `DEFERRED` | `§2.8`, `§2.10`, `§2.18` | Отложено до реализации `D-SUB` и стабилизации ядра |
 | **D-AI-MATRIX** | Матрица «задачи профессии × AI» (автоматизация vs дополнение vs спрос) и мультифакторное сравнение стран для найма | `DEFERRED` | `§2.20`, `§2.21`, `§2.22` | Отложено до `D-WAGE` и завершения `Wave 3 / Epic 3.2` |
+
+---
+
+## План роста трафика и дистрибуции (без усложнения системы)
+
+*Источник: `docs/LabourLens_Application_Roadmap_v0.3.md` (§1, §7, §9) и `docs/Playbook_LabourLens_v3.docx` (сверено с `AIHOT-productization@3a20cc1`).*
+
+| ID | Доработка для трафика | Статус | Источник | Примечания / Основание аудита |
+|---|---|---|---|---|
+| **T-1** | Включить `/indices/*` и `/countries/*` в `sitemap.xml` | `PLANNED` | `Roadmap v0.3 §7` | В `companies`, `industries`, `professions`, `reports` уже есть `sitemap` в `server.ts`; в `indices` и `countries` — ещё нет |
+| **T-2** | Внутренняя перелинковка `Related Dossiers` на `/items/:id` и `/reports/:slug` | `PLANNED` | `Roadmap v0.3 §7` | Связка новостей/отчётов с досье страны, отрасли, профессии и компании |
+| **T-3** | Единый `OG PNG 1200×630` + `LinkedIn Share Kit` на `/countries/:code` и `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Переиспользует готовый паттерн `OG PNG` из `reports` и `indices` |
+| **T-4** | Лёгкий фид / webhook готовых `linkedin_post_en`/`ru` для внешней дистрибуции (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Выносит автопостинг за пределы ядра AIHOT |
+| **T-5** | Публичный EN+RU глоссарий и FAQ («Как читать показатели рынка труда», JOLTS, vacancy rate) | `PLANNED` | `Playbook v3` / `§7` | Accessible Layer со ссылками на живые `/indices` и `/reports` |
