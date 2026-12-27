@@ -1,3 +1,7 @@
+---
+description: "Compare LabourLens against job boards, news aggregators, generic AI chatbots, and official statistical bureaus for daily, reproducible workforce intelligence."
+---
+
 # Why Choose LabourLens?
 
 LabourLens is not designed to replace every tool in your workflow. It fills a specific, underserved gap: **daily, curated, reproducible labour-market intelligence backed by verifiable public citations**.

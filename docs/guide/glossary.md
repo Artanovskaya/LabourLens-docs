@@ -1,3 +1,7 @@
+---
+description: "Plain-language LabourLens Glossary and FAQ explaining Media Signal Indices, BLS JOLTS, Eurostat anchors, [C#] citations, inputs_hash, and attribution rules."
+---
+
 # Glossary & FAQ
 
 Welcome to the plain-language **Glossary & FAQ** for LabourLens. Whether you are reading your first weekly brief, comparing hiring momentum across countries, or citing a Research Report in a board deck, this guide defines every key labour-market and platform concept without jargon.

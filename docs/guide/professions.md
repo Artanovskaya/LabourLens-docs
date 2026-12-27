@@ -1,3 +1,7 @@
+---
+description: "Profession Intelligence mapped to 24 official O*NET-SOC 2019 occupations showing AI adoption, skill shifts, hiring signals, and shareable role briefings."
+---
+
 # Profession Intelligence
 
 **Profession Intelligence** (`/professions` and `/professions/:slug`) connects live labour-market news to standardized occupations anchored to official **O\*NET-SOC 2019** codes. This lets hiring managers, career advisors, educators, and L&D leaders track how hiring demand, AI disruption, and policy changes affect specific roles—without relying on ambiguous job titles.

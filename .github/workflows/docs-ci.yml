@@ -1,0 +1,88 @@
+name: Docs Quality & Weekly Link Health
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".vitepress/**"
+      - "scripts/**"
+      - "package.json"
+      - "README.md"
+      - ".github/workflows/docs-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".vitepress/**"
+      - "scripts/**"
+      - "package.json"
+      - "README.md"
+      - ".github/workflows/docs-ci.yml"
+  schedule:
+    # Weekly non-blocking live-link health check (Mondays 06:00 UTC)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Offline Parity, llms Sync, Build & Smoke
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify llms.txt & llms-full.txt sync
+        run: npm run docs:llms:check
+
+      - name: Run offline static security, parity, SEO & drift checks
+        run: npm run docs:check
+
+      - name: Build docs target (docs/.vitepress/dist)
+        run: npm run docs:build
+
+      - name: Build Cloudflare root target (.vitepress/dist)
+        run: npm run build
+
+      - name: Verify custom theme in both build outputs
+        run: |
+          grep -q "1d4ed8" docs/.vitepress/dist/assets/*.css
+          grep -q "1d4ed8" .vitepress/dist/assets/*.css
+
+      - name: Run local preview HTTP 200 & zero-leak smoke test
+        run: npm run docs:smoke
+
+  external-links:
+    name: Weekly Live External Link Health (Non-Blocking)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check live career.artanovskaya.com & external links
+        run: node scripts/check-external-links.mjs

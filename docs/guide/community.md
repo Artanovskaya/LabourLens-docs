@@ -1,3 +1,7 @@
+---
+description: "How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports."
+---
+
 # Community & Contributing
 
 **LabourLens** is a free public labour-market intelligence platform built for HR leaders, analysts, researchers, and curious readers. You can read, cite, export, and help improve coverage with no paywalls and no mandatory registration.
@@ -24,7 +28,7 @@ Help expand coverage across under-represented countries, industries, and occupat
 
 1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Language & Extractability, and Cadence & Coverage Gap).
 2. **Verify it has a clean feed.** Confirm that the candidate offers a working RSS/Atom feed or an official statistical release portal with public titles and summaries (no hard paywall).
-3. **Submit via `/feedback`.** Paste the template below into the feedback form so editors can review your nomination quickly:
+3. **Submit via [`/feedback`](https://career.artanovskaya.com/feedback).** Paste the template below into the feedback form so editors can review your nomination quickly:
 
 ```text
 Type: Source Nomination
@@ -75,7 +79,7 @@ Source: LabourLens — "<Page or Report Title>", <Canonical URL>, accessed <YYYY
 
 ## 3. How to Report a Bug, Broken Link, or Factual Correction
 
-If you spot an inaccurate figure, outdated claim, broken outbound link, or display bug, submit a note via `/feedback` with these details:
+If you spot an inaccurate figure, outdated claim, broken outbound link, or display bug, submit a note via [`/feedback`](https://career.artanovskaya.com/feedback) with these details:
 
 ```text
 Type: Factual Correction | Broken Link | Bug Report
@@ -95,7 +99,7 @@ Developers, researchers, and AI-assistant builders can query structured LabourLe
 
 - **[MCP Server Guide](/developers/mcp-guide)** — Connect AI assistants and research workflows to the public read-only MCP endpoint (`https://career.artanovskaya.com/api/mcp`) to search signals, fetch latest stories, and read daily/weekly/monthly briefings.
 - **[Data API Reference](/developers/data-api)** — Query structured JSON via public `GET /api/v1/*` and authenticated `/api/data/v1/*` endpoints.
-- **[Exports & Syndication](/developers/exports)** — Consume clean Markdown (`GET /items/:id/markdown`, `/agent/*.md`), RSS (`/feed.xml` and `/feed/*.xml`), and `1200×630` Open Graph cards (`/og/reports/*`, `/og/indices/*`).
+- **[Exports & Syndication](/developers/exports)** — Consume clean Markdown (`GET /items/:id/markdown`, `/api/v1/agent/*`), RSS (`/feed.xml` and `/feed/*.xml`), and `1200×630` Open Graph cards (`/og/research/{slug}.png`, `/og/indices/*`).
 
 ---
 

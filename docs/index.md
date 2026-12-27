@@ -1,4 +1,5 @@
 ---
+description: "Explore LabourLens documentation: live labour-market indices, 14 country dossiers, grounded weekly reports, public 13-tool MCP server, and free Data API."
 layout: home
 
 hero:

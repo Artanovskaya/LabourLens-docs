@@ -1,3 +1,7 @@
+---
+description: "Connect Claude Desktop, Cursor, or VS Code to the anonymous, read-only LabourLens MCP server with 13 tools for live labour-market search, indices, and dossiers."
+---
+
 # Public MCP Guide
 
 Connect AI assistants such as **Claude Desktop**, **Cursor**, **VS Code**, or any Streamable HTTP MCP client directly to LabourLens using the public read-only **Model Context Protocol (MCP)** server.

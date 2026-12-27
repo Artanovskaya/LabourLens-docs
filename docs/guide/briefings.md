@@ -1,3 +1,7 @@
+---
+description: "How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and LinkedIn-ready summaries."
+---
+
 # Editorial Briefings & Workforce Trend Cloud
 
 Reading raw headlines is slow; copying facts into executive notes or LinkedIn posts takes even longer. LabourLens solves both problems with two complementary intelligence layers: **Sidecar Editorial Briefings** on every article page (`/items/:id`) and the zero-LLM **Workforce Trend Cloud** on `/hot`.

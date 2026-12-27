@@ -1,3 +1,7 @@
+---
+description: "Country Intelligence across 14 labour-market jurisdictions including US, EU, UK, and MENA (Egypt, UAE, Saudi Arabia) with policy, hiring, and macro signals."
+---
+
 # Country Intelligence
 
 **Country Intelligence** (`/countries`) organizes tracked labour-market signals by country and region so HR teams, recruiters, executives, and policy watchers can compare hiring climates, layoffs, and workplace regulation across markets in seconds.

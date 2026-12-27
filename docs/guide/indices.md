@@ -1,3 +1,7 @@
+---
+description: "Methodology for the four hourly 0–100 LabourLens Market Indices: Hiring Momentum, Layoff Pressure, Remote & RTO Friction, and AI & Skills Shift."
+---
+
 # Market Indices Methodology
 
 LabourLens **Market Indices** (`/indices`) are four rolling **Media Signal Indices** scored from `0` to `100` and recomputed hourly from curated public labour-market publications. They help HR leaders, recruiters, executives, and analysts gauge the direction and intensity of global workforce news at a glance—before monthly government surveys are published.

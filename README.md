@@ -12,17 +12,19 @@ This repository contains **only public, community-facing documentation** for rea
 
 - **User Guide & Methodology** (`/guide/`) — Overview, Market Indices, Country Intelligence, Industry Intelligence, Company Tracker, Profession Intelligence, Editorial Briefings, Research Reports, and Product Roadmap.
 - **Community & Governance** (`/guide/community`, `/guide/source-rubric`, `/guide/advertising-policy`) — How to nominate sources, cite reports, and understand our editorial independence.
-- **API & MCP Consumers** (`/developers/`) — Public Data API Reference (`/api/data/v1/*`), Public MCP (`/api/mcp`), and Module Architecture.
+- **API & MCP Consumers** (`/developers/`) — Public MCP Guide (`/api/mcp`), Public Data API Reference (`/api/data/v1/*`), and Open Exports (Markdown, RSS, JSON, OG PNG).
 - **Russian Documentation** (`/ru/`) — Localized guides for every core community section.
 
 ## Local Development & Verification
 
 ```bash
 npm install
-npm run docs:dev      # local dev server
-npm run docs:check    # security/hygiene, link, llms.txt, and EN/RU parity gate
-npm run docs:build    # builds static output to docs/.vitepress/dist
-npm run docs:smoke    # HTTP 200 smoke test against vitepress preview
+npm run docs:dev        # local dev server (localhost)
+npm run docs:llms       # regenerate docs/public/llms.txt from VitePress site map
+npm run docs:check      # security/hygiene, SEO, llms.txt sync, and EN/RU parity gate
+npm run docs:build      # builds static output to docs/.vitepress/dist
+npm run docs:smoke      # HTTP 200 smoke test against vitepress preview
+npm run docs:links      # live external & career.artanovskaya.com link check
 ```
 
 ## Public Discovery & Brand Assets
@@ -38,5 +40,5 @@ Static assets live under `docs/public/` and are copied into `docs/.vitepress/dis
 ## Deployment
 
 Deployed via Cloudflare Pages (`https://labourlens.pages.dev/`):
-- **Build command:** `npm run docs:build`
-- **Build output directory:** `docs/.vitepress/dist`
+- **Recommended (`docs` target):** Build command `npm run docs:build`, output directory `docs/.vitepress/dist`
+- **Root preset (`npx vitepress build` / `npm run build`):** Uses `.vitepress/config.mts` + `.vitepress/theme/` (re-exporting the exact same `docs/.vitepress/` config and custom theme) and outputs to `.vitepress/dist`

@@ -1,3 +1,7 @@
+---
+description: "Methodology behind weekly LabourLens Research Reports: clickable [C#] primary-source citations, SHA-256 inputs_hash reproducibility, and deterministic fallback."
+---
+
 # Research Reports Methodology
 
 **Research Reports** (`/reports` and `/reports/:slug`) synthesize LabourLens Market Indices, Country Intelligence cohorts, and curated public publications into structured, LinkedIn-ready weekly intelligence briefs. Every report is engineered for **reproducibility**, **citation traceability**, and **human editorial accountability**.

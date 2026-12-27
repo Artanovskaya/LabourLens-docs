@@ -1,3 +1,7 @@
+---
+description: "Step-by-step LabourLens playbooks for job seekers, HR leaders, founders, labour-market researchers, and LinkedIn authors using live signals and citations."
+---
+
 # Who LabourLens Helps: Practical Playbooks
 
 **LabourLens** turns global labour-market news, official statistical releases, and employer signals into structured, source-linked intelligence. Because every page serves a different decision, this guide provides five concrete, repeatable workflows tailored to how you actually work.
@@ -65,7 +69,7 @@ A concise, citation-linked macro slide for board packs, annual headcount plans, 
 3. **Cross-check official macro anchors (`/indices`):** Pair rolling `0–100` Media Signal Indices with the 6-hour-cached **BLS JOLTS** and **Eurostat (`jvs_q_nace2`)** benchmarks to separate short-term narrative spikes from structural shifts.
 4. **Pull structured data programmatically:**
    - Use the **[Data API](/developers/data-api)** (`GET /api/v1/*` and authenticated `/api/data/v1/*`) for JSON feeds.
-   - Use **[Exports & Syndication](/developers/exports)** for Markdown (`GET /items/:id/markdown`, `/agent/*.md`) and RSS (`GET /rss`).
+   - Use **[Exports & Syndication](/developers/exports)** for Markdown (`GET /items/:id/markdown`, `/api/v1/agent/*`) and RSS (`/feed.xml`, `/feed/*.xml`).
    - Connect AI research workflows via the read-only **[MCP Server Guide](/developers/mcp-guide)**.
 
 ### Practical Output
@@ -80,7 +84,7 @@ Auditable datasets and cited research notes where every figure traces cleanly ba
 ### Share-Ready Publishing Workflow
 1. **Start from a verified page:** Pick a timely briefing on `/reports/:slug`, a breaking signal on `/items/:id`, or a role trend on `/professions/:slug`.
 2. **Use the LinkedIn Share Kit:** Click the built-in **Share Kit** action on `/reports/:slug`, `/items/:id`, or `/professions/:slug` to copy a concise, ready-to-edit summary paired with the page's clean canonical URL.
-3. **Embed `1200×630` Open Graph PNG cards:** Share links or attach the dynamically rendered `1200×630` preview cards (`/og/reports/*` and `/og/indices/*`) for crisp social framing in LinkedIn feeds, newsletters, and Slack channels.
+3. **Embed `1200×630` Open Graph PNG cards:** Share links or attach the dynamically rendered `1200×630` preview cards (`/og/research/{slug}.png` and `/og/indices/*`) for crisp social framing in LinkedIn feeds, newsletters, and Slack channels.
 4. **Follow attribution rules:** Follow the [Community & Contributing](/guide/community) attribution format—keep every statistic paired with its timeframe, canonical LabourLens URL, and primary institutional source name (e.g., *"via LabourLens (citing Eurostat, Q4 2025)"*).
 
 ### Practical Output

@@ -1,3 +1,7 @@
+---
+description: "Company Tracker methodology: deterministic employer leaderboard for hiring, layoffs, return-to-office mandates, net momentum, and surging workforce skills."
+---
+
 # Company Tracker
 
 **Company Tracker** (`/companies`) turns daily labour-market publications into a deterministic employer leaderboard. Instead of scanning hundreds of headlines manually, recruiters, competitive-intelligence teams, and HR leaders can see which major employers are generating **Hiring**, **Layoffs**, or **RTO / Hybrid** signals—and which skills keep showing up beside them.

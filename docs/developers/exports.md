@@ -1,3 +1,7 @@
+---
+description: "Anonymous public LabourLens exports: Markdown downloads, Agent Markdown API, JSON v1 REST, RSS feeds, 1200x630 Open Graph PNG cards, and llms.txt discovery."
+---
+
 # Public Exports & Feeds
 
 LabourLens exposes five official public export formats for readers, RSS aggregators, downstream apps, and AI agents. All endpoints in this guide are **anonymous and read-only** — no API key required.

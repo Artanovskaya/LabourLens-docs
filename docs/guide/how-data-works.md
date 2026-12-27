@@ -1,3 +1,7 @@
+---
+description: "See how LabourLens separates media signal indices, official BLS/Eurostat statistics, and grounded AI synthesis, plus refresh cadences and honest limitations."
+---
+
 # How Our Data & Sources Work
 
 Trust starts with transparency. This guide explains what **LabourLens** tracks today, how we separate media signals from official statistics and AI-assisted synthesis, how often data refreshes, and where our current coverage has known limits.

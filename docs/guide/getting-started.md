@@ -1,3 +1,7 @@
+---
+description: "Start using LabourLens in 5 minutes: read live 0–100 market indices, inspect country and profession dossiers, track company signals, and share cited reports."
+---
+
 # Getting Started in 5 Minutes
 
 This hands-on tutorial walks you through your first five minutes on **LabourLens**. By the end, you will know how to read the live market pulse, inspect a country or profession dossier, evaluate employer signals, share a cited weekly report, and optionally sync your reading list across devices.

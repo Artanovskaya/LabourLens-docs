@@ -16,12 +16,19 @@ const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
   return u.pathname;
 });
 
-const staticPaths = ["/llms.txt", "/llms-full.txt", "/robots.txt", "/sitemap.xml"];
-const allPaths = [...new Set([...locMatches, ...staticPaths])];
+const textStaticPaths = ["/llms.txt", "/llms-full.txt", "/robots.txt", "/sitemap.xml"];
+const binaryAssetPaths = [
+  "/og-labourlens-docs.png",
+  "/favicon.ico",
+  "/favicon-32x32.png",
+  "/apple-touch-icon.png",
+];
+const allPaths = [...new Set([...locMatches, ...textStaticPaths])];
 
 const port = 4179;
 const baseUrl = `http://127.0.0.1:${port}`;
-const server = spawn("npx", ["vitepress", "preview", "docs", "--port", String(port), "--host", "127.0.0.1"], {
+const vitepressBin = path.join(process.cwd(), "node_modules/vitepress/bin/vitepress.js");
+const server = spawn(process.execPath, [vitepressBin, "preview", "docs", "--port", String(port), "--host", "127.0.0.1"], {
   stdio: "ignore",
   detached: false,
 });
@@ -43,6 +50,19 @@ async function waitForServer(timeoutMs = 15000) {
 try {
   await waitForServer();
   const failures = [];
+
+  // Verify custom brand theme CSS is bundled into dist/assets
+  const assetsDir = path.join(distDir, "assets");
+  const cssFiles = fs.existsSync(assetsDir)
+    ? fs.readdirSync(assetsDir).filter((f) => f.endsWith(".css"))
+    : [];
+  const hasBrandTheme = cssFiles.some((f) =>
+    fs.readFileSync(path.join(assetsDir, f), "utf8").includes("1d4ed8")
+  );
+  if (!hasBrandTheme) {
+    failures.push("docs/.vitepress/dist/assets/*.css: custom brand theme tokens (#1d4ed8) not found");
+  }
+
   for (const p of allPaths) {
     const res = await fetch(`${baseUrl}${p}`);
     const body = await res.text();
@@ -56,15 +76,43 @@ try {
     if (/\/admin\b|Portainer|ASUSTOR|ADMIN_PASSWORD|_bmad-output|SidebarPromoSlots\.tsx/i.test(body)) {
       failures.push(`${p}: leaked internal/admin token in served output`);
     }
-    if (p.startsWith("/ru") && /VPNavBarMenuLink[^>]*>[^<]*English/i.test(body)) {
-      failures.push(`${p}: duplicate 'English' top-nav link rendered on RU page`);
+    const isHtmlRoute = !textStaticPaths.includes(p);
+    if (isHtmlRoute) {
+      if (!body.includes('rel="canonical"')) {
+        failures.push(`${p}: missing canonical link tag`);
+      }
+      if (!body.includes('property="og:url"')) {
+        failures.push(`${p}: missing dynamic og:url meta tag`);
+      }
+      if (!body.includes("application/ld+json")) {
+        failures.push(`${p}: missing JSON-LD structured data`);
+      }
+    }
+    if (p.startsWith("/ru")) {
+      if (/VPNavBarMenuLink[^>]*>[^<]*English/i.test(body)) {
+        failures.push(`${p}: duplicate 'English' top-nav link rendered on RU page`);
+      }
+      if (/>(?:On this page|Previous page|Next page|Return to top|Appearance)</.test(body)) {
+        failures.push(`${p}: untranslated English VitePress UI chrome detected on RU page`);
+      }
     }
   }
+
+  for (const asset of binaryAssetPaths) {
+    const res = await fetch(`${baseUrl}${asset}`);
+    const buf = await res.arrayBuffer();
+    if (res.status !== 200 || buf.byteLength < 100) {
+      failures.push(`${asset}: expected HTTP 200 non-empty asset, got HTTP ${res.status} (${buf.byteLength} bytes)`);
+    }
+  }
+
   if (failures.length > 0) {
     console.error("docs:smoke FAILED:\n" + failures.map((f) => `  - ${f}`).join("\n"));
     process.exitCode = 1;
   } else {
-    console.log(`docs:smoke PASSED (${allPaths.length} endpoints returned HTTP 200, zero leaks, zero duplicate RU nav locales).`);
+    console.log(
+      `docs:smoke PASSED (${allPaths.length} routes + ${binaryAssetPaths.length} brand assets returned HTTP 200, custom theme verified, SEO/JSON-LD present, zero leaks, zero untranslated RU chrome).`
+    );
   }
 } finally {
   server.kill("SIGTERM");

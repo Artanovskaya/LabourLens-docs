@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { buildLlmsFullTxt, buildLlmsTxt } from "./generate-llms.mjs";
 
 const root = process.cwd();
 const docsDir = path.join(root, "docs");
+const SITE_ORIGIN = "https://labourlens.pages.dev";
 const errors = [];
 
 function readText(relPath) {
@@ -16,8 +18,10 @@ function walkMarkdown(dir, out = []) {
     if (entry.isDirectory()) walkMarkdown(full, out);
     else if (entry.name.endsWith(".md")) out.push(full);
   }
-  return out;
+  return out.sort();
 }
+
+const markdownFiles = walkMarkdown(docsDir);
 
 // 1. Verify Synced App Commit header in EN & RU roadmaps
 for (const rel of ["docs/guide/roadmap.md", "docs/ru/guide/roadmap.md"]) {
@@ -48,10 +52,21 @@ const forbiddenPatterns = [
   { label: ".docx internal draft", regex: /\.docx\b/i },
 ];
 
+const optionalExtraFiles = [
+  ".vitepress/config.mts",
+  ".vitepress/theme/index.ts",
+  "docs/.vitepress/site-map.mjs",
+  "docs/.vitepress/theme/index.ts",
+  "docs/.vitepress/theme/custom.css",
+]
+  .map((rel) => path.join(root, rel))
+  .filter((full) => fs.existsSync(full));
+
 const scanFiles = [
   path.join(root, "README.md"),
   path.join(docsDir, ".vitepress/config.mts"),
-  ...walkMarkdown(docsDir),
+  ...optionalExtraFiles,
+  ...markdownFiles,
   path.join(docsDir, "public/llms.txt"),
   path.join(docsDir, "public/llms-full.txt"),
 ];
@@ -66,45 +81,131 @@ for (const file of scanFiles) {
   }
 }
 
-// 3. Forbid duplicate language links inside VitePress nav arrays (VitePress already renders locale switcher)
+// 3. Guard against contradictory/stale export endpoint paths
+const exportDriftPatterns = [
+  { label: "/og/reports/ (use /og/research/{slug}.png)", regex: /\/og\/reports\// },
+  { label: "/agent/*.md (use /api/v1/agent/*)", regex: /(?<!\/api\/v1)\/agent\// },
+  { label: "GET /rss (use /feed.xml or /feed/*.xml)", regex: /\bGET \/rss\b/ },
+];
+
+for (const file of [...markdownFiles, path.join(docsDir, "public/llms.txt"), path.join(docsDir, "public/llms-full.txt")]) {
+  const rel = path.relative(root, file);
+  const txt = fs.readFileSync(file, "utf8");
+  for (const { label, regex } of exportDriftPatterns) {
+    if (regex.test(txt)) {
+      errors.push(`${rel}: inconsistent export endpoint '${label}'`);
+    }
+  }
+}
+
+// 4. Forbid duplicate language links inside VitePress nav arrays (VitePress already renders locale switcher)
 const configText = readText("docs/.vitepress/config.mts");
 if (/nav:\s*\[[\s\S]*?\{\s*text:\s*"(?:English|Русский)"/m.test(configText)) {
   errors.push("docs/.vitepress/config.mts: duplicate language link found inside nav (use VitePress built-in locale switcher only)");
 }
 
-// 4. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md files
+// 5. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md or public files
+function verifyDocLink(file, rawLink) {
+  let link = rawLink;
+  if (link.startsWith(SITE_ORIGIN)) {
+    link = link.slice(SITE_ORIGIN.length) || "/";
+  }
+  if (!link.startsWith("/")) return;
+  if (link === "/" || link === "/ru/") return;
+
+  const clean = link.replace(/^\/+/, "").replace(/\/$/, "");
+  const mdCandidate = path.join(docsDir, `${clean}.md`);
+  const indexCandidate = path.join(docsDir, clean, "index.md");
+  const publicCandidate = path.join(docsDir, "public", clean);
+  if (!fs.existsSync(mdCandidate) && !fs.existsSync(indexCandidate) && !fs.existsSync(publicCandidate)) {
+    errors.push(`${file}: broken doc link '${rawLink}' (expected ${path.relative(root, mdCandidate)})`);
+  }
+}
+
 const linkSources = [
   { file: "docs/.vitepress/config.mts", regex: /link:\s*"(\/[^"]+)"/g },
-  { file: "docs/public/llms.txt", regex: /\]\((\/[^)]+)\)/g },
-  { file: "docs/public/llms-full.txt", regex: /(?:^|[\s(])(\/(?:guide|developers|ru)\/[a-z0-9-]+)/g },
+  { file: "docs/.vitepress/site-map.mjs", regex: /link:\s*"(\/[^"]+)"/g },
+  { file: "docs/public/llms.txt", regex: /\]\(((?:https:\/\/labourlens\.pages\.dev)?\/[^)]+)\)/g },
+  { file: "docs/public/llms-full.txt", regex: /(?:^|[\s(])((?:https:\/\/labourlens\.pages\.dev)?\/(?:guide|developers|ru)\/[a-z0-9-]+)/g },
 ];
 
 for (const { file, regex } of linkSources) {
   const txt = readText(file);
   for (const match of txt.matchAll(regex)) {
-    const link = match[1];
-    if (link === "/" || link === "/ru/") continue;
-    const clean = link.replace(/^\/+/, "").replace(/\/$/, "");
-    const candidate = path.join(docsDir, `${clean}.md`);
-    const indexCandidate = path.join(docsDir, clean, "index.md");
-    if (!fs.existsSync(candidate) && !fs.existsSync(indexCandidate)) {
-      errors.push(`${file}: broken doc link '${link}' (expected ${path.relative(root, candidate)})`);
-    }
+    verifyDocLink(file, match[1]);
   }
 }
 
-// 5. Verify 100% EN / RU parity across all /guide/ and /developers/ pages
+// 6. Verify 100% bidirectional EN <-> RU parity across all /guide/ and /developers/ pages
 for (const section of ["guide", "developers"]) {
   const enFiles = fs
     .readdirSync(path.join(docsDir, section))
     .filter((f) => f.endsWith(".md"))
     .sort();
+  const ruFiles = fs
+    .readdirSync(path.join(docsDir, "ru", section))
+    .filter((f) => f.endsWith(".md"))
+    .sort();
+
   for (const f of enFiles) {
-    const ruPath = path.join(docsDir, "ru", section, f);
-    if (!fs.existsSync(ruPath)) {
-      errors.push(`EN/RU parity: missing docs/ru/${section}/${f}`);
+    if (!ruFiles.includes(f)) {
+      errors.push(`EN->RU parity: missing docs/ru/${section}/${f}`);
     }
   }
+  for (const f of ruFiles) {
+    if (!enFiles.includes(f)) {
+      errors.push(`RU->EN parity: orphan docs/ru/${section}/${f} has no EN counterpart`);
+    }
+  }
+}
+
+// 7. Verify frontmatter SEO description and zero cross-locale links across all markdown files
+for (const full of markdownFiles) {
+  const rel = path.relative(root, full);
+  const txt = fs.readFileSync(full, "utf8");
+  const isRu = rel.startsWith("docs/ru/");
+
+  const fmMatch = txt.match(/^---\n([\s\S]*?)\n---/);
+  const descMatch = fmMatch?.[1]?.match(/^description:\s*(.+)$/m);
+  const descValue = descMatch?.[1]?.trim().replace(/^["']|["']$/g, "") ?? "";
+  if (descValue.length < 60) {
+    errors.push(`${rel}: missing or too-short frontmatter 'description' (>= 60 chars required for SEO/OG)`);
+  }
+
+  for (const m of txt.matchAll(/\[[^\]]+\]\((\/(?:guide|developers|ru\/guide|ru\/developers)\/[^)#\s]+)/g)) {
+    const href = m[1];
+    if (isRu && !href.startsWith("/ru/")) {
+      errors.push(`${rel}: cross-locale RU->EN doc link '${href}'`);
+    }
+    if (!isRu && href.startsWith("/ru/")) {
+      errors.push(`${rel}: cross-locale EN->RU doc link '${href}'`);
+    }
+  }
+}
+
+// 8. Verify required public brand and discovery assets exist
+const requiredAssets = [
+  "docs/public/robots.txt",
+  "docs/public/llms.txt",
+  "docs/public/llms-full.txt",
+  "docs/public/favicon.ico",
+  "docs/public/favicon-16x16.png",
+  "docs/public/favicon-32x32.png",
+  "docs/public/apple-touch-icon.png",
+  "docs/public/og-labourlens-docs.png",
+];
+for (const asset of requiredAssets) {
+  if (!fs.existsSync(path.join(root, asset))) {
+    errors.push(`Missing required public asset: ${asset}`);
+  }
+}
+
+// 9. Verify docs/public/llms.txt and docs/public/llms-full.txt match auto-generated output
+if (readText("docs/public/llms.txt") !== buildLlmsTxt()) {
+  errors.push("docs/public/llms.txt: out of sync with docs/.vitepress/site-map.mjs or page descriptions (run 'npm run docs:llms')");
+}
+if (readText("docs/public/llms-full.txt") !== buildLlmsFullTxt()) {
+  errors.push("docs/public/llms-full.txt: out of sync with docs/.vitepress/site-map.mjs or EN docs content (run 'npm run docs:llms')");
 }
 
 if (errors.length > 0) {
@@ -112,4 +213,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`docs:check PASSED (${scanFiles.length} files verified, 100% EN/RU parity, zero duplicate nav locales, zero leaks or broken links).`);
+console.log(
+  `docs:check PASSED (${scanFiles.length} files verified, 100% bidirectional EN<->RU parity, ${markdownFiles.length} SEO descriptions, llms.txt & llms-full.txt in sync, zero cross-locale links, zero export drift, zero leaks).`
+);

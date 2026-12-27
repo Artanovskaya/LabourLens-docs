@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "LabourLens Community Docs",
+  "description": "Public community documentation portal for LabourLens by Artanovskaya.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

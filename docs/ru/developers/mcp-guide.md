@@ -1,3 +1,7 @@
+---
+description: "Подключение Claude Desktop, Cursor и VS Code к анонимному read-only MCP-серверу LabourLens с 13 инструментами поиска, индексов и аналитических досье."
+---
+
 # Руководство по публичному MCP
 
 Подключайте ИИ-ассистентов (**Claude Desktop**, **Cursor**, **VS Code** и любой другой клиент Streamable HTTP MCP) напрямую к LabourLens через публичный **Model Context Protocol (MCP)** сервер в режиме только для чтения.

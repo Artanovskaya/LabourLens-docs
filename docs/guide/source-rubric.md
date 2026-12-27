@@ -1,3 +1,7 @@
+---
+description: "Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens."
+---
+
 # Source Intake Rubric & Two-Stage Approval
 
 LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter live tracking without review.

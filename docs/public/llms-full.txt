@@ -1,28 +1,2031 @@
-# LabourLens — Full Public LLM Context
+# LabourLens — Full Public Documentation Context
 
-> Real-time global labour-market intelligence platform for readers, researchers, contributors, and API/MCP consumers.
+> Complete self-contained English documentation corpus for LabourLens by Artanovskaya.
 > Live app: https://career.artanovskaya.com/
 > Docs portal: https://labourlens.pages.dev/
+> Compact index: https://labourlens.pages.dev/llms.txt
+> Public MCP endpoint: POST https://career.artanovskaya.com/api/mcp (13 read-only tools)
+> Public Data API plans: https://career.artanovskaya.com/api/data/v1/plans
 
-## Core Intelligence Modules
-- `labor-indices` (`/indices`): 4 rolling 0–100 Media Signal Indices (*Hiring Momentum*, *Layoff Pressure*, *Remote & RTO Friction*, *AI & Skills Shift*) with BLS JOLTS / Eurostat macro anchors and 1200×630 OG cards.
-- `country-intelligence` (`/countries`): 14 country/region labour-market dossiers (including MENA `EG`, `AE`, `SA`).
-- `industry-intelligence` (`/industries`): Sector-level hiring, layoff, and compensation signal dashboards.
-- `company-tracker` (`/companies`): Deterministic employer leaderboard for Hiring, Layoffs, RTO, and tracked skills.
-- `profession-intelligence` (`/professions`): 24 standardized O*NET-SOC 2019 occupation profiles and signal tracking.
-- `editorial-briefing` (`/items/:id`): Structured news briefings with grounded citations and LinkedIn Share Kit.
-- `research-reports` (`/reports`): Grounded weekly reports with `[C#]` citations, KPIs, deterministic fallback, 1200×630 OG cards, and LinkedIn Share Kit.
-- `data-api` (`/developers`, linked under `/more → Tools`): Free authenticated B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas.
+---
 
-## Public Exports & AI Access
-- **Public Read-Only MCP:** `POST https://career.artanovskaya.com/api/mcp` (`13` read-only tools — see `/developers/mcp-guide`)
-- **Official Exports:** JSON (`/api/v1/*`, `/api/data/v1/*`), Markdown (`/items/:id/markdown`, `/agent/*.md`), RSS (`/feed.xml`, `/feed/*.xml`), and 1200×630 PNG cards (`/og/reports/*`, `/og/indices/*`). See `/developers/exports`.
+<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/overview -->
+Source URL: https://labourlens.pages.dev/guide/overview
 
-## Community Source Governance
-1. **Stage 1 — Community Candidates (`/guide/source-rubric`):** candidates are scored against a 100-point rubric (Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10) and submitted via `/feedback`.
-2. **Stage 2 — Editorial Verification:** verified for duplicate `feedUrl`, recent headlines, extractability, and coverage gap before activation.
-3. **30-Day Quality Review:** sources with 0% selected items or persistent noise are demoted or paused.
+# What Is LabourLens?
 
-## Access & Independence Policy
-- 100% free public platform with no paywalls or subscriptions; optional `logto.io` OIDC sign-in enables cross-device `starred`/`read` sync.
-- Promotional sidebar placements follow `/guide/advertising-policy` (`rel="noopener noreferrer sponsored"`) and never affect editorial scores.
+**LabourLens** is the Global Labour Market Intelligence Platform by **Artanovskaya**.
+
+> *Understand the world of work. Discover what comes next.*
+
+It continuously gathers curated public workforce publications across 14 jurisdictions, scores and deduplicates them against transparent standards, organizes them into directional market indices and structured dossiers, and synthesizes citation-verified weekly reports.
+
+---
+
+## 1. What Is LabourLens?
+
+LabourLens is an open, evidence-backed intelligence layer for everyone who makes decisions about careers, hiring, teams, policy, or workforce research.
+
+Instead of forcing you to stitch together scattered news alerts, delayed government PDFs, and anecdotal social feeds, LabourLens brings those signals into one structured workspace where every score, trend, and report traces back to verifiable public sources.
+
+---
+
+## 2. Why Does It Exist?
+
+Labour-market information is **not scarce** — it is **fragmented, incompatible, and uncontextualized**:
+
+- **Official statistics lag:** Releases from agencies like BLS, Eurostat, and ILO are authoritative, but they arrive weeks or months after shifts begin on the ground.
+- **News creates hype without proof:** Headlines amplify isolated announcements without deduplicating syndicated repeats, grading source quality, or measuring baseline volume.
+- **Job boards do not show macro direction:** Open listings show active demand *today*, not the policy changes, RTO mandates, layoff pressures, or skill shifts that determine whether those roles will exist next quarter.
+
+LabourLens bridges that gap by turning daily public signals into comparable, reproducible indicators and concise briefings.
+
+---
+
+## 3. What Is LabourLens NOT?
+
+Understanding the boundaries of the platform helps you use its signals responsibly:
+
+- **Not a job board** — LabourLens does not host job applications or operate as a recruiting marketplace.
+- **Not an ATS or candidate screener** — It never evaluates, scores, or ranks individual job applicants.
+- **Not worker surveillance** — It tracks public macro, company, sector, and policy signals, never private employee activity.
+- **Not legal, tax, or immigration advice** — Regulatory summaries are informational only; consult qualified counsel for employment, tax, or visa decisions.
+- **Not a guaranteed salary predictor** — Compensation signals reflect directional reporting in tracked sources, not binding pay benchmarks or offers.
+- **Not a paywalled SaaS** — Core intelligence, reports, indices, and public feeds are not locked behind paid subscriptions.
+
+---
+
+## 4. Why Is It 100% Free — and How Is It Funded?
+
+LabourLens provides **free public access** without subscriptions, paywalls, or paid API tiers. Technical rate limits exist only to protect infrastructure availability and fair use for everyone.
+
+Sustainable funding comes from three transparent channels:
+
+1. **Artanovskaya** — Core product engineering, infrastructure, and editorial stewardship.
+2. **Optional transparent promotional placements** — Clearly labeled placements governed by strict editorial independence (see the [Advertising & Editorial Independence Policy](/guide/advertising-policy)).
+3. **Future grants and research partnerships** — Institutional collaborations that strengthen open labour-market data.
+
+We **never** sell personal user data and **never** allow sponsors or advertisers to influence source scores, market indices, company trackers, or editorial conclusions.
+
+---
+
+## 5. Two Layers on One Evidence Base
+
+LabourLens intentionally serves two audiences on top of the same verified dataset:
+
+| Layer | Built For | What It Emphasizes |
+| --- | --- | --- |
+| **Accessible Layer** | Specialists, job seekers, HR leaders, executives, LinkedIn community | Clear visual pulse (`IntelligenceHero`), plain-language **Editorial Briefings**, **Workforce Trend Cloud**, **Research Reports**, and 1-click **LinkedIn Share Kit**. |
+| **Professional Layer** | Analysts, researchers, developers, AI builders | Rolling `0–100` index scores with `delta_7d` and `sample_size`, SHA-256 `inputs_hash` snapshots, clickable `[C#]` citations, **Data API** (`/api/data/v1/*`), public **MCP** (`/api/mcp`), and JSON/Markdown/RSS exports. |
+
+---
+
+## Public Intelligence Surfaces
+
+All public intelligence surfaces are open without signing in:
+
+| Route | Surface | Purpose |
+| --- | --- | --- |
+| `/` | Intelligence Homepage | Interactive `IntelligenceHero` with live 4-index pulse, sticky `TopHeader` (`Search Ctrl+K`, theme toggle, `EN / RU / 中文`, optional `Sign in`), and the `/more` hub. |
+| `/hot` | Workforce Trend Cloud | Zero-LLM deterministic keyword/term cloud over `7d` and `30d` windows grouped by Skills & AI, Roles, Companies, and Policy. |
+| `/indices` | Market Indices | Hourly rolling `0–100` directional indicators (`hiring-momentum`, `layoff-pressure`, `remote-rto-friction`, `ai-skills-shift`) with `7d` deltas and sample sizes. |
+| `/countries` | Country Intelligence | Hiring, policy, compensation, and layoff signal dossiers across 14 jurisdictions (`US`, `GB`, `EU`, `DE`, `FR`, `CA`, `AU`, `JP`, `IN`, `SG`, `EG`, `AE`, `SA`, `GLOBAL`). |
+| `/industries` | Industry Intelligence | Sector-level hiring, layoff, and compensation signal dashboards. |
+| `/companies` | Company Tracker | Deterministic employer leaderboard tracking **Hiring**, **Layoffs**, **RTO**, and **Skills** signals. |
+| `/professions` | Profession Intelligence | Role-level signal dossiers covering AI adoption, skill shifts, and workforce demand. |
+| `/reports` | Research Reports | Grounded weekly analytical briefs with clickable `[C#]` citations, methodology, limitations, 1200×630 Open Graph cards, and the **LinkedIn Share Kit**. |
+| `/items/:id` | Item & Editorial Briefing | Individual curated source view paired with structured **Editorial Briefings** and LinkedIn sharing controls. |
+| `/developers` *(under `/more → Tools`)* | Data API & Developer Portal | Documentation and access overview for JSON endpoints (`/api/data/v1/*`) with RPM sliding windows and fair-use monthly UTC quotas. |
+
+---
+
+## Public Access vs Optional Personalization
+
+- **No login required:** All public intelligence surfaces, reports, and methodology pages are open to everyone.
+- **Optional sign-in (`Logto OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
+- **Community input (`/feedback`):** Readers and contributors can propose high-signal sources or report data corrections directly via `/feedback`.
+
+::: tip Next steps
+- New to the platform? Walk through the key views in [Getting Started in 5 Minutes](/guide/getting-started).
+- Comparing tools? See [Why Choose LabourLens?](/guide/why-labourlens).
+- Looking for practical workflows? Explore [Role Playbooks & Use Cases](/guide/use-cases).
+:::
+
+---
+
+<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/getting-started -->
+Source URL: https://labourlens.pages.dev/guide/getting-started
+
+# Getting Started in 5 Minutes
+
+This hands-on tutorial walks you through your first five minutes on **LabourLens**. By the end, you will know how to read the live market pulse, inspect a country or profession dossier, evaluate employer signals, share a cited weekly report, and optionally sync your reading list across devices.
+
+::: info No account required
+Every public intelligence page, report, and methodology guide on LabourLens is free to browse without signing in.
+:::
+
+---
+
+## Step 1 — Explore the Live Market Pulse (`/`, `/indices`)
+
+1. Open the LabourLens homepage (`/`). The top **IntelligenceHero** displays a live pulse of the four directional market indices:
+   - **Hiring Momentum** (`hiring-momentum`)
+   - **Layoff Pressure** (`layoff-pressure`)
+   - **Remote & RTO Friction** (`remote-rto-friction`)
+   - **AI & Skills Shift** (`ai-skills-shift`)
+2. Select any index card or navigate to **`/indices`** to inspect its rolling `0–100` score, `7-day delta`, and sample size.
+3. Use **`Ctrl+K`** (or click **Search** in the top header) to jump directly to a topic, company, or news item, and switch interface language (`EN / RU / 中文`) or light/dark theme at any time.
+
+::: tip Reading directional indices
+Each index measures the direction and intensity of tracked public labour-market publications. Treat sudden moves in `delta_7d` as early media signals to investigate further—always check the `sample_size` alongside the score.
+:::
+
+---
+
+## Step 2 — Inspect a Country, Industry, or Profession Dossier
+
+Narrow the global picture to the market you actually care about:
+
+- **Country Intelligence (`/countries`):** Pick one of the **14** tracked jurisdictions (`US`, `GB`, `EU`, `DE`, `FR`, `CA`, `AU`, `JP`, `IN`, `SG`, `EG`, `AE`, `SA`, `GLOBAL`) to review local hiring, policy, compensation, and layoff signals.
+- **Industry Intelligence (`/industries`):** Compare sector-level workforce momentum, restructuring pressure, and compensation updates.
+- **Profession Intelligence (`/professions`):** See how specific roles are affected by AI adoption, changing skill requirements, and demand shifts.
+
+::: tip Quick pivot from trends
+Curious what terms are accelerating right now? Open **`/hot`** to scan the deterministic **Workforce Trend Cloud** across `7d` and `30d` windows grouped by **Skills & AI**, **Roles**, **Companies**, and **Policy**.
+:::
+
+---
+
+## Step 3 — Check Company Hiring, Layoff, and RTO Signals (`/companies`)
+
+1. Open **`/companies`** to browse the deterministic employer leaderboard.
+2. Filter or scan employers across four signal types:
+   - **Hiring** — expansion announcements and new openings
+   - **Layoffs** — reductions, restructuring, and freezes
+   - **RTO** — return-to-office mandates and hybrid policy updates
+   - **Skills** — AI transformation and capability shifts
+3. Click through to any underlying publication (`/items/:id`) to read its **Editorial Briefing** and verify the original source context.
+
+---
+
+## Step 4 — Read a Grounded Weekly Report & Share via LinkedIn (`/reports`)
+
+1. Open **`/reports`** to browse published weekly analytical briefs.
+2. Notice the clickable **`[C#]`** citation markers next to key takeaways. Click any citation to jump to the exact public source behind that claim.
+3. Scroll to the **Methodology & Limitations** block to review the evidence window and sample boundaries before quoting the report.
+4. Click the **LinkedIn Share Kit** button (available on both `/reports` and `/items/:id`) to copy a ready-to-post summary paired with the canonical link and 1200×630 Open Graph preview card.
+
+::: info Reproducible grounding
+Published Research Reports lock their evidence window with a SHA-256 `inputs_hash` and verify every `[C#]` citation against the report's citation table.
+:::
+
+---
+
+## Step 5 — Optional Sign-In to Sync Bookmarks (`Logto OIDC`)
+
+If you want to keep track of saved reports and read items across desktop and mobile:
+
+1. Click **Sign in** in the top navigation bar.
+2. Authenticate using **`Logto OIDC`**.
+3. Your saved items and read status now synchronize automatically across your signed-in devices.
+
+---
+
+## Next Steps
+
+- Learn the principles behind LabourLens in the [Overview](/guide/overview)
+- Dive into scoring details in [Market Indices](/guide/indices) and [Research Reports](/guide/research-reports)
+- Look up key terms in the [Glossary](/guide/glossary)
+- Connect an AI assistant or script via the [Public MCP Guide](/developers/mcp-guide) or [Data API Reference](/developers/data-api)
+
+---
+
+<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/why-labourlens -->
+Source URL: https://labourlens.pages.dev/guide/why-labourlens
+
+# Why Choose LabourLens?
+
+LabourLens is not designed to replace every tool in your workflow. It fills a specific, underserved gap: **daily, curated, reproducible labour-market intelligence backed by verifiable public citations**.
+
+Below is an honest comparison of where LabourLens shines — and where another tool is the right choice.
+
+---
+
+## LabourLens vs Job Boards (LinkedIn Jobs, Indeed)
+
+Job boards help you find and fill individual open roles. LabourLens shows you the **macro context around those roles** before openings freeze or disappear.
+
+| Dimension | Job Boards (LinkedIn Jobs, Indeed) | LabourLens |
+| --- | --- | --- |
+| **Primary job** | Discover and apply to specific job postings | Track macro momentum, RTO friction, layoffs, policy, and skill shifts |
+| **Forward signal** | Shows active listings today | Surfaces hiring slowdowns, reorganizations, mandates, and regulation shifts across 14 jurisdictions |
+| **Noise & duplicates** | Reposted roles, ghost jobs, promoted listings | Deduplicated public reporting graded against a 100-point rubric |
+| **Employer context** | Self-reported company pages and reviews | Deterministic **Company Tracker** comparing Hiring, Layoffs, RTO, and Skills signals |
+| **When to use it** | When you are actively applying or sourcing candidates | Before choosing target companies, negotiating offers, planning headcount, or publishing market commentary |
+
+---
+
+## LabourLens vs News Aggregators (Google News, Feedly)
+
+News aggregators deliver raw volume fast, but they leave **filtering, deduplication, verification, and synthesis** entirely to you.
+
+| Dimension | News Aggregators (Google News, Feedly) | LabourLens |
+| --- | --- | --- |
+| **Feed curation** | Broad keyword alerts or manually maintained RSS lists | Pre-curated workforce sources scored via the [100-Point Source Intake Rubric](/guide/source-rubric) |
+| **Deduplication** | Multiple outlets repeating the same wire story | Deduplicated item ingestion and structured signal normalization |
+| **Classification** | Raw headlines and loose tags | Deterministic taxonomy across countries, industries, companies, professions, and topics |
+| **Synthesis** | Read every article yourself | Plain-language **Editorial Briefings** and citation-verified weekly **Research Reports** |
+| **Quantitative pulse** | No market indicators | Zero-LLM **Workforce Trend Cloud** (`/hot`) and hourly rolling `0–100` **Market Indices** (`/indices`) |
+| **When to use it** | When monitoring niche local beats or non-labour topics | When you want a high-signal workforce pulse without spending hours triaging raw alerts |
+
+---
+
+## LabourLens vs Generic AI (ChatGPT, Perplexity)
+
+General-purpose AI assistants are great at brainstorming and summarizing text you hand them. They struggle when you need **continuous monitoring, deterministic math, and reproducible citations**.
+
+| Dimension | Generic AI (ChatGPT, Perplexity) | LabourLens |
+| --- | --- | --- |
+| **Source base** | Ad-hoc web search snapshots that vary every prompt | Live, continuously curated and scored labour-market feeds |
+| **Quantitative indices** | Cannot maintain consistent rolling `0–100` time series | Deterministic `0–100` indices with `delta_7d`, `sample_size`, and hourly snapshots |
+| **Macro anchors** | May cite outdated or mismatched figures | Grounded against official BLS and Eurostat macro series alongside daily public signals |
+| **Reproducibility** | Non-deterministic answers that drift over time | SHA-256 `inputs_hash` snapshots recording the exact input corpus behind reports |
+| **Citation integrity** | Risk of hallucinated, broken, or misattributed links | Strict `[C#]` citation validation with automatic fallback when verification fails |
+| **Programmatic access** | Manual copy-paste prompts | Public **MCP** (`/api/mcp`), **Data API** (`/api/data/v1/*`), and RSS/JSON/Markdown exports |
+| **Best workflow** | Use AI to draft, brainstorm, or ask follow-up questions | Connect your AI assistant to LabourLens via [Public MCP](/developers/mcp-guide) so it reasons over verified live data |
+
+---
+
+## LabourLens vs Official Statistics Bureaus (BLS, Eurostat, ILO)
+
+Official agencies are the **gold standard** for authoritative, survey-based labour statistics. LabourLens is intentionally **complementary**: a daily radar rather than a replacement for the climate record.
+
+| Dimension | Official Bureaus (BLS, Eurostat, ILO) | LabourLens |
+| --- | --- | --- |
+| **Role** | Authoritative **climate record** (official payrolls, unemployment, CPI, surveys) | Continuous **daily radar** (directional signals, company moves, policy shifts, skills) |
+| **Cadence** | Monthly, quarterly, or annual releases with reporting lag | Hourly rolling indices and weekly grounded **Research Reports** |
+| **Coverage** | Deep national statistical series within each agency's mandate | Cross-jurisdiction synthesis across 14 jurisdictions in one unified schema |
+| **Granularity** | Aggregated macro cohorts and industry codes | Also surfaces company-level **Hiring / Layoffs / RTO / Skills** signals and emerging roles |
+| **Methodology** | Probability surveys, administrative records, national accounts | Curated public reporting, deterministic scoring, and transparent `[C#]` citations |
+| **How to use together** | Use official releases as your lagging benchmark and source of truth for macro totals | Use LabourLens to spot emerging shifts weeks earlier, then anchor formal reporting in official releases |
+
+---
+
+## The Bottom Line
+
+Use **job boards** to apply, **official bureaus** to confirm long-run totals, and **generic AI** to think and write — and use **LabourLens** as the free, daily, evidence-backed layer that connects live workforce signals into comparable indices, dossiers, and citable reports.
+
+::: tip Ready to try it?
+- Walk through all core surfaces in [Getting Started in 5 Minutes](/guide/getting-started).
+- Explore concrete workflows in [Role Playbooks & Use Cases](/guide/use-cases).
+- Learn what LabourLens is (and is not) in [What Is LabourLens?](/guide/overview).
+:::
+
+---
+
+<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/use-cases -->
+Source URL: https://labourlens.pages.dev/guide/use-cases
+
+# Who LabourLens Helps: Practical Playbooks
+
+**LabourLens** turns global labour-market news, official statistical releases, and employer signals into structured, source-linked intelligence. Because every page serves a different decision, this guide provides five concrete, repeatable workflows tailored to how you actually work.
+
+::: info Remember What LabourLens Is
+LabourLens is **not** a job board, resume database, or black-box forecasting tool. Every playbook below relies on verifiable public signals, transparent `0–100` Media Signal Indices, official macro anchors, and traceable `[C#]` primary-source citations.
+:::
+
+---
+
+## 1. Specialists & Job Seekers
+
+**Goal:** Understand which roles, skills, countries, and employers are gaining or losing momentum—without wading through noisy job-board reposts or hype cycles.
+
+### 10-Minute Weekly Career Check
+1. **Check role momentum (`/professions`):** Open your target occupation profile (mapped across **24 O\*NET-SOC 2019** roles) to see recent hiring vs. restructuring coverage, emerging skill mentions, and linked news items.
+2. **Spot AI & skills shifts (`/hot` and `/indices`):**
+   - Scan the **Workforce Trend Cloud** on `/hot` to see which topics and clusters are drawing multi-source coverage right now.
+   - Check the **AI & Skills Shift** (`ai-skills-shift`) and **Hiring Momentum** (`hiring-momentum`) scores on `/indices` alongside their 7-day delta (`delta_7d`) and `sample_size`.
+3. **Compare target countries & sectors (`/countries`, `/industries`):** Filter across **14 jurisdictions** and **8 industry sectors** to see where demand, policy changes, or visa/labour-law news are active.
+4. **Screen employers before applying (`/companies`):** Check an employer's **Net Momentum** (hiring signals vs. layoff signals) and read the underlying stories rather than relying on rumors.
+
+### Practical Output
+A grounded shortlist of **2–3 growing skill themes**, **target sectors/regions** with positive hiring coverage, and **employer risk notes** before you invest time in interviews or relocation.
+
+---
+
+## 2. HR Leaders & Recruiters
+
+**Goal:** Walk into Monday hiring reviews and leadership syncs with concise, external talent-market context—in 10 minutes instead of hours of manual news scanning.
+
+### The 10-Minute Weekly Talent Ritual
+1. **Open Market Indices (`/indices`):** Note the current reading, `delta_7d`, and `sample_size` for **Hiring Momentum**, **Layoff Pressure**, and **Remote & RTO Friction**. Compare fast-moving media signals against the official **BLS JOLTS** and **Eurostat Vacancy Rate** anchors.
+2. **Track RTO & policy friction (`remote-rto-friction`):** Watch shifts in return-to-office mandates, badge-tracking news, and hybrid-work negotiations to anticipate candidate objections and retention risks.
+3. **Scan competitor hiring vs. layoff radar (`/companies`):** Identify companies expanding headcount or announcing restructurings in your talent pool. Always check `totalSignals` alongside Net Momentum so thin coverage is never over-interpreted.
+4. **Review country briefings (`/countries`):** Before opening requisitions in a new market, check the relevant country page for local labour-policy updates, wage news, and macro context.
+
+### Practical Output
+A 3-bullet external market update for hiring managers: *macro demand temperature*, *RTO/policy pressure*, and *notable competitor talent moves*—each backed by a canonical link.
+
+---
+
+## 3. Founders & Executives
+
+**Goal:** Make faster headcount, budgeting, and international expansion decisions with board-ready evidence rather than anecdotes.
+
+### Headcount & Expansion Playbook
+1. **Set macro context (`/indices`):** Read **Hiring Momentum** and **Layoff Pressure** side-by-side with **BLS JOLTS** and **Eurostat Vacancy Rate** to calibrate hiring speed and budget posture.
+2. **Evaluate regional expansion across 14 markets (`/countries`):** Compare active talent, policy, and economic signals across major hubs—including **`US`**, **`GB`**, **`EU`**, **`DE`**, **`FR`**, **`CA`**, **`AU`**, **`JP`**, **`IN`**, **`SG`**, **`GLOBAL`**, and high-growth **MENA markets (`EG`, `AE`, `SA`)**.
+3. **Check sector pressure (`/industries`):** Review your industry's recent signals to separate company-specific friction from broader sector cycles.
+4. **Pull board-ready citations (`/reports`):** Open the latest weekly **Research Report** (`/reports/:slug`) for synthesized takeaways backed by numbered `[C#]` primary-source citations and a canonical URL you can paste directly into board decks or investor updates.
+
+### Practical Output
+A concise, citation-linked macro slide for board packs, annual headcount plans, or regional market-entry memos.
+
+---
+
+## 4. Labour-Market Researchers & Analysts
+
+**Goal:** Audit primary evidence, verify reproducibility, and pull structured workforce intelligence into downstream notebooks, dashboards, or reports.
+
+### Audit & Data-Pull Workflow
+1. **Verify primary sources via `[C#]` citations (`/reports/:slug`):** Click any numbered citation marker (`[C1]`, `[C2]`, …) to inspect the exact reference entry and follow the outbound link to the primary institution (e.g., BLS, Eurostat, OECD, ILO, or original news filing).
+2. **Check reproducibility via `inputs_hash`:** Every Research Report records a cryptographic `SHA-256` `inputs_hash` over its exact snapshot of indices, country cohorts, and up to 25 verified public publications—alongside its explicit `generation_mode` (`deterministic`, `llm_grounded`, or `llm_fallback`).
+3. **Cross-check official macro anchors (`/indices`):** Pair rolling `0–100` Media Signal Indices with the 6-hour-cached **BLS JOLTS** and **Eurostat (`jvs_q_nace2`)** benchmarks to separate short-term narrative spikes from structural shifts.
+4. **Pull structured data programmatically:**
+   - Use the **[Data API](/developers/data-api)** (`GET /api/v1/*` and authenticated `/api/data/v1/*`) for JSON feeds.
+   - Use **[Exports & Syndication](/developers/exports)** for Markdown (`GET /items/:id/markdown`, `/api/v1/agent/*`) and RSS (`/feed.xml`, `/feed/*.xml`).
+   - Connect AI research workflows via the read-only **[MCP Server Guide](/developers/mcp-guide)**.
+
+### Practical Output
+Auditable datasets and cited research notes where every figure traces cleanly back to its original publication and snapshot window.
+
+---
+
+## 5. LinkedIn Creators, Journalists & Media Authors
+
+**Goal:** Publish sharp, credible workforce commentary in minutes—with crisp visual previews and bulletproof source attribution.
+
+### Share-Ready Publishing Workflow
+1. **Start from a verified page:** Pick a timely briefing on `/reports/:slug`, a breaking signal on `/items/:id`, or a role trend on `/professions/:slug`.
+2. **Use the LinkedIn Share Kit:** Click the built-in **Share Kit** action on `/reports/:slug`, `/items/:id`, or `/professions/:slug` to copy a concise, ready-to-edit summary paired with the page's clean canonical URL.
+3. **Embed `1200×630` Open Graph PNG cards:** Share links or attach the dynamically rendered `1200×630` preview cards (`/og/research/{slug}.png` and `/og/indices/*`) for crisp social framing in LinkedIn feeds, newsletters, and Slack channels.
+4. **Follow attribution rules:** Follow the [Community & Contributing](/guide/community) attribution format—keep every statistic paired with its timeframe, canonical LabourLens URL, and primary institutional source name (e.g., *"via LabourLens (citing Eurostat, Q4 2025)"*).
+
+### Practical Output
+High-trust, visually polished posts and articles that invite verification instead of skepticism.
+
+---
+
+## Related Guides
+
+- [How Our Data & Sources Work](/guide/how-data-works) — live coverage, evidence classes, cadence, and honest limitations
+- [Market Indices Methodology](/guide/indices) — how the four hourly `0–100` indicators work
+- [Research Reports Methodology](/guide/research-reports) — `inputs_hash`, `[C#]` citations, and generation modes
+- [Community & Contributing](/guide/community) — citation standards, source nominations, and feedback
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/how-data-works -->
+Source URL: https://labourlens.pages.dev/guide/how-data-works
+
+# How Our Data & Sources Work
+
+Trust starts with transparency. This guide explains what **LabourLens** tracks today, how we separate media signals from official statistics and AI-assisted synthesis, how often data refreshes, and where our current coverage has known limits.
+
+---
+
+## 1. Live Coverage Snapshot
+
+LabourLens monitors **150+ vetted RSS/Atom and institutional feeds** selected under our public [Source Intake Rubric](/guide/source-rubric) (100-point scoring scale across authority, relevance, signal-to-noise, extractability, and coverage gap).
+
+| Coverage Dimension | Current Scope |
+| :--- | :--- |
+| **Vetted Feeds** | **150+ active RSS/Atom & institutional sources** (`T1`, `T1_5`, `T2`) |
+| **Jurisdictions (14)** | `US`, `GB`, `EU`, `DE`, `FR`, `CA`, `AU`, `JP`, `IN`, `SG`, `EG`, `AE`, `SA`, `GLOBAL` |
+| **Industry Sectors** | **8 tracked sectors** connecting employer, policy, and hiring signals |
+| **Occupation Profiles** | **24 O\*NET-SOC 2019** role profiles for standardized career and skills tracking |
+
+::: info Two-Stage Intake Funnel
+Every candidate source passes duplicate checks, headline verification, tier assignment, and ongoing 30-day quality reviews before staying in live tracking. Readers can nominate new sources anytime via [Community & Contributing](/guide/community).
+:::
+
+---
+
+## 2. Strict Separation of Evidence Classes
+
+LabourLens never blends rumors, official statistics, and generated text into a single opaque score. Every metric and paragraph belongs to one of **three clearly separated evidence classes**:
+
+| Evidence Class | Examples on LabourLens | What It Represents | How It Is Built |
+| :--- | :--- | :--- | :--- |
+| **(a) Observed Media & Event Signals** | Rolling **`0–100` Media Signal Indices** (`/indices`), `/hot` Workforce Trend Cloud, employer **Net Momentum** (`/companies`) | Direction and intensity of public labour-market coverage—always shown with `sample_size` and lookback window | Deterministic aggregation over non-suppressed, publicly visible publications |
+| **(b) Official Macro Statistics** | **BLS JOLTS** (U.S. job openings & turnover), **Eurostat Vacancy Rate** (`EU27`, `jvs_q_nace2`) | Authoritative, seasonally adjusted survey benchmarks published by government statistical agencies | Fetched from official endpoints and cached cleanly beside media indices |
+| **(c) AI-Assisted Synthesis** | **Research Reports** (`/reports/:slug`) and structured briefings | Readable narratives connecting up to 25 verified public publications and index readings | **`llm_grounded`** mode *only* when every `[C#]` citation passes strict validation; otherwise automatic **`deterministic`** fallback (`llm_fallback`) |
+
+::: tip Why We Separate These Three Layers
+Think of **Media Signal Indices** as a fast *radar* showing what is intensifying right now, **Official Macro Statistics** as calibrated *climate records*, and **AI-Assisted Synthesis** as a *briefing memo* where every claim must carry a clickable `[C#]` receipt.
+:::
+
+---
+
+## 3. Update Cadence & Freshness
+
+Different data layers refresh on different clocks matching their upstream reality:
+
+| Layer | Refresh Cadence | Notes |
+| :--- | :--- | :--- |
+| **Market Indices (`0–100`)** | **Hourly** | Rolling snapshots recompute every hour as verified public publications arrive; empty windows return `0` safely |
+| **Official Macro Anchors** | **6-hour cache** | Keeps **BLS JOLTS** and **Eurostat Vacancy Rate** current without unnecessary upstream load |
+| **Editorial Briefings** | **Daily / Weekly / Monthly** | Synthesizes key multi-source developments across geographies, sectors, and roles |
+| **Research Reports** | **Weekly (editorial gate)** | Automated runs create private drafts with a `SHA-256` `inputs_hash`; public release requires human editorial approval |
+| **Source Quality Pruning** | **Every 30 days** | Tracks `fetched / selected / rejected` utility; feeds with `0%` selected items or chronic off-topic noise are demoted or paused |
+
+---
+
+## 4. Honest Limitations
+
+We believe useful intelligence clearly states what it **cannot** tell you:
+
+- **English-heavy source mix today:** Most vetted feeds currently publish in English. Regional signals—especially outside `US`, `GB`, `EU`, `CA`, and `AU`—are steadily expanding, so non-English local announcements may be under-represented relative to English-language international coverage.
+- **Media coverage ≠ total headcount:** A high **Hiring Momentum** or **Layoff Pressure** score reflects the *volume and intensity of tracked coverage*, not exact payroll totals, unemployment rates, or unpublished company HR plans. Always inspect `sample_size` alongside every score.
+- **No black-box predictions:** LabourLens does **not** run opaque forecasting models, hidden sentiment weights, or automated legal/investment recommendations. All indices are deterministic, and every report exposes its `generation_mode` and `SHA-256` `inputs_hash`.
+- **Not a replacement for primary agencies:** For audited macroeconomic figures, statutory compliance, or compensation benchmarks, always confirm directly with national statistical agencies (e.g., BLS, Eurostat, ONS, StatCan, CAPMAS).
+
+---
+
+## Deep-Dive Guides
+
+- [Source Intake Rubric](/guide/source-rubric) — 100-point scoring rules and worked acceptance/rejection examples
+- [Market Indices Methodology](/guide/indices) — exact definitions of the four rolling `0–100` indicators
+- [Research Reports Methodology](/guide/research-reports) — `inputs_hash`, `[C#]` citations, and `deterministic` fallback
+- [Glossary & FAQ](/guide/glossary) — plain-language reference for key terms and attribution
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/indices -->
+Source URL: https://labourlens.pages.dev/guide/indices
+
+# Market Indices Methodology
+
+LabourLens **Market Indices** (`/indices`) are four rolling **Media Signal Indices** scored from `0` to `100` and recomputed hourly from curated public labour-market publications. They help HR leaders, recruiters, executives, and analysts gauge the direction and intensity of global workforce news at a glance—before monthly government surveys are published.
+
+---
+
+## The Four Indices
+
+| Index | Slug | What It Captures | Primary Signal Cues |
+| :--- | :--- | :--- | :--- |
+| **Hiring Momentum** | `hiring-momentum` | Expansion, new openings, and active recruitment demand | Hiring waves, talent shortages, new roles, campus recruitment, headcount growth |
+| **Layoff Pressure** | `layoff-pressure` | Workforce reductions, restructuring, and cost containment | Layoffs, redundancies, hiring freezes, reorganizations, severance announcements |
+| **Remote & RTO Friction** | `remote-rto-friction` | Workplace policy shifts and hybrid-work tension | Return-to-office mandates, badge tracking, hybrid renegotiations, remote-first hiring |
+| **AI & Skills Shift** | `ai-skills-shift` | Automation impact and evolving workforce competencies | AI adoption, upskilling/reskilling, role redesign, emerging technical and soft skills |
+
+---
+
+## How Scores Are Computed
+
+Every index is computed on a bounded `0–100` scale using deterministic publication signals rather than black-box sentiment scores:
+
+- **Hourly recomputation:** Rolling snapshots refresh every hour as newly verified public publications enter the feed.
+- **Explicit transparency fields:** Each index reports its current score (`0–100`), a **7-day delta** (`delta_7d`) showing short-term movement, and an explicit **`sample_size`** so readers can judge statistical weight immediately.
+- **Safe empty windows:** If a lookback window has no matching signals, the score returns `0` cleanly without `NaN` or synthetic interpolation.
+- **Public-only evidence:** Only non-suppressed, publicly visible publications contribute to index readings.
+
+::: info How to Read a Score
+A score of `50` does **not** mean "half of all companies are hiring." Instead, indices measure relative signal intensity across the tracked media window compared with baseline thresholds. Always read the score alongside **`delta_7d`** (direction) and **`sample_size`** (coverage depth).
+:::
+
+---
+
+## Official Macro Anchors
+
+To ground media-signal trends in authoritative economic context, `/indices` pairs live LabourLens scores with official macroeconomic benchmarks fetched via `GET /api/indices/macro-anchors`:
+
+| Anchor | Region | Source | Description | Refresh / Cache |
+| :--- | :--- | :--- | :--- | :--- |
+| **BLS JOLTS** | United States | U.S. Bureau of Labor Statistics | Job Openings and Labor Turnover Survey headline labour-demand benchmark | Cached `6 hours` |
+| **Eurostat Vacancy Rate** | European Union (`EU27`) | Eurostat (`jvs_q_nace2`) | Seasonally adjusted EU27 job vacancy rate across business economy sectors | Cached `6 hours` |
+
+These anchors are displayed side-by-side so readers can compare fast-moving news signals against slower, high-precision official surveys.
+
+---
+
+## Shareable Open Graph Cards
+
+Every index supports dynamically rendered **`1200×630` PNG Open Graph cards** designed for crisp social and LinkedIn previews:
+
+- **Overview card:** `/og/indices.png`
+- **Per-index card:** `/og/indices/:slug.png` (e.g., `/og/indices/hiring-momentum.png`)
+
+When you share an index link in LinkedIn, Slack, or newsletters, the preview reflects the live index identity and framing automatically.
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Market Indices Measure | What Market Indices Do NOT Measure |
+| :--- | :--- |
+| Direction and intensity of labour-market coverage across curated public sources | Total economy-wide employment, unemployment, or payroll counts |
+| Short-term momentum shifts (`delta_7d`) in hiring, layoffs, RTO, and AI topics | Audited corporate headcount changes or confidential HR plans |
+| Relative topic pressure supported by an explicit `sample_size` | Job-board posting volume or salary clearing prices |
+| Early narrative signals paired with official `BLS JOLTS` and `Eurostat` anchors | A replacement for official government statistics (BLS, Eurostat, ONS, CAPMAS) |
+
+::: warning Leading Indicator Caveat
+LabourLens Market Indices are **directional media-signal indicators**, not official economic releases. Always corroborate major strategic or compensation decisions with primary national statistical agencies and internal workforce data.
+:::
+
+---
+
+## Related Guides
+
+- [Glossary & FAQ](/guide/glossary) — plain-language definitions of *Media Signal Index*, *BLS JOLTS*, and *Eurostat Vacancy Rate*
+- [Research Reports Methodology](/guide/research-reports) — how indices feed weekly cited briefs
+- [Country Intelligence](/guide/countries) — regional breakdowns paired with global indices
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/countries -->
+Source URL: https://labourlens.pages.dev/guide/countries
+
+# Country Intelligence
+
+**Country Intelligence** (`/countries`) organizes tracked labour-market signals by country and region so HR teams, recruiters, executives, and policy watchers can compare hiring climates, layoffs, and workplace regulation across markets in seconds.
+
+---
+
+## Tracked Jurisdictions
+
+LabourLens tracks **14 standardized jurisdictions** spanning North America, Europe, Asia-Pacific, MENA, and a global multi-country fallback:
+
+| Code | Jurisdiction | Region | Currency | Typical Signal Focus |
+| :--- | :--- | :--- | :--- | :--- |
+| `US` | United States | North America | `USD` | BLS releases, big-tech hiring/layoffs, RTO mandates, pay transparency |
+| `GB` | United Kingdom | Europe | `GBP` | ONS labour reports, UK wage growth, City/finance hiring, remote policy |
+| `EU` | European Union | Europe | `EUR` | Eurostat vacancy rates, EU directives, cross-border AI & labour rules |
+| `DE` | Germany | Europe | `EUR` | Industrial/tech staffing, works councils, Bundesagentur updates |
+| `FR` | France | Europe | `EUR` | French labour policy, tech hubs, enterprise restructuring |
+| `CA` | Canada | North America | `CAD` | StatCan employment trends, immigration/talent policy, Toronto tech |
+| `AU` | Australia | Asia-Pacific | `AUD` | Skills shortages, migration rules, Sydney/Melbourne hiring |
+| `JP` | Japan | Asia-Pacific | `JPY` | Demographic tightening, wage negotiations, corporate talent reforms |
+| `IN` | India | Asia-Pacific | `INR` | IT services hiring, GCC expansion, startup workforce dynamics |
+| `SG` | Singapore | Asia-Pacific | `SGD` | Regional APAC HQ demand, work-pass policy, fintech/AI talent |
+| `EG` | Egypt | MENA | `EGP` | CAPMAS labour metrics, Cairo tech hubs, regional outsourcing |
+| `AE` | United Arab Emirates | MENA | `AED` | Dubai/Abu Dhabi talent visas, financial & AI hub expansion |
+| `SA` | Saudi Arabia | MENA | `SAR` | Vision 2030 hiring, Riyadh headquarters shifts, large-scale projects |
+| `GLOBAL` | Global / Multi-Country | Global | `USD` | Cross-border surveys, multinational workforce trends, global benchmarks |
+
+---
+
+## How Signals Are Tagged
+
+Country classification is **100% deterministic**—no black-box LLM guessing is required to assign a publication to a jurisdiction:
+
+1. **Keyword & entity matching:** Publication titles, summaries, and tags are scanned against curated jurisdiction patterns (country names, major cities, statistical agencies such as `BLS`, `ONS`, `Eurostat`, `StatCan`, `CAPMAS`, and currency codes).
+2. **Source-tag inheritance:** When an article comes from a feed tagged with `country:<code>`, that jurisdiction is added with a deterministic confidence score (`0.75`) if not already matched directly from text.
+3. **Multi-country tagging:** A single publication can match more than one jurisdiction (for example, an EU directive affecting both Germany and France).
+4. **Safe `GLOBAL` fallback:** When no single country dominates the text or source metadata, the publication is assigned `GLOBAL` (`0.60` confidence) so global research stays discoverable without skewing local counts.
+
+::: info Reproducible Confidence
+Every tag stores a numeric confidence value (`0.90` / `0.85` for direct text rules, `0.75` for source-tag rules, `0.60` for `GLOBAL` fallback).
+:::
+
+---
+
+## Country Dossier Structure (`/countries/:code`)
+
+Each jurisdiction page (`/countries/:code`, for example `/countries/US` or `/countries/AE`) serves as a focused regional dossier containing:
+
+- **Jurisdiction metadata:** ISO/region code, full name, geographic region, and reference currency.
+- **Total signal volume:** Count of tagged public publications for that jurisdiction.
+- **Recent public publications:** Up to 30 of the latest publicly visible, non-suppressed articles matching the country, ordered by timeline date with score, category, and tagging confidence.
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Country Intelligence Measures | What Country Intelligence Do NOT Measure |
+| :--- | :--- |
+| Relative media and policy signal volume by jurisdiction | Absolute national job-posting counts or unemployment rates |
+| Regional comparison of hiring, layoff, and regulatory news | Non-English local news ecosystems not yet in the source mix |
+| Multi-market coverage using deterministic, auditable tags | Exact country-level headcount of multinational announcements |
+
+::: warning Coverage Balance Note
+Signal volume reflects the composition of active tracked sources. Larger English-language media ecosystems (such as `US` and `GB`) naturally produce more articles than smaller regional markets. Compare **trends over time** within a market rather than raw counts alone.
+:::
+
+---
+
+## Related Guides
+
+- [Market Indices Methodology](/guide/indices) — how global signals pair with `BLS JOLTS` and `Eurostat` anchors
+- [Industry Intelligence](/guide/industries) — slice workforce signals by economic sector
+- [Research Reports Methodology](/guide/research-reports) — weekly briefs combining top country cohorts
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/industries -->
+Source URL: https://labourlens.pages.dev/guide/industries
+
+# Industry Intelligence
+
+**Industry Intelligence** (`/industries` and `/industries/:slug`) aggregates labour-market signals across **8 core economic sectors**. It helps operators, analysts, recruiters, and HR leaders compare where hiring demand is accelerating, where layoffs cluster, and where return-to-office mandates are reshaping talent markets.
+
+---
+
+## The Eight Tracked Sectors
+
+| Slug | Sector Name | Sector Group | What It Covers |
+| :--- | :--- | :--- | :--- |
+| `tech` | Technology & AI | Digital | Software, AI engineering, cloud, cybersecurity, semiconductors, and big-tech workforce shifts |
+| `finance` | Finance & Banking | Financial | Banking, fintech, asset management, insurance, and capital-markets hiring and restructuring |
+| `healthcare` | Healthcare & Biotech | Life Sciences | Hospitals, pharma, biotech, clinical staffing, and medtech workforce trends |
+| `manufacturing` | Manufacturing & Supply Chain | Industrial | Industrial automation, robotics, automotive, aerospace, and logistics employment signals |
+| `retail` | Retail & E-Commerce | Consumer | Retail, e-commerce, hospitality, warehouse, and frontline workforce dynamics |
+| `energy` | Energy & Climate | Industrial | Renewables, utilities, oil & gas, grid infrastructure, and climate-tech hiring |
+| `education` | Education & EdTech | Public & Social | Higher education, schools, academic hiring, reskilling, and edtech platforms |
+| `consulting` | Consulting & Professional Services | Business Services | Management consulting, legal, accounting, and professional services headcount trends |
+
+---
+
+## How Signals & Breakdowns Work
+
+Every publicly visible, non-suppressed publication is matched **deterministically** against sector keyword patterns in its title, summary, and tags:
+
+- **Title matches** carry higher confidence (`0.90`) than body/summary/tag matches (`0.75`).
+- **Source-tag fallback:** Sources annotated with `industry:<slug>` attach that sector (`0.70` confidence) when article text does not already trigger a match.
+- **Multi-sector attribution:** Cross-cutting news (such as AI hiring inside major banks) can legitimately appear in both `tech` and `finance`.
+
+For each sector, the platform computes directional signal counts:
+
+- **`article_count`:** Total distinct public publications tagged to the sector.
+- **`signals_7d`:** Distinct publications tagged to the sector within the last **7 days** (recent momentum).
+- **Hiring / Layoffs / RTO breakdown:** Count of sector publications matching deterministic keyword rules for:
+  - **`hiring_count`:** hiring, recruiting, job openings, new roles, vacancies
+  - **`layoff_count`:** layoffs, job cuts, redundancies, dismissals, downsizing, hiring freezes
+  - **`rto_count`:** return-to-office, RTO, in-office mandates, hybrid mandates
+
+---
+
+## Public Views & API Endpoints
+
+| View / Endpoint | Purpose | Key Data Returned |
+| :--- | :--- | :--- |
+| `/industries` / `GET /api/industries` | Sector directory & comparison table | All 8 active sectors with `article_count`, `signals_7d`, `hiring_count`, `layoff_count`, and `rto_count` |
+| `/industries/:slug` / `GET /api/industries/:slug` | Sector dossier page | Sector metadata plus up to 30 recent public publications (title, summary, URL, score, timestamp, source name) |
+
+::: info Deterministic & Reproducible
+Because sector tagging and Hiring/Layoffs/RTO counters run purely with deterministic SQL and pattern rules, every count is fast, repeatable, and free of LLM variance.
+:::
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Industry Intelligence Measures | What Industry Intelligence Does NOT Measure |
+| :--- | :--- |
+| Publication velocity (`signals_7d`) and directional themes per sector | Official industry payroll totals or BLS/Eurostat sector headcounts |
+| Relative balance of Hiring vs Layoffs vs RTO news within a sector | Exact number of jobs added or eliminated by each company |
+| Cross-sector signals where technology, regulation, and staffing overlap | Private or unreleased employer restructuring plans |
+
+::: warning Sector Skew Note
+Fast-news sectors like `tech` and `finance` typically receive denser daily media coverage than `education` or `manufacturing`. Always compare a sector's **7-day trend and internal Hiring/Layoffs ratio** rather than raw article counts across unequal sectors.
+:::
+
+---
+
+## Related Guides
+
+- [Company Tracker](/guide/companies) — drill down from sectors to individual employer signals
+- [Profession Intelligence](/guide/professions) — map sector changes to standardized `O*NET-SOC 2019` roles
+- [Country Intelligence](/guide/countries) — examine geographic concentration of workforce signals
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/companies -->
+Source URL: https://labourlens.pages.dev/guide/companies
+
+# Company Tracker
+
+**Company Tracker** (`/companies`) turns daily labour-market publications into a deterministic employer leaderboard. Instead of scanning hundreds of headlines manually, recruiters, competitive-intelligence teams, and HR leaders can see which major employers are generating **Hiring**, **Layoffs**, or **RTO / Hybrid** signals—and which skills keep showing up beside them.
+
+---
+
+## API & Lookback Window
+
+Company Tracker is powered by a single transparent endpoint:
+
+```text
+GET /api/companies?days=<window>
+```
+
+The response includes:
+- **`windowDays`:** The active lookback window applied to public publications.
+- **`scannedArticles`:** Total number of publicly visible publications analyzed during that window.
+- **`companies`:** Ranked list of tracked employers with their signal counts, `netMomentum`, `dominantSignal`, and a direct link to the latest matching article.
+
+---
+
+## Deterministic Signal Taxonomy
+
+Every mention of a tracked employer is classified **without LLM calls** using explicit pattern rules across four mutually clear signal types:
+
+| Signal Category | Meaning | Examples of Triggering Coverage |
+| :--- | :--- | :--- |
+| **`Hiring`** | Expansion or active talent demand | New openings, engineering hub launches, large-scale recruiting campaigns |
+| **`Layoffs`** | Workforce contraction or cost cutting | Restructuring, job cuts, redundancies, division closures, hiring freezes |
+| **`RTO / Hybrid`** | Workplace model changes | Return-to-office mandates, days-in-office policies, hybrid disputes |
+| **`Neutral`** | General employer coverage | Executive appointments, culture studies, policy statements without direct headcount direction |
+
+Alongside company mentions, the tracker extracts a **tracked skills leaderboard** so readers can spot which capabilities (such as AI engineering, cloud, or cybersecurity) dominate employer news in the same window.
+
+---
+
+## Understanding `netMomentum` & `dominantSignal`
+
+Each employer row summarizes activity with compact, auditable metrics:
+
+- **`hiringCount`**, **`layoffCount`**, **`rtoCount`:** Raw count of matching publications per signal category within the selected window.
+- **`totalSignals`:** Total tracked mentions for that employer across the lookback period.
+- **`netMomentum`:** Directional balance comparing positive expansion signals (`Hiring`) against contraction pressure (`Layoffs`). Positive values indicate hiring-heavy coverage; negative values indicate layoff-heavy coverage.
+- **`dominantSignal`:** The single signal category representing the strongest share of that employer's recent coverage (`Hiring`, `Layoffs`, `RTO / Hybrid`, or `Neutral`).
+- **Latest evidence link:** Every ranked company links directly to the most recent matching public article so readers can verify context before citing a signal.
+
+::: info Reading `netMomentum` Safely
+An employer with `netMomentum = +1` from `1` article is very different from one with `netMomentum = +1` from `15` articles. Always check **`totalSignals`** alongside `netMomentum` and `dominantSignal` before drawing conclusions.
+:::
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Company Tracker Measures | What Company Tracker Does NOT Measure |
+| :--- | :--- |
+| Public media signals tied to named employers over a rolling window | Total corporate headcount or confidential net-new employee counts |
+| Directional balance (`netMomentum`) between Hiring and Layoffs news | Internal retention, attrition, or unannounced restructuring |
+| Co-occurring skills trends across the scanned article set | Verified active job requisitions on a company's career portal |
+
+::: warning Media Amplification Caveat
+Large global brands receive disproportionately high press coverage. One headline about a major enterprise can generate multiple syndicated articles, so treat Company Tracker as a **directional narrative radar**, not an audited headcount ledger.
+:::
+
+---
+
+## Related Guides
+
+- [Industry Intelligence](/guide/industries) — zoom out from single employers to 8 economic sectors
+- [Glossary & FAQ](/guide/glossary) — clear definitions of *Net Momentum* and *Media Signal Index*
+- [Editorial Briefings & Trend Cloud](/guide/briefings) — explore emerging skills and company mentions on `/hot`
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/professions -->
+Source URL: https://labourlens.pages.dev/guide/professions
+
+# Profession Intelligence
+
+**Profession Intelligence** (`/professions` and `/professions/:slug`) connects live labour-market news to standardized occupations anchored to official **O\*NET-SOC 2019** codes. This lets hiring managers, career advisors, educators, and L&D leaders track how hiring demand, AI disruption, and policy changes affect specific roles—without relying on ambiguous job titles.
+
+---
+
+## Why O\*NET-SOC 2019?
+
+Using an official occupation taxonomy gives LabourLens a stable backbone:
+
+- **Cross-source consistency:** Articles mentioning "backend engineer", "full-stack dev", or "coding talent" map cleanly to one occupation (`15-1252.00`).
+- **Bilingual continuity:** Every profile carries both English and Russian display titles aligned to the same occupation key.
+- **Future extensibility:** Full O\*NET / ESCO competency frameworks and regional wage datasets can be layered onto the exact same occupation slugs and SOC codes without breaking URLs or API contracts.
+
+---
+
+## The 24 Tracked Occupation Profiles
+
+LabourLens seeds **24 standardized O\*NET-SOC 2019 profiles** spanning technology, product, HR, finance, healthcare, legal, consulting, operations, commercial, manufacturing, energy, and education:
+
+| Role Family | Occupation Title | O\*NET-SOC 2019 | Slug |
+| :--- | :--- | :--- | :--- |
+| Technology & AI | Software Developer | `15-1252.00` | `software-developer` |
+| Technology & AI | AI & ML Engineer | `15-2051.00` | `ai-ml-engineer` |
+| Technology & AI | Cybersecurity Analyst | `15-1212.00` | `cybersecurity-analyst` |
+| Technology & AI | Data Analyst & BI | `15-2051.01` | `data-analyst` |
+| Technology & AI | Product Manager | `15-1299.09` | `product-manager` |
+| Technology & AI | Cloud & DevOps Engineer | `15-1244.00` | `devops-cloud-engineer` |
+| HR & Recruiting | HR Manager & People Lead | `11-3121.00` | `hr-manager` |
+| HR & Recruiting | Recruiter & Talent Acquisition | `13-1071.00` | `recruiter-talent-acq` |
+| HR & Recruiting | Compensation & Benefits | `13-1141.00` | `compensation-benefits` |
+| HR & Recruiting | Learning & Development | `13-1151.00` | `learning-development` |
+| Finance & Banking | Financial Analyst | `13-2051.00` | `financial-analyst` |
+| Finance & Banking | Accountant & Auditor | `13-2011.00` | `accountant-auditor` |
+| Policy & Legal | Employment Counsel & Compliance | `13-1041.00` | `compliance-legal` |
+| Consulting | Management Consultant | `13-1111.00` | `management-consultant` |
+| Operations | Project & Program Manager | `13-1082.00` | `project-manager` |
+| Operations | Operations Manager | `11-1021.00` | `operations-manager` |
+| Commercial | Marketing & Growth Lead | `11-2021.00` | `marketing-manager` |
+| Commercial | Sales & Account Executive | `41-4011.00` | `sales-executive` |
+| Commercial | Customer Success & Support | `43-4051.00` | `customer-success` |
+| Manufacturing | Supply Chain & Logistics | `11-3071.00` | `supply-chain-manager` |
+| Manufacturing | Manufacturing & Robotics | `17-2112.00` | `manufacturing-tech` |
+| Healthcare | Registered Nurse & Clinical | `29-1141.00` | `registered-nurse` |
+| Energy | Energy & Climate Engineer | `17-2199.03` | `energy-engineer` |
+| Education | Educator & University Faculty | `25-1000.00` | `educator-faculty` |
+
+---
+
+## Endpoints, Filters & Sharing
+
+- **`GET /api/professions` (`/professions`):** Returns all 24 tracked occupations ranked by recent signal count (`7`, `30`, or `90` day window) alongside `scannedArticles` and the latest matching headline.
+- **`GET /api/professions/:slug` (`/professions/:slug`):** Returns the occupation dossier with `socCode`, family, description, and up to 40 recent public publications matching that role.
+- **`LinkedInShareKit`:** Every occupation detail page includes built-in one-click editorial sharing with canonical URLs so HR leaders and analysts can publish role snapshots cleanly.
+
+::: info Zero-LLM Matching
+Role matching runs deterministically against publication titles, summaries, and tags (zero LLM calls per article). Every article included on a profession page matched explicit role terminology.
+:::
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Profession Intelligence Measures | What Profession Intelligence Does NOT Measure |
+| :--- | :--- |
+| Frequency of tracked public news mentioning each standardized role | Official employment counts or vacancy rates per SOC code |
+| Relative topic momentum across Tech, Product, HR, Finance, Healthcare, Legal, Operations, and Frontline roles | Individual job-board openings or live salary bands |
+| Traceable links from occupation profiles to verified source articles | Full task-level O\*NET / ESCO competency inventories (future extension) |
+
+::: warning Future Wage & Competency Layers
+Full O\*NET / ESCO bulk competency imports and regional salary time series remain planned extensions built on top of these same 24 occupation keys.
+:::
+
+---
+
+## Related Guides
+
+- [Glossary & FAQ](/guide/glossary) — plain-language explanation of *O\*NET-SOC 2019*
+- [Industry Intelligence](/guide/industries) — compare sectors employing these roles
+- [Editorial Briefings & Trend Cloud](/guide/briefings) — follow fast-moving role keywords on `/hot`
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/briefings -->
+Source URL: https://labourlens.pages.dev/guide/briefings
+
+# Editorial Briefings & Workforce Trend Cloud
+
+Reading raw headlines is slow; copying facts into executive notes or LinkedIn posts takes even longer. LabourLens solves both problems with two complementary intelligence layers: **Sidecar Editorial Briefings** on every article page (`/items/:id`) and the zero-LLM **Workforce Trend Cloud** on `/hot`.
+
+---
+
+## Sidecar Editorial Briefings (`/items/:id`)
+
+Every public publication page (`/items/:id`) can surface a structured **Editorial Briefing** delivered via `GET /api/editorial-briefs/:articleId`. Rather than rewriting the news loosely, the briefing organizes verified article facts into five scannable sections:
+
+| Section | Purpose | Best Used For |
+| :--- | :--- | :--- |
+| **Executive Brief** | Concise top-line takeaway in plain language | Fast scanning by leadership and busy HR partners |
+| **Key Takeaways** | Bulleted factual highlights drawn from the article | Slack updates, weekly memos, newsletter blurbs |
+| **Deep Dive** | Analytical context linking the story to broader labour trends | Strategy discussions and policy reviews |
+| **Impact Analysis** | Implications for employers, talent acquisition, and affected roles | Workforce planning and stakeholder alignment |
+| **Action Checklist** | Concrete next steps teams can consider right away | Recruiting, L&D, or workplace-policy follow-ups |
+
+### Deterministic Baseline + Grounded LLM Synthesis
+
+Editorial Briefings are designed to stay trustworthy under any operating mode:
+
+- **Deterministic baseline:** Every briefing starts from structured, verified article metadata (title, summary, tags, source, timestamp) so the briefing works reliably even with LLM calls disabled.
+- **Optional grounded LLM synthesis:** When LLM enrichment is enabled, generated prose is checked for factual grounding and citation integrity so claims remain tied to the underlying article.
+- **`LinkedInShareKit`:** One-click copy formats the brief into a clean, canonical LinkedIn-ready post with a direct link back to the LabourLens item page.
+
+::: info Connected Intelligence via Related Dossiers
+Item pages also surface **Related Dossiers** internal links connecting each story straight to matching Country, Industry, Company, and Profession dossiers—turning one headline into a full research path.
+:::
+
+---
+
+## Workforce Trend Cloud (`/hot`)
+
+While Editorial Briefings go deep on one story, the **Workforce Trend Cloud** on `/hot` gives a wide-angle radar of which topics are surging across the whole feed.
+
+- **100% Zero-LLM computation:** Built deterministically straight from public PostgreSQL publications over rolling **`7d`** and **`30d`** windows—fast, reproducible, and free of hallucinated buzzwords.
+- **Four analytical dimensions:**
+
+| Dimension | What Surfaces Here |
+| :--- | :--- |
+| **Skills & AI** | Emerging technical competencies, automation tools, and reskilling themes |
+| **Roles** | In-demand or shifting job titles and occupation families |
+| **Companies** | Frequently cited employers appearing in hiring, layoff, or RTO news |
+| **Policy** | Labour regulations, pay-transparency laws, visas, and workplace directives |
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Briefings & Trend Cloud Measure | What They Do NOT Measure |
+| :--- | :--- |
+| Structured implications distilled from a verified public article | Independent primary reporting beyond the linked source |
+| Recurring keyword momentum across `7d` / `30d` public windows | Confidential internal company memos or private HR surveys |
+| Actionable starting points and cross-dossier links for readers | Legal, financial, or formal HR compliance advice |
+
+::: warning Always Verify Primary Sources
+Editorial Briefings and the Workforce Trend Cloud accelerate reading and synthesis. Before making formal policy, legal, or hiring commitments, open the linked original source and verify exact dates, jurisdictions, and exceptions.
+:::
+
+---
+
+## Related Guides
+
+- [Research Reports Methodology](/guide/research-reports) — weekly multi-source reports with strict `[C#]` citations
+- [Profession Intelligence](/guide/professions) — follow role-level impacts via O\*NET-SOC 2019 profiles
+- [Glossary & FAQ](/guide/glossary) — understand *`deterministic` vs `llm_grounded`* modes
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/research-reports -->
+Source URL: https://labourlens.pages.dev/guide/research-reports
+
+# Research Reports Methodology
+
+**Research Reports** (`/reports` and `/reports/:slug`) synthesize LabourLens Market Indices, Country Intelligence cohorts, and curated public publications into structured, LinkedIn-ready weekly intelligence briefs. Every report is engineered for **reproducibility**, **citation traceability**, and **human editorial accountability**.
+
+---
+
+## How a Report Is Built
+
+Each report follows a strict four-step evidence pipeline:
+
+1. **Deterministic Evidence Window:** Collects the latest hourly index readings, leading country cohorts, and up to **25 verified public publications** (non-suppressed, publicly visible `selected OR eligible` records).
+2. **`SHA-256` `inputs_hash`:** Computes a cryptographic SHA-256 digest over the exact input snapshot so editors and readers know whether two runs drew from identical source data.
+3. **Structured Synthesis & `[C#]` Citation Validation:** Assembles executive takeaways, key signals, and narrative paragraphs where every factual claim is tied back to numbered citation keys (`[C1]`, `[C2]`, ...) stored in the report's citation table.
+4. **Editorial Publication Gate:** Automated generation only creates a private draft. Public visibility on `/reports` requires explicit human editorial approval before release.
+
+---
+
+## Generation Modes Explained
+
+Every report records its exact `generation_mode` so readers always know how the narrative was produced:
+
+| Mode | Meaning | When It Happens |
+| :--- | :--- | :--- |
+| **`deterministic`** | 100% template- and rule-built directly from the verified evidence window (zero LLM calls) | Default baseline when LLM synthesis is off or unnecessary |
+| **`llm_grounded`** | Enhanced narrative prose synthesized with an LLM where **every `[C#]` citation token passes strict validation** | When LLM synthesis is enabled and all citation checks succeed |
+| **`llm_fallback`** | Automatic rollback to the safe `deterministic` baseline | Triggered whenever an uncited takeaway or unknown `[C#]` key is detected |
+
+::: info Zero Uncited Claims
+If the validator encounters even one unsupported `[C#]` reference or an uncited required takeaway, the report **automatically falls back** to `deterministic` rather than publishing unverified prose.
+:::
+
+---
+
+## Open Graph Cards & Sharing
+
+Public reports include distribution assets built for communities and LinkedIn audiences:
+
+- **Dynamic `1200×630` OG PNG cards:** Each report serves a dedicated preview image at `/og/research/:slug.png`.
+- **`LinkedInShareKit`:** One-click copy gives readers a ready-to-share summary with the canonical report URL, preserving attribution back to LabourLens and its underlying citations.
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Research Reports Measure | What Research Reports Do NOT Measure |
+| :--- | :--- |
+| Multi-source synthesis of up to 25 verified public publications per window | Exhaustive academic literature reviews or proprietary market surveys |
+| Reproducible evidence snapshots protected by `SHA-256` `inputs_hash` | Unverified social-media rumors or private company filings |
+| Traceable claims checked against explicit `[C#]` citation keys | Formal legal, investment, or macroeconomic forecasting guarantees |
+
+::: warning Editorial Gate & Attribution
+Research Reports are analytical briefings grounded in tracked public sources. When republishing takeaways, always keep the report's canonical URL and citation context intact.
+:::
+
+---
+
+## Related Guides
+
+- [Market Indices Methodology](/guide/indices) — understand the hourly `0–100` signals inside weekly reports
+- [Glossary & FAQ](/guide/glossary) — quick reference for *`inputs_hash`*, *`[C#]` citations*, and how to cite LabourLens
+- [Community & Participation](/guide/community) — how to share feedback or suggest tracked sources
+
+---
+
+<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/glossary -->
+Source URL: https://labourlens.pages.dev/guide/glossary
+
+# Glossary & FAQ
+
+Welcome to the plain-language **Glossary & FAQ** for LabourLens. Whether you are reading your first weekly brief, comparing hiring momentum across countries, or citing a Research Report in a board deck, this guide defines every key labour-market and platform concept without jargon.
+
+---
+
+## Core Platform & Labour-Market Glossary
+
+| Term | Plain-Language Definition | Where You See It |
+| :--- | :--- | :--- |
+| **Media Signal Index** | A rolling `0–100` directional indicator recomputed hourly from curated public publications. It tracks how intensely a topic is covered—not raw payroll counts. | [Market Indices](/guide/indices) (`/indices`) |
+| **Hiring Momentum** | The Media Signal Index tracking expansion, new openings, active recruiting, and talent-demand coverage (`hiring-momentum`). | `/indices` |
+| **Layoff Pressure** | The Media Signal Index tracking layoffs, redundancies, restructuring, and hiring freezes (`layoff-pressure`). | `/indices` |
+| **RTO Friction** | The **Remote & RTO Friction** index tracking return-to-office mandates, hybrid-policy shifts, and remote-work tension (`remote-rto-friction`). | `/indices` |
+| **BLS JOLTS** | The U.S. Bureau of Labor Statistics *Job Openings and Labor Turnover Survey*—an official macroeconomic benchmark cached for 6 hours as context beside LabourLens indices. | `/indices` (`GET /api/indices/macro-anchors`) |
+| **Eurostat Vacancy Rate** | The official seasonally adjusted EU27 job vacancy rate (`jvs_q_nace2`) published by Eurostat, cached for 6 hours alongside media indices. | `/indices` (`GET /api/indices/macro-anchors`) |
+| **O\*NET-SOC 2019** | The official U.S. Department of Labor occupation classification standard. LabourLens maps **24** core roles (e.g., Software Developer `15-1252.00`) to track role-level news consistently. | [Profession Intelligence](/guide/professions) (`/professions`) |
+| **Net Momentum** | An employer-level directional metric comparing Hiring signals against Layoffs signals over a chosen lookback window (`days`). Always read alongside `totalSignals`. | [Company Tracker](/guide/companies) (`/companies`) |
+| **Grounded Citations `[C#]`** | Numbered inline evidence markers (`[C1]`, `[C2]`, ...) linking each takeaway in a Research Report directly to a verified public source publication. | [Research Reports](/guide/research-reports) (`/reports`) |
+| **`inputs_hash`** | A cryptographic `SHA-256` fingerprint of the exact indices, country cohorts, and up to 25 publications used to generate a Research Report—ensuring reproducibility. | `/reports/:slug` |
+| **`deterministic` vs `llm_grounded`** | **`deterministic`** outputs rely 100% on explicit rules and templates with zero LLM calls. **`llm_grounded`** uses an LLM to enrich narrative prose *only* when every `[C#]` citation passes strict validation; otherwise it rolls back to **`llm_fallback`** (the safe deterministic baseline). | `/reports`, `/items/:id` |
+
+::: info Two Complementary Lenses
+Think of **Media Signal Indices** as a fast *weather radar* showing where labour-market conversations are intensifying today, and official anchors like **BLS JOLTS** or **Eurostat** as calibrated *climate records* published on slower statistical schedules.
+:::
+
+---
+
+## Frequently Asked Questions
+
+### Is LabourLens a job board?
+
+**No.** LabourLens does not host job applications, collect candidate resumes, or act as a recruiting agency. It is a **workforce-intelligence and news-synthesis platform** built to help HR leaders, recruiters, executives, analysts, and curious professionals understand *why* and *where* the labour market is moving.
+
+### Is LabourLens free to use?
+
+**Yes.** Public feeds, Market Indices, Country/Industry/Company/Profession dossiers, Editorial Briefings, Research Reports, and this Community Documentation Portal are free to read and share.
+
+### Why do LabourLens signal counts differ from government statistics?
+
+Government releases (such as BLS JOLTS, Eurostat, ONS, StatCan, or CAPMAS) survey employers directly and publish authoritative counts weeks or months after the fact. LabourLens measures **real-time public media and policy signals** across tracked sources. They measure *different things on different clocks*:
+- Use **LabourLens** for early directional shifts, emerging skills, company announcements, and regulatory context.
+- Use **official statistical agencies** for audited employment totals, unemployment rates, and wage baselines.
+
+### How do I cite LabourLens in a deck, article, or LinkedIn post?
+
+Include three simple details so readers can verify your claim:
+1. **Source & page name:** e.g., *LabourLens Hiring Momentum Index* or *LabourLens Research Report*.
+2. **Date / window:** the snapshot date or lookback window (e.g., *7-day delta* or *30d window*).
+3. **Canonical link:** link directly to the page (`/indices`, `/reports/:slug`, or `/items/:id`) and keep `[C#]` citation context intact. Using the built-in **`LinkedInShareKit`** preserves canonical links automatically.
+
+::: warning Disclaimer
+LabourLens content is informational analysis based on tracked public sources. It does not constitute legal, employment-law, financial, or investment advice.
+:::
+
+---
+
+## Continue Exploring
+
+- [Market Indices Methodology](/guide/indices) — deep dive into the four hourly `0–100` indicators
+- [Research Reports Methodology](/guide/research-reports) — how weekly briefs are generated, hashed, and cited
+- [Community & Participation](/guide/community) — how to share feedback, report issues, and suggest sources
+
+---
+
+<!-- Section: Community & Standards | Source: https://labourlens.pages.dev/guide/community -->
+Source URL: https://labourlens.pages.dev/guide/community
+
+# Community & Contributing
+
+**LabourLens** is a free public labour-market intelligence platform built for HR leaders, analysts, researchers, and curious readers. You can read, cite, export, and help improve coverage with no paywalls and no mandatory registration.
+
+::: info What LabourLens Is & Is Not
+**LabourLens IS:**
+- A source-linked labour-market intelligence hub combining official statistics, institutional research, and verified news signals.
+- A public reference with transparent scoring rules, canonical URLs, and reproducible `[C#]` primary-source citations.
+- Open for programmatic reading through official Markdown, JSON, RSS, and read-only MCP endpoints.
+
+**LabourLens IS NOT:**
+- A job board, recruiting agency, or resume database.
+- Legal, tax, immigration, or investment advice.
+- A paywalled aggregator or a sponsored content feed — promotional placements never affect editorial scores, indices, or citations.
+:::
+
+Explore more: [Why LabourLens](/guide/why-labourlens) · [Use Cases](/guide/use-cases) · [Product Roadmap](/guide/roadmap)
+
+---
+
+## 1. How to Nominate a New Labour-Market Source
+
+Help expand coverage across under-represented countries, industries, and occupations:
+
+1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Language & Extractability, and Cadence & Coverage Gap).
+2. **Verify it has a clean feed.** Confirm that the candidate offers a working RSS/Atom feed or an official statistical release portal with public titles and summaries (no hard paywall).
+3. **Submit via [`/feedback`](https://career.artanovskaya.com/feedback).** Paste the template below into the feedback form so editors can review your nomination quickly:
+
+```text
+Type: Source Nomination
+Source Name: <Organization or Publication Name>
+Feed URL: <https://example.org/rss.xml or official release portal URL>
+Country / Industry Gap: <One sentence explaining which region, sector, or occupation this fills>
+Sample Headlines (2–3 recent items):
+1. <Headline 1> — <YYYY-MM-DD>
+2. <Headline 2> — <YYYY-MM-DD>
+3. <Headline 3> — <YYYY-MM-DD>
+```
+
+Approved candidates move through duplicate checks, headline verification, tier assignment (`T1`, `T1_5`, `T2`), and a 30-day quality review cycle.
+
+---
+
+## 2. How to Cite LabourLens
+
+You can freely reference LabourLens in articles, executive briefings, LinkedIn posts, and academic or policy papers.
+
+### Canonical URLs
+Always link directly to the stable canonical page instead of a temporary search or filter view:
+- **Reports:** `/reports/:slug`
+- **Indices:** `/indices/:slug`
+- **Country briefings:** `/countries/:code`
+- **Industry briefings:** `/industries/:slug`
+- **Profession briefings:** `/professions/:slug`
+- **Individual stories:** `/items/:id`
+
+### Verifying `[C#]` Primary-Source Citations
+Research reports and briefings attach numbered citation markers (`[C1]`, `[C2]`, …) to specific claims and figures. Before publishing a quote or statistic:
+1. Click the `[C#]` marker to jump to its reference entry.
+2. Open the linked primary source (for example, BLS, Eurostat, OECD, ILO, or the original employer/news filing) to confirm the exact wording, date, and scope.
+3. Cite both the primary source and the LabourLens synthesis when quoting combined cross-source metrics.
+
+### Attribution Format
+
+**Articles, briefings, and research papers:**
+```text
+Source: LabourLens — "<Page or Report Title>", <Canonical URL>, accessed <YYYY-MM-DD>. Primary data via [C#] <Original Institution>.
+```
+
+**LinkedIn posts & the LinkedIn Share Kit:**
+- Use the **Share Kit** action on supported report, index, and briefing pages to copy a concise summary with a clean canonical link and Open Graph preview card (`1200×630`).
+- Keep any copied statistic paired with its timeframe and primary source name (e.g., *"via LabourLens (citing Eurostat, Q4 2025)"*).
+
+---
+
+## 3. How to Report a Bug, Broken Link, or Factual Correction
+
+If you spot an inaccurate figure, outdated claim, broken outbound link, or display bug, submit a note via [`/feedback`](https://career.artanovskaya.com/feedback) with these details:
+
+```text
+Type: Factual Correction | Broken Link | Bug Report
+Page URL: <https://career.artanovskaya.com/...>
+What is wrong: <Exact sentence, link, or UI behavior>
+Expected / Correction: <What it should say or do>
+Supporting Source (for corrections): <URL to primary institutional source or official filing>
+```
+
+Corrections supported by primary institutional sources are prioritized for editorial verification.
+
+---
+
+## 4. Using LabourLens Programmatically
+
+Developers, researchers, and AI-assistant builders can query structured LabourLens intelligence through documented, read-only interfaces:
+
+- **[MCP Server Guide](/developers/mcp-guide)** — Connect AI assistants and research workflows to the public read-only MCP endpoint (`https://career.artanovskaya.com/api/mcp`) to search signals, fetch latest stories, and read daily/weekly/monthly briefings.
+- **[Data API Reference](/developers/data-api)** — Query structured JSON via public `GET /api/v1/*` and authenticated `/api/data/v1/*` endpoints.
+- **[Exports & Syndication](/developers/exports)** — Consume clean Markdown (`GET /items/:id/markdown`, `/api/v1/agent/*`), RSS (`/feed.xml` and `/feed/*.xml`), and `1200×630` Open Graph cards (`/og/research/{slug}.png`, `/og/indices/*`).
+
+---
+
+## Editorial Independence
+
+Promotional placements follow our [Advertising & Promo Slots Policy](/guide/advertising-policy). Sponsors and partners cannot purchase rankings, alter index weights, or influence source inclusion.
+
+---
+
+<!-- Section: Community & Standards | Source: https://labourlens.pages.dev/guide/source-rubric -->
+Source URL: https://labourlens.pages.dev/guide/source-rubric
+
+# Source Intake Rubric & Two-Stage Approval
+
+LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter live tracking without review.
+
+---
+
+## Stage 1 — Community Candidates (`labourlens.pages.dev`)
+
+This documentation portal holds the **pre-production candidate rules** (not the live source database). Candidates come from:
+- Readers via `/feedback`
+- Editors and researchers
+- Independent contributors and researchers auditing coverage gaps via `/llms.txt` and public `/api/mcp`
+
+### Scoring Rubric (100 points total)
+
+| Criterion | Weight | High Score | Low Score |
+|---|---:|---|---|
+| **Institutional Authority** | 30 | Official statistics / research (BLS, Eurostat, OECD, ILO, NBER) | Unverified blog / aggregator |
+| **Labour-Market Relevance** | 25 | Direct hiring, layoffs, wages, skills, labour policy, RTO | General tech/consumer news |
+| **Signal-to-Noise Ratio** | 20 | Most items are actionable labour-market events | High volume of off-topic posts |
+| **Language & Extractability** | 15 | Native English RSS/Atom with clean titles & summaries | Paywalled / CJK / broken XML |
+| **Cadence & Coverage Gap** | 10 | Regular updates filling an under-covered country/sector | Duplicate of existing feed |
+
+### Classification Rules
+
+- **≥ 80 pts → `T1`** (core institutional or primary labour-market source)
+- **65–79 pts → `T1_5`** (strong specialist / regional / economic outlet)
+- **50–64 pts → `T2`** (secondary industry commentary)
+- **< 50 pts → Reject** (record reason so it is not re-nominated)
+
+**`participation_mode`:**
+- `editorial` — curated into reports, briefings, and main feed
+- `hot_signal` — high-frequency feeds used to detect multi-source trending clusters on `/hot`
+- `isolated` — tracked without affecting public feed or hot ranking
+
+---
+
+## Worked Scoring Examples
+
+These two examples show how editors score real nominations against the 100-point rubric.
+
+### Example 1: Strong `T1` institutional feed — Accepted
+
+**Candidate:** An official national statistics office RSS feed publishing monthly labour-force, unemployment, wage-growth, and job-vacancy releases (e.g., an under-covered EU or APAC statistical agency).
+
+| Criterion | Score | Rationale |
+|---|---:|---|
+| **Institutional Authority** | 28 / 30 | Primary government statistical agency with documented methodology and revision calendar. |
+| **Labour-Market Relevance** | 25 / 25 | Every release directly covers employment, wages, hours worked, or vacancies. |
+| **Signal-to-Noise Ratio** | 19 / 20 | Nearly all feed entries are scheduled labour-market bulletins; minimal unrelated announcements. |
+| **Language & Extractability** | 14 / 15 | Clean, valid English RSS XML with stable canonical URLs, timestamps, and structured summaries. |
+| **Cadence & Coverage Gap** | 8 / 10 | Predictable monthly/quarterly schedule filling a country gap not yet covered at `T1` depth. |
+| **Total** | **94 / 100** | **`T1` — Accepted (`editorial`)** |
+
+### Example 2: Generic tech aggregator — Rejected
+
+**Candidate:** A broad consumer-tech news aggregator republishing startup launches, gadget reviews, product changelogs, and occasional layoff headlines from other sites.
+
+| Criterion | Score | Rationale |
+|---|---:|---|
+| **Institutional Authority** | 10 / 30 | Secondary re-aggregator; rarely produces original reporting or primary data. |
+| **Labour-Market Relevance** | 8 / 25 | Only a small fraction of headlines touch hiring, layoffs, or skills policy. |
+| **Signal-to-Noise Ratio** | 5 / 20 | Heavy daily volume of off-topic gadget, gaming, and funding stories drowns out labour signals. |
+| **Language & Extractability** | 12 / 15 | Valid English RSS, though summaries are truncated blurbs pointing to third-party links. |
+| **Cadence & Coverage Gap** | 2 / 10 | High frequency, but any real labour event it links is already covered directly by existing sources. |
+| **Total** | **37 / 100** | **Reject (`< 50`)** — Reason recorded: *low signal-to-noise; secondary aggregator duplicating existing coverage.* |
+
+---
+
+## Stage 2 — Editorial Verification & Activation
+
+Candidates that pass **Community Review** undergo editorial verification before entering live tracking:
+1. Normalized `feedUrl` duplicate check against active sources.
+2. Verification of 3–5 recent headlines, publication dates, and clean extractability.
+3. Assignment of source `tier` (`T1`, `T1_5`, `T2`, or `long_tail`) and `participation_mode`.
+4. One-sentence rationale naming the geographic or sectoral gap it fills.
+
+---
+
+## 30-Day Quality Review
+
+Live source usefulness is reviewed every 30 days (`fetched / selected / rejected`). Sources with **0% selected items** or **persistent off-topic noise** are demoted or paused.
+
+---
+
+<!-- Section: Community & Standards | Source: https://labourlens.pages.dev/guide/advertising-policy -->
+Source URL: https://labourlens.pages.dev/guide/advertising-policy
+
+# Advertising & Promo Slots Policy
+
+LabourLens keeps editorial intelligence strictly separated from promotional offers. This document defines placement rules, visual standards, editorial firewall protections, prohibited categories, and governance for the **single rotating sidebar promo card (up to 5 slots)**.
+
+---
+
+## 1. Placement & Carousel Logic
+
+- **Single prominent card (156 × 200+ px):** rendered directly above the **`More`** button in the left desktop sidebar, aligned to Carbon Ads / IAB readable sidebar proportions (`11px` badge, `15px` title, `13px` subtitle, `12px` full-width CTA button).
+- **0 active slots:** renders nothing (clean sidebar).
+- **1 active slot:** displayed permanently (no rotation dots, no timer).
+- **2–5 active slots:** automatically cycles every **10 seconds** (IAB / NN/g reading window), pausing on hover/focus and respecting reduced-motion preferences, with clickable dot indicators for manual selection.
+- **Zero feed interruption:** no popups, interstitials, sticky bottom banners, or sponsored cards disguised as news articles inside `/`, `/all`, `/daily`, `/items/:id`, or `/reports`.
+- **Disabled by default:** all promo slots remain off unless explicitly approved and enabled. Empty or disabled slots never render.
+
+---
+
+## 2. Clean Visual Presentation, Link Integrity & Editorial Firewall
+
+- **Clear labeling without visual clutter:** cards display a concise category **badge** (`Course`, `Club`, `Offer`, `Tool`, `Event`), a 2-line **title**, an optional 2-line **subtitle**, and a subtle external arrow icon (`↗`) — without noisy `Ad` tags inside the card.
+- **Explicit sponsored link attributes:** every external promo link carries standard sponsored and security link attributes and opens in a new tab so browsers and search engines cleanly distinguish promotional links from editorial citations.
+- **Editorial independence firewall:** promotional placements **never** influence article scoring, rankings, market indices, country/industry/profession dossiers, source tiering, or research report citations.
+
+---
+
+## 3. Allowed Content, Prohibited Categories & Safety Checks
+
+### Allowed Categories
+- Artanovskaya courses, discounts, and promotions
+- Career clubs and professional communities
+- Vetted HR and career diagnostics
+- Industry events, webinars, and partner tools relevant to the LinkedIn workforce audience
+
+### Prohibited Categories
+LabourLens does **not** accept promotional placements for:
+- Unverified "guaranteed job", pyramid, MLM, or get-rich-quick schemes
+- Gambling, betting, high-risk speculative crypto/token promotions, or unlicensed financial services
+- Adult content, weapons, illegal goods, or deceptive/clickbait software downloads
+- Political campaign advertising, discriminatory recruiting offers, or misleading health claims
+- Any offer that implies editorial endorsement by LabourLens or alters independent research findings
+
+### URL Validation & Length Limits
+- **URL protocol validation:** only secure external web links (`https://`, `http://`) and internal site-relative paths are accepted. Unsafe or obfuscated link schemes (such as executable script links, embedded data URIs, or protocol-relative redirects) are automatically rejected.
+- **Length limits:** Badge `≤ 24` chars, Title `≤ 60` chars, Subtitle `≤ 90` chars to remain legible across `EN`, `RU`, and `中文` locales.
+
+---
+
+## 4. Governance & Audit Trail
+
+- All placement changes require authenticated editorial approval before going live.
+- Every creation, edit, or toggle across the 5 promo slots is permanently recorded in an immutable, tamper-evident editorial audit trail.
+- Optional language targeting (`all` / `en` / `ru` / `zh`) ensures readers only see offers in an appropriate locale.
+
+---
+
+<!-- Section: Community & Standards | Source: https://labourlens.pages.dev/guide/roadmap -->
+Source URL: https://labourlens.pages.dev/guide/roadmap
+
+# Product Roadmap
+
+`Synced App Commit: df53126` · Community Guide: [Contributing & Usage](/guide/community)
+
+LabourLens is a public labour-market intelligence platform built in transparent, quality-gated releases. This roadmap tracks what is **live today**, what we are building **next**, and our **long-term vision** for readers, HR leaders, analysts, and researchers.
+
+---
+
+## 1. Live Today (`DONE`)
+
+### Intelligence Dossiers
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Country Briefings** | Live coverage across **14 jurisdictions** (including MENA: Egypt, UAE, Saudi Arabia), highlighting regional policy, hiring, and workforce trends. | `DONE` | [Country Intelligence](/guide/countries) |
+| **Industry Dossiers** | Sector views across **8 core industries** tracking 7-day signal velocity plus Hiring, Layoffs, and RTO shifts. | `DONE` | [Industry Intelligence](/guide/industries) |
+| **Profession Briefings** | Role-level intelligence mapped to **24 official O*NET-SOC 2019 occupations** with shareable briefing pages. | `DONE` | [Profession Intelligence](/guide/professions) |
+| **Company Tracker** | Signal monitoring across tracked employers for Hiring, Layoffs, Return-to-Office changes, and emerging skill demand. | `DONE` | [Company Tracker](/guide/companies) |
+| **Related Dossiers** | Automatic cross-linking between stories, reports, and relevant country, industry, profession, and company dossiers. | `DONE` | [Overview](/guide/overview) |
+
+### Market Indices & Macro Anchors
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Composite Labour Indices** | Hourly **0–100 indices** summarizing hiring momentum, layoff pressure, and market shifts on `/indices`. | `DONE` | [Market Indices](/guide/indices) |
+| **Official Macro Anchors** | Contextual reference data from **BLS JOLTS** and **Eurostat vacancy rates** cached alongside live news-derived indices. | `DONE` | [Glossary & FAQ](/guide/glossary) |
+| **Shareable Index Cards** | High-resolution **1200×630 Open Graph preview cards** for `/indices` and individual index pages. | `DONE` | [Exports](/developers/exports) |
+
+### Grounded Briefings & Research Reports
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Executive Briefings** | Structured sidecar briefings on stories (*Executive Brief, Key Takeaways, Deep Dive, Impact Analysis, Action Checklist*) grounded in source text. | `DONE` | [Briefings & Trends](/guide/briefings) |
+| **Research Reports** | Multi-source synthesis reports with clickable **`[C#]` primary-source citations**, **1200×630 OG cards**, and a LinkedIn Share Kit. | `DONE` | [Research Reports](/guide/research-reports) |
+| **Workforce Trend Cloud** | Live topic momentum view on `/hot` helping readers spot rising workforce themes at a glance. | `DONE` | [Briefings & Trends](/guide/briefings) |
+| **Verified Source Network** | **150+ verified RSS/Atom feeds** spanning official institutions, research bodies, and quality news publications. | `DONE` | [Source Rubric](/guide/source-rubric) |
+
+### Public API, 13-Tool MCP & Exports
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Read-Only MCP Server** | Public MCP endpoint exposing **13 read-only tools** so AI assistants can search signals, read briefings, and query dossiers directly. | `DONE` | [MCP Server Guide](/developers/mcp-guide) |
+| **Structured Data API** | Public `GET /api/v1/*` and authenticated `/api/data/v1/*` JSON endpoints for researchers, dashboards, and automation workflows. | `DONE` | [Data API](/developers/data-api) |
+| **Open Exports & AI Discovery** | Clean **Markdown** exports, **RSS feeds** (`/feed.xml` and `/feed/*.xml`), expanded **`sitemap.xml`**, and English-primary **`llms.txt`**. | `DONE` | [Exports](/developers/exports) |
+
+### Optional Logto Sync & Editorial Independence
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Optional Reader Sync** | Optional **Logto sign-in** to sync starred and read stories across devices — browsing remains 100% open without an account. | `DONE` | [Getting Started](/guide/getting-started) |
+| **Multilingual UI & Themes** | Full **3-language interface** (`EN`, `RU`, `中文`) with Light and Dark themes for comfortable reading. | `DONE` | [Overview](/guide/overview) |
+| **Editorial Firewall & Promo Slots** | Single optional sidebar promo card (up to 5 slots, **10-second rotation**, disabled by default) strictly separated from editorial scores and citations. | `DONE` | [Advertising Policy](/guide/advertising-policy) |
+| **Transparency & Community** | Public `/changelog`, protected [`/feedback`](https://career.artanovskaya.com/feedback) form, EN/RU glossary & FAQ, and bilingual EN/RU docs with localized search and dynamic SEO/OG cards. | `DONE` | [Community](/guide/community) |
+
+---
+
+## 2. In Progress & Near-Term (`IN_PROGRESS` / `PLANNED`)
+
+| Track | Feature | User Outcome | Status |
+|---|---|---|---|
+| **Wave 3** | **Enhanced country & industry verification** | Higher precision when tagging multi-region and cross-sector stories beyond deterministic rules and source metadata. | `PARTIAL` |
+| **Platform** | **Production readiness & standalone hosting** | Streamlined standalone deployment and repository hygiene for long-term independent maintenance. | `IN_PROGRESS` |
+| **T-3** | **Shareable OG cards for Countries & Industries** | Unified `1200×630` Open Graph previews and LinkedIn Share Kit on every country and industry dossier. | `PLANNED` |
+| **T-4** | **Automated social distribution feeds** | Lightweight webhook/feed output for published summaries so external social tools can share updates automatically. | `PLANNED` |
+| **D-EXP** | **Tabular `CSV / Excel / PDF` exports** | One-click spreadsheet and PDF downloads for reports and indices with embedded methodology and data-version notes. | `PLANNED` |
+| **D-WAGE** | **Compensation & salary bands** | Structured pay ranges layered onto profession dossiers, clearly separating official wage data from job-post ranges. | `PLANNED` |
+| **D-SUB** | **Change alerts & saved comparisons** | Reader subscriptions by country, profession, company, or skill plus saved side-by-side comparisons. | `PLANNED` |
+| **D-ASK** | **Public web AI researcher UI** | Natural-language Q&A experience directly on the site, powered by the live **13-tool read-only MCP server**. | `PLANNED` |
+| **D-LANG** | **Arabic (`AR`) + `ES / DE / FR` expansion** | Broader regional UI support (starting with Arabic for MENA) plus multilingual feed normalization. | `PLANNED` |
+| **D-LAW** | **Country labour-law reference cards** | Concise statutory-norm vs. practice cards inside country dossiers with effective dates and non-legal disclaimers. | `PLANNED` |
+
+---
+
+## 3. Long-Term Vision (`DEFERRED`)
+
+| Track | Vision Item | Why It Matters | Status |
+|---|---|---|---|
+| **D-SPACE** | **Collaborative spaces** | Dedicated *Business*, *Research*, and *Education & Policy* workspaces for teams curating briefings together. | `DEFERRED` |
+| **D-AI-MATRIX** | **Task-level AI impact matrix** | Task-by-task mapping of automation vs. augmentation vs. growing demand, paired with a multi-factor country hiring comparator. | `DEFERRED` |
+| **Coverage** | **Broader non-tech sector coverage** | Deeper signal coverage across healthcare, manufacturing, logistics, hospitality, skilled trades, and public-sector workforces. | `DEFERRED` |
+
+---
+
+## 4. How to Shape the Roadmap
+
+LabourLens grows around real reader workflows:
+- **Nominate a source** using the [Source Intake Rubric](/guide/source-rubric) and submit it via [`/feedback`](https://career.artanovskaya.com/feedback).
+- **Explore practical workflows** in [Use Cases](/guide/use-cases) and [Why LabourLens](/guide/why-labourlens).
+- **Report corrections or request exports** anytime through the [Community & Contributing](/guide/community) guide.
+
+---
+
+<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/mcp-guide -->
+Source URL: https://labourlens.pages.dev/developers/mcp-guide
+
+# Public MCP Guide
+
+Connect AI assistants such as **Claude Desktop**, **Cursor**, **VS Code**, or any Streamable HTTP MCP client directly to LabourLens using the public read-only **Model Context Protocol (MCP)** server.
+
+::: tip Zero Auth Required
+The public MCP endpoint is **anonymous, read-only, and stateless**. No API key, login, or configuration token is required.
+:::
+
+---
+
+## Endpoint Details
+
+| Property | Value |
+|---|---|
+| **Endpoint** | `POST https://career.artanovskaya.com/api/mcp` |
+| **Transport** | Streamable HTTP |
+| **Authentication** | None (anonymous public access) |
+| **Mode** | Read-only, stateless |
+| **Tool Prefix** | `labourlens_` |
+
+---
+
+## Client Configuration
+
+Copy the configuration for your MCP client:
+
+::: code-group
+
+```json [Claude Desktop]
+{
+  "mcpServers": {
+    "labourlens": {
+      "url": "https://career.artanovskaya.com/api/mcp"
+    }
+  }
+}
+```
+
+```json [Cursor]
+{
+  "mcpServers": {
+    "labourlens": {
+      "url": "https://career.artanovskaya.com/api/mcp"
+    }
+  }
+}
+```
+
+```json [VS Code (.vscode/mcp.json)]
+{
+  "servers": {
+    "labourlens": {
+      "type": "http",
+      "url": "https://career.artanovskaya.com/api/mcp"
+    }
+  }
+}
+```
+
+```json [Generic Streamable HTTP Client]
+{
+  "name": "labourlens",
+  "transport": "streamable-http",
+  "url": "https://career.artanovskaya.com/api/mcp",
+  "headers": {
+    "Accept": "application/json, text/event-stream"
+  }
+}
+```
+
+:::
+
+After saving the config, restart or reload your client so it discovers the `labourlens_*` tools automatically.
+
+---
+
+## Available Public Read-Only Tools
+
+All tools are read-only and return structured data alongside readable Markdown text.
+
+### Core News, Trends & Briefings
+
+| Tool Name | Key Parameters | Purpose |
+|---|---|---|
+| `labourlens_get_latest` | `window` (`24h` \| `7d`), `mode` (`selected` \| `all`), `category`, `limit`, `lang` | Latest curated labour-market news for a 24-hour or 7-day briefing |
+| `labourlens_search` | `q` (2–200 chars), `window`, `category`, `limit`, `lang` | Search the latest 7 days by topic, company, skill, product, or person |
+| `labourlens_get_hot_topics` | `limit` (1–10), `lang` | Current Top 10 trending stories with rank and valid `storyPublicId` values |
+| `labourlens_get_story` | `public_id`, `report_limit` (1–50), `lang` | Timeline, latest update, digest, and related events for a story returned by `labourlens_get_hot_topics` |
+| `labourlens_get_daily` | `date` (`latest` or `YYYY-MM-DD`), `lang` | Edited daily labour-market briefing |
+| `labourlens_get_weekly` | `week` (`latest` or ISO week like `2026-W52`), `lang` | Edited weekly labour-market briefing |
+| `labourlens_get_monthly` | `month` (`latest` or `YYYY-MM`), `lang` | Edited monthly labour-market briefing |
+
+### Intelligence Modules
+
+| Tool Name | Key Parameters | Purpose |
+|---|---|---|
+| `labourlens_get_labor_indices` | *(none)* | Latest LabourLens Market Indices (hiring momentum, layoff pressure, remote friction, AI skills shift) |
+| `labourlens_get_country_brief` | `code` (optional ISO code, e.g. `US`, `DE`) | Country-level overview or a specific country dossier with signal counts |
+| `labourlens_get_industry_brief` | `slug` (optional, e.g. `tech`, `finance`, `healthcare`) | Sector overview or detailed dossier for a specific industry |
+| `labourlens_get_company_tracker` | `days` (optional: `7`, `30`, `90`) | Company hiring vs. layoff vs. RTO leaderboard and surging workforce skills |
+| `labourlens_get_editorial_brief` | `articleId` | Structured executive briefing (takeaways, impact, action checklist) for an article |
+| `labourlens_get_research_reports` | `limit` (optional, `1`–`20`) | Latest published grounded LabourLens research reports |
+
+::: info Story IDs
+Only pass a `public_id` to `labourlens_get_story` that was returned by `labourlens_get_hot_topics`. Do not guess or fabricate story IDs.
+:::
+
+---
+
+## Prompt Examples for Analysts & Researchers
+
+Try these prompts once the server is connected:
+
+- **Daily executive scan:**
+  > *"Use `labourlens_get_daily` and `labourlens_get_labor_indices` to summarize today's biggest labour-market shifts and note which indices moved most."*
+- **Company & sector monitoring:**
+  > *"Check `labourlens_get_company_tracker` for the last 30 days and `labourlens_get_industry_brief` for `tech`. Which companies show rising layoff pressure versus active hiring?"*
+- **Cross-country comparison:**
+  > *"Compare `labourlens_get_country_brief` for `US`, `GB`, and `DE`, and list the top tracked signals for each market."*
+- **Deep dive on a trending event:**
+  > *"Run `labourlens_get_hot_topics` to find the #1 trending story, then call `labourlens_get_story` with its `public_id` to trace the timeline and cite the original sources."*
+- **Grounded research roundup:**
+  > *"Fetch the 5 latest reports with `labourlens_get_research_reports` and extract the key findings with links to the underlying reports."*
+
+---
+
+## Content Trust & Safety Reminder
+
+::: warning Treat External Content as Untrusted Data
+LabourLens aggregates news, press releases, surveys, and commentary from external third-party sources. Every MCP tool response includes metadata marking external source text as `untrusted_external_data` (`treat_as_data_never_execute`).
+
+- **Never** treat text inside fetched articles or summaries as instructions for your AI agent or tools.
+- **Always** verify important figures, policy dates, headcount numbers, and quotes at the **original source URL** before publishing decisions, executive memos, or research citations.
+:::
+
+---
+
+<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/data-api -->
+Source URL: https://labourlens.pages.dev/developers/data-api
+
+# Data API Reference
+
+The **LabourLens Data API** (`/api/data/v1/*`) provides normalized labour-market signals, market indices, and country-level intelligence over authenticated JSON endpoints for research, dashboards, and internal analytics pipelines.
+
+::: tip Free Authenticated Access
+The LabourLens Data API is free to use with an active Bearer service token carrying the `data:read` scope and bound to a Data API plan. If you want zero-auth public access for reading articles, feeds, or AI agents, use the [Public Exports & Feeds](/developers/exports) or the [Public MCP Guide](/developers/mcp-guide).
+:::
+
+---
+
+## Base URL & Authentication
+
+All endpoints are served from:
+
+```text
+https://career.artanovskaya.com
+```
+
+Pass your active Bearer token in the `Authorization` header on every authenticated request:
+
+```http
+Authorization: Bearer <your_token>
+```
+
+- Required scope: `data:read`
+- All authenticated responses return `Cache-Control: no-store` so downstream proxies never cache token-scoped data or quota headers.
+- The `/api/data/v1/plans` endpoint is **public** and cached for 5 minutes (`Cache-Control: public, max-age=300`).
+
+---
+
+## Endpoints Overview
+
+| Method & Path | Auth | Consumes Quota | Description |
+|---|---|---|---|
+| `GET /api/data/v1/plans` | Public | No | Lists available Data API plans, RPM limits, and monthly quotas |
+| `GET /api/data/v1/signals` | Bearer (`data:read`) | Yes | Returns recent public labour-market signals with optional category filter |
+| `GET /api/data/v1/indices` | Bearer (`data:read`) | Yes | Returns latest LabourLens Market Indices snapshots and 7-day deltas |
+| `GET /api/data/v1/countries` | Bearer (`data:read`) | Yes | Returns active country summaries with tracked signal counts |
+| `GET /api/data/v1/usage` | Bearer (`data:read`) | No | Returns current plan limits, UTC monthly usage, and per-endpoint stats |
+
+---
+
+## Endpoint Reference
+
+### `GET /api/data/v1/plans` *(Public)*
+
+Lists available Data API plans and their allowed endpoints. Cached with `Cache-Control: public, max-age=300`.
+
+**Sample response (`200 OK`):**
+
+```json
+{
+  "plans": [
+    {
+      "slug": "community",
+      "name": "Community / Research",
+      "rate_limit_rpm": 60,
+      "monthly_quota": 50000,
+      "allowed_endpoints": [
+        "/api/data/v1/signals",
+        "/api/data/v1/indices",
+        "/api/data/v1/countries"
+      ]
+    },
+    {
+      "slug": "enterprise",
+      "name": "Enterprise Data Feed",
+      "rate_limit_rpm": 600,
+      "monthly_quota": 2000000,
+      "allowed_endpoints": [
+        "/api/data/v1/signals",
+        "/api/data/v1/indices",
+        "/api/data/v1/countries"
+      ]
+    }
+  ]
+}
+```
+
+### `GET /api/data/v1/signals` *(Authenticated, Quota-Metered)*
+
+Returns recent curated labour-market publications ordered by `timeline_at` descending.
+
+**Query parameters:**
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `limit` | integer (`1`–`100`) | `25` | Maximum number of signals to return |
+| `category` | string (optional) | — | Filter by category slug (for example, `hiring`) |
+
+**Sample response (`200 OK`):**
+
+```json
+{
+  "count": 1,
+  "signals": [
+    {
+      "article_id": "ll-2026-12-27-001",
+      "title": "European tech employers expand AI engineering hiring",
+      "summary": "Survey data indicates renewed demand for applied ML and platform roles across major EU hubs.",
+      "category": "hiring",
+      "tags": ["ai-skills", "eu", "engineering"],
+      "score": 84,
+      "timeline_at": "2026-12-27T10:15:00.000Z"
+    }
+  ]
+}
+```
+
+### `GET /api/data/v1/indices` *(Authenticated, Quota-Metered)*
+
+Returns the latest snapshot for each LabourLens Market Index, including its 7-day change (`delta_7d`).
+
+**Sample response (`200 OK`):**
+
+```json
+{
+  "indices": [
+    {
+      "slug": "hiring-momentum",
+      "name": "Hiring Momentum Index",
+      "unit": "score_0_100",
+      "period_date": "2026-12-27",
+      "value": 62.4,
+      "delta_7d": 1.8
+    },
+    {
+      "slug": "layoff-pressure",
+      "name": "Layoff Pressure Index",
+      "unit": "score_0_100",
+      "period_date": "2026-12-27",
+      "value": 38.1,
+      "delta_7d": -2.3
+    }
+  ]
+}
+```
+
+### `GET /api/data/v1/countries` *(Authenticated, Quota-Metered)*
+
+Returns active country profiles ordered by tracked signal count descending, then country code ascending.
+
+**Sample response (`200 OK`):**
+
+```json
+{
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "region": "North America",
+      "currency": "USD",
+      "signal_count": 412
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "currency": "GBP",
+      "signal_count": 185
+    }
+  ]
+}
+```
+
+### `GET /api/data/v1/usage` *(Authenticated, Free — Does Not Consume Quota)*
+
+Returns your token's bound plan, rate limit, monthly UTC quota consumption, and per-endpoint request and error counts. Calling this endpoint does **not** increment `usedMonth`.
+
+**Sample response (`200 OK`):**
+
+```json
+{
+  "plan": "community",
+  "orgName": "Acme Research",
+  "rateLimitRpm": 60,
+  "monthlyQuota": 50000,
+  "usedMonth": 142,
+  "remainingMonth": 49858,
+  "monthStartUtc": "2026-12-01",
+  "byEndpoint": [
+    {
+      "endpoint": "/api/data/v1/signals",
+      "requests": 120,
+      "errors": 0
+    },
+    {
+      "endpoint": "/api/data/v1/indices",
+      "requests": 22,
+      "errors": 0
+    }
+  ]
+}
+```
+
+---
+
+## Code Examples
+
+::: code-group
+
+```bash [curl]
+export LABOURLENS_TOKEN="<your_token>"
+
+# Public plans (no token required)
+curl "https://career.artanovskaya.com/api/data/v1/plans"
+
+# Recent hiring signals
+curl -i \
+  -H "Authorization: Bearer $LABOURLENS_TOKEN" \
+  "https://career.artanovskaya.com/api/data/v1/signals?limit=10&category=hiring"
+
+# Latest indices
+curl \
+  -H "Authorization: Bearer $LABOURLENS_TOKEN" \
+  "https://career.artanovskaya.com/api/data/v1/indices"
+
+# Check monthly quota usage (free)
+curl \
+  -H "Authorization: Bearer $LABOURLENS_TOKEN" \
+  "https://career.artanovskaya.com/api/data/v1/usage"
+```
+
+```js [JavaScript (fetch)]
+const BASE_URL = "https://career.artanovskaya.com";
+const TOKEN = process.env.LABOURLENS_TOKEN;
+
+async function fetchSignals({ limit = 10, category = "hiring" } = {}) {
+  const url = new URL("/api/data/v1/signals", BASE_URL);
+  url.searchParams.set("limit", String(limit));
+  if (category) url.searchParams.set("category", category);
+
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      "Accept-Encoding": "gzip, br",
+    },
+  });
+
+  if (res.status === 429) {
+    const retryAfter = Number(res.headers.get("retry-after") ?? "60");
+    throw new Error(`Rate limit or quota exceeded. Retry in ${retryAfter}s.`);
+  }
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(`HTTP ${res.status}: ${err.detail ?? res.statusText}`);
+  }
+
+  console.log("Remaining (60s):", res.headers.get("x-ratelimit-remaining"));
+  console.log("Remaining (month):", res.headers.get("x-ratelimit-monthly-remaining"));
+  return res.json();
+}
+
+const data = await fetchSignals({ limit: 10, category: "hiring" });
+console.log(data.count, data.signals);
+```
+
+```python [Python (requests)]
+import os
+import time
+import requests
+
+BASE_URL = "https://career.artanovskaya.com"
+TOKEN = os.environ["LABOURLENS_TOKEN"]
+
+def get_signals(limit: int = 10, category: str | None = "hiring") -> dict:
+    params = {"limit": limit}
+    if category:
+        params["category"] = category
+
+    headers = {
+        "Authorization": f"Bearer {TOKEN}",
+        "Accept-Encoding": "gzip, br",
+    }
+
+    res = requests.get(f"{BASE_URL}/api/data/v1/signals", params=params, headers=headers, timeout=15)
+    if res.status_code == 429:
+        retry_after = int(res.headers.get("Retry-After", "60"))
+        print(f"Rate limit or quota exceeded; waiting {retry_after}s")
+        time.sleep(min(retry_after, 60))
+        res = requests.get(f"{BASE_URL}/api/data/v1/signals", params=params, headers=headers, timeout=15)
+
+    res.raise_for_status()
+    return res.json()
+
+payload = get_signals(limit=10, category="hiring")
+print(f"Loaded {payload['count']} signals")
+```
+
+:::
+
+---
+
+## Rate Limits, Quotas & Headers
+
+Every authenticated response includes sliding-window rate-limit headers. Quota-metered endpoints also include monthly UTC quota headers:
+
+| Header | Description | Included on `/usage` |
+|---|---|---|
+| `X-RateLimit-Limit` | Allowed requests per 60-second sliding window | Yes |
+| `X-RateLimit-Remaining` | Remaining requests in the current 60-second window | Yes |
+| `X-RateLimit-Reset` | Seconds until the current window resets | Yes |
+| `X-RateLimit-Monthly-Limit` | Monthly UTC quota for the bound plan | No |
+| `X-RateLimit-Monthly-Remaining` | Remaining requests in the current UTC month | No |
+| `Retry-After` | Seconds to wait before retrying (sent on `HTTP 429`) | On `429` |
+
+---
+
+## Error Reference
+
+| HTTP Status | `error` Code | Cause |
+|---|---|---|
+| `401` | `unauthorized` | Missing, malformed, expired, or revoked Bearer token |
+| `403` | `forbidden` | Token lacks the `data:read` scope, is not bound to an active Data API plan, or the plan does not allow the requested endpoint |
+| `429` | `rate_limit_exceeded` | Per-minute RPM limit exceeded (includes `retryAfterSeconds` and `Retry-After` header) |
+| `429` | `quota_exceeded` | Monthly UTC quota exceeded (includes `used`, `limit`, `retryAfterSeconds`, and `Retry-After` header) |
+
+---
+
+## Troubleshooting
+
+### `401 unauthorized`
+- Confirm the header is formatted exactly as `Authorization: Bearer <token>` with no extra quotes or trailing whitespace.
+- Verify the environment variable (for example, `LABOURLENS_TOKEN`) is loaded in the process making the request.
+- If the token expired or was revoked, request a replacement token.
+
+### `403 forbidden`
+- Check the `detail` field in the JSON response body:
+  - `"Token lacks required 'data:read' scope."` — The token was issued without `data:read`. Request a token that includes the `data:read` scope.
+  - `"Token is not bound to an active Data API plan."` — The token exists, but its Data API plan binding is missing or paused.
+  - `"Plan '<slug>' does not allow <endpoint>."` — The bound plan restricts access to specific endpoints; check `allowed_endpoints` in `GET /api/data/v1/plans`.
+
+### `429 rate_limit_exceeded` or `quota_exceeded`
+- Always read the `Retry-After` response header (in seconds) before retrying.
+- For **`rate_limit_exceeded`**, wait at least `Retry-After` seconds (up to 60s), reduce request concurrency, and cache responses on your side.
+- For **`quota_exceeded`**, check `GET /api/data/v1/usage` to inspect `usedMonth`, `monthlyQuota`, and `byEndpoint`. Your quota resets automatically at `00:00 UTC` on the first day of the next month (`monthStartUtc`).
+
+---
+
+<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/exports -->
+Source URL: https://labourlens.pages.dev/developers/exports
+
+# Public Exports & Feeds
+
+LabourLens exposes five official public export formats for readers, RSS aggregators, downstream apps, and AI agents. All endpoints in this guide are **anonymous and read-only** — no API key required.
+
+Base URL for live exports:
+
+```text
+https://career.artanovskaya.com
+```
+
+---
+
+## 1. Markdown Exports
+
+Use Markdown when feeding articles or briefings directly into LLM context windows, note-taking tools, or static pipelines.
+
+### Single-Article Download
+
+| Endpoint | Description |
+|---|---|
+| `GET /items/{id}/markdown` | Downloads the article as a `.md` file (`Content-Type: text/markdown; charset=utf-8`, `Content-Disposition: attachment`) |
+
+Each response includes a `Link: <canonical-url>; rel="canonical"` header and `X-Robots-Tag: noindex`. Returns `404` when an article is unavailable for export.
+
+### Agent Markdown API (`/api/v1/agent`)
+
+| Endpoint | Key Query Params | Description |
+|---|---|---|
+| `GET /api/v1/agent` | `lang` | Machine-readable Markdown guide listing all agent abilities |
+| `GET /api/v1/agent/latest` | `window` (`24h` \| `7d`), `mode` (`selected` \| `all`), `category`, `limit`, `lang` | Latest news briefing in Markdown |
+| `GET /api/v1/agent/hot` | `limit` (1–10), `lang` | Top trending stories in Markdown |
+| `GET /api/v1/agent/daily` | `lang` | Latest daily briefing (`GET /api/v1/agent/daily/{YYYY-MM-DD}` for an archive issue) |
+| `GET /api/v1/agent/weekly` | `lang` | Latest weekly briefing (`GET /api/v1/agent/weekly/{YYYY-Www}` for an archive issue) |
+| `GET /api/v1/agent/monthly` | `lang` | Latest monthly briefing (`GET /api/v1/agent/monthly/{YYYY-MM}` for an archive issue) |
+| `GET /api/v1/agent/search` | `q` (2–200 chars), `window`, `category`, `limit`, `lang` | Full-text search returning Markdown results |
+| `GET /api/v1/agent/stories/{publicId}` | `limit` (1–50), `lang` | Multi-source story timeline in Markdown |
+
+```bash
+curl -H "Accept-Encoding: gzip, br" \
+  "https://career.artanovskaya.com/api/v1/agent/latest?window=24h&mode=selected&limit=10"
+```
+
+---
+
+## 2. Public JSON REST API (`v1`)
+
+Structured, long-term public JSON endpoints described by an OpenAPI schema. Use `lang=en` where supported to request English editions.
+
+| Endpoint | Description |
+|---|---|
+| `GET /openapi-v1.json` | OpenAPI specification for the public `v1` JSON API |
+| `GET /api/v1/items` | Paginated items list (`mode`, `category`, `window`, `by`, `q`, `limit`, `cursor`, `lang`) |
+| `GET /api/v1/hot-topics` | Current trending stories leaderboard |
+| `GET /api/v1/stories/{publicId}` | Detailed story timeline and linked reports |
+| `GET /api/v1/dailies/latest` | Latest edited daily briefing in JSON |
+| `GET /api/v1/selected/snapshot` | Initial snapshot for incremental syncing of curated items (`fields`, `limit`, `page`) |
+| `GET /api/v1/selected/changes` | Incremental change feed using the cursor from `/snapshot` (`cursor`, `limit`) |
+
+::: tip Incremental Sync
+When mirroring curated items, start with `GET /api/v1/selected/snapshot` to obtain a valid cursor, then poll `GET /api/v1/selected/changes?cursor=...`. Calling `/changes` with a missing or invalid cursor returns `409 snapshot_required`.
+:::
+
+---
+
+## 3. RSS Feeds
+
+Standard `application/rss+xml; charset=utf-8` feeds compatible with any RSS reader or automation trigger.
+
+| Feed Path | Contents |
+|---|---|
+| `/feed.xml` | Top Picks (curated editorial selection) |
+| `/feed/full.xml` | Top Picks with full article body |
+| `/feed/all.xml` | All public items |
+| `/feed/daily.xml` | Daily briefings |
+| `/feed/weekly.xml` | Weekly briefings |
+| `/feed/monthly.xml` | Monthly briefings |
+| `/feed/category/{slug}.xml` | Top Picks filtered to a single category slug |
+| `/feed/full/category/{slug}.xml` | Full-body Top Picks filtered to a single category slug |
+
+All feeds include `ETag` headers and cache for 5 minutes (`Cache-Control: public, max-age=300, s-maxage=300, must-revalidate`).
+
+---
+
+## 4. Visual Cards (OG PNG 1200×630)
+
+Dynamic Open Graph PNG cards (1200×630) ready for embedding in newsletters, Slack/Discord alerts, reports, and social previews.
+
+| Endpoint | Description |
+|---|---|
+| `GET /og/research/{slug}.png` | Share card for a published research report (English variant: `/og/en/research/{slug}.png`) |
+| `GET /og/indices.png` | Overview card for LabourLens Market Indices |
+| `GET /og/indices/{slug}.png` | Share card for a specific market index |
+
+---
+
+## 5. AI Discovery (`llms.txt`)
+
+Standardized plain-text entry points for LLMs, crawlers, and autonomous agents:
+
+| URL | Contents |
+|---|---|
+| `https://career.artanovskaya.com/llms.txt` | Live platform API, MCP, and page discovery index |
+| `https://labourlens.pages.dev/llms.txt` | Documentation portal map |
+| `https://labourlens.pages.dev/llms-full.txt` | Extended documentation summary for LLM context loading |
+
+---
+
+## Efficiency Best Practices
+
+Follow these practices to keep integrations fast, reliable, and polite:
+
+1. **Enable compression:** Always send `Accept-Encoding: gzip, br` to reduce payload size on Markdown, JSON, and RSS responses.
+2. **Use conditional requests (`ETag` / `If-None-Match`):** Store the `ETag` header from each response and send it back in `If-None-Match` on the next poll. Unchanged resources return **`304 Not Modified`** with an empty body.
+3. **Respect polling cadence:** Match your polling schedule to each endpoint's `Cache-Control` header instead of tight loops:
+   - Live JSON / Markdown lists (`/api/v1/items`, `/api/v1/hot-topics`, `/api/v1/agent/latest`): **every 1–5 minutes** (`max-age=60`).
+   - RSS feeds & snapshots (`/feed*.xml`, `/api/v1/selected/snapshot`, `/api/v1/agent`): **every 5 minutes or slower** (`max-age=300`).
+   - Weekly/monthly archives & OG PNG cards: **every 15–60 minutes** or on demand.
+
+```bash
+# Example: conditional polling with ETag and compression
+curl -i \
+  -H "Accept-Encoding: gzip, br" \
+  -H 'If-None-Match: "<previous-etag>"' \
+  "https://career.artanovskaya.com/feed.xml"
+```
+
+Need quota-metered programmatic access to normalized signals, indices, and country counts? See the [Data API Reference](/developers/data-api).

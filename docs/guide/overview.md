@@ -1,3 +1,7 @@
+---
+description: "Learn what LabourLens by Artanovskaya is, how it curates global labour-market intelligence across 150+ feeds, and how readers, teams, and AI builders use it."
+---
+
 # What Is LabourLens?
 
 **LabourLens** is the Global Labour Market Intelligence Platform by **Artanovskaya**.

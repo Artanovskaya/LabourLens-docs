@@ -26,11 +26,20 @@
   --vp-home-hero-name-background: linear-gradient(120deg, #93c5fd 20%, #5eead4 100%);
 }
 
-/* Home quick-links table spacing & alignment */
+/* Responsive tables: scrollable on mobile/tablet, full-width on desktop */
 .vp-doc table {
-  display: table;
+  display: block;
   width: 100%;
+  overflow-x: auto;
   margin-top: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 960px) {
+  .vp-doc table {
+    display: table;
+    width: 100%;
+  }
 }
 
 .vp-doc table th,

@@ -5,12 +5,15 @@
   "type": "module",
   "description": "LabourLens documentation portal (VitePress)",
   "scripts": {
-    "dev": "vitepress dev docs --port 3000 --host 0.0.0.0",
+    "dev": "vitepress dev docs --force --port 3000 --host 0.0.0.0",
     "build": "vitepress build",
     "preview": "vitepress preview docs --port 3000 --host 0.0.0.0",
-    "docs:dev": "vitepress dev docs",
+    "docs:dev": "vitepress dev docs --host localhost",
+    "docs:llms": "node scripts/generate-llms.mjs",
+    "docs:llms:check": "node scripts/generate-llms.mjs --check",
     "docs:build": "vitepress build docs",
     "docs:check": "node scripts/check-docs.mjs",
+    "docs:links": "node scripts/check-external-links.mjs",
     "docs:preview": "vitepress preview docs",
     "docs:smoke": "node scripts/smoke-docs.mjs",
     "allure:gate": "node scripts/run-allure-gate.mjs"

@@ -1,3 +1,7 @@
+---
+description: "LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling."
+---
+
 # Advertising & Promo Slots Policy
 
 LabourLens keeps editorial intelligence strictly separated from promotional offers. This document defines placement rules, visual standards, editorial firewall protections, prohibited categories, and governance for the **single rotating sidebar promo card (up to 5 slots)**.

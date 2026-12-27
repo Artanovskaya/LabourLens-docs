@@ -3,32 +3,34 @@
 > Real-time global labour-market intelligence: curated sources, market indices, country/industry/company/profession dossiers, grounded weekly research reports, public MCP (13 read-only tools), and free B2B Data API.
 
 - Live app: https://career.artanovskaya.com/
-- Docs portal: https://labourlens.pages.dev/
+- Docs portal (EN): https://labourlens.pages.dev/
+- Docs portal (RU): https://labourlens.pages.dev/ru/
+- Extended LLM context: https://labourlens.pages.dev/llms-full.txt
 
-## Why LabourLens & Getting Started
-- [What Is LabourLens?](/guide/overview)
-- [Start in 5 Minutes](/guide/getting-started)
-- [Why Choose LabourLens?](/guide/why-labourlens)
-- [Who It Helps (Playbooks)](/guide/use-cases)
+## Why LabourLens
+- [What Is LabourLens?](https://labourlens.pages.dev/guide/overview): Learn what LabourLens by Artanovskaya is, how it curates global labour-market intelligence across 150+ feeds, and how readers, teams, and AI builders use it.
+- [Start in 5 Minutes](https://labourlens.pages.dev/guide/getting-started): Start using LabourLens in 5 minutes: read live 0–100 market indices, inspect country and profession dossiers, track company signals, and share cited reports.
+- [Why Choose LabourLens?](https://labourlens.pages.dev/guide/why-labourlens): Compare LabourLens against job boards, news aggregators, generic AI chatbots, and official statistical bureaus for daily, reproducible workforce intelligence.
+- [Who It Helps (Playbooks)](https://labourlens.pages.dev/guide/use-cases): Step-by-step LabourLens playbooks for job seekers, HR leaders, founders, labour-market researchers, and LinkedIn authors using live signals and citations.
 
 ## How to Read the Data
-- [How Our Data Works](/guide/how-data-works)
-- [Market Indices Methodology](/guide/indices)
-- [Country Intelligence](/guide/countries)
-- [Industry Intelligence](/guide/industries)
-- [Company Tracker](/guide/companies)
-- [Profession Intelligence](/guide/professions)
-- [Editorial Briefings & Trends](/guide/briefings)
-- [Weekly Research Reports](/guide/research-reports)
-- [Glossary & FAQ](/guide/glossary)
+- [How Our Data Works](https://labourlens.pages.dev/guide/how-data-works): See how LabourLens separates media signal indices, official BLS/Eurostat statistics, and grounded AI synthesis, plus refresh cadences and honest limitations.
+- [Market Indices (0–100)](https://labourlens.pages.dev/guide/indices): Methodology for the four hourly 0–100 LabourLens Market Indices: Hiring Momentum, Layoff Pressure, Remote & RTO Friction, and AI & Skills Shift.
+- [Countries (14 Markets)](https://labourlens.pages.dev/guide/countries): Country Intelligence across 14 labour-market jurisdictions including US, EU, UK, and MENA (Egypt, UAE, Saudi Arabia) with policy, hiring, and macro signals.
+- [Industries (8 Sectors)](https://labourlens.pages.dev/guide/industries): Industry Intelligence across 8 core economic sectors tracking 7-day signal velocity, hiring momentum, layoffs, compensation news, and RTO shifts.
+- [Companies (Hiring / Layoffs / RTO)](https://labourlens.pages.dev/guide/companies): Company Tracker methodology: deterministic employer leaderboard for hiring, layoffs, return-to-office mandates, net momentum, and surging workforce skills.
+- [Professions (O*NET-SOC 2019)](https://labourlens.pages.dev/guide/professions): Profession Intelligence mapped to 24 official O*NET-SOC 2019 occupations showing AI adoption, skill shifts, hiring signals, and shareable role briefings.
+- [Briefings & Trend Cloud](https://labourlens.pages.dev/guide/briefings): How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and LinkedIn-ready summaries.
+- [Weekly Research Reports](https://labourlens.pages.dev/guide/research-reports): Methodology behind weekly LabourLens Research Reports: clickable [C#] primary-source citations, SHA-256 inputs_hash reproducibility, and deterministic fallback.
+- [Glossary & FAQ](https://labourlens.pages.dev/guide/glossary): Plain-language LabourLens Glossary and FAQ explaining Media Signal Indices, BLS JOLTS, Eurostat anchors, [C#] citations, inputs_hash, and attribution rules.
 
 ## Community & Standards
-- [How to Contribute & Cite](/guide/community)
-- [Source Intake Rubric](/guide/source-rubric)
-- [Independence & Promo Policy](/guide/advertising-policy)
-- [Public Roadmap](/guide/roadmap)
+- [How to Contribute & Cite](https://labourlens.pages.dev/guide/community): How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports.
+- [Source Intake Rubric](https://labourlens.pages.dev/guide/source-rubric): Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens.
+- [Independence & Promo Policy](https://labourlens.pages.dev/guide/advertising-policy): LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling.
+- [Public Roadmap](https://labourlens.pages.dev/guide/roadmap): Transparent LabourLens public product roadmap tracking live capabilities, near-term releases, long-term vision, and how community nominations shape priorities.
 
 ## Connect & Export
-- [Connect an AI Assistant (MCP)](/developers/mcp-guide)
-- [Query the Data API](/developers/data-api)
-- [RSS, Markdown & Open Data Exports](/developers/exports)
+- [Connect an AI Assistant (MCP)](https://labourlens.pages.dev/developers/mcp-guide): Connect Claude Desktop, Cursor, or VS Code to the anonymous, read-only LabourLens MCP server with 13 tools for live labour-market search, indices, and dossiers.
+- [Query the Data API](https://labourlens.pages.dev/developers/data-api): Reference for the free authenticated LabourLens Data API (/api/data/v1/*): plans, signals, indices, countries, usage quotas, headers, and code examples.
+- [RSS, Markdown & Exports](https://labourlens.pages.dev/developers/exports): Anonymous public LabourLens exports: Markdown downloads, Agent Markdown API, JSON v1 REST, RSS feeds, 1200x630 Open Graph PNG cards, and llms.txt discovery.

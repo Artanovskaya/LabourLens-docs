@@ -1,3 +1,7 @@
+---
+description: "Reference for the free authenticated LabourLens Data API (/api/data/v1/*): plans, signals, indices, countries, usage quotas, headers, and code examples."
+---
+
 # Data API Reference
 
 The **LabourLens Data API** (`/api/data/v1/*`) provides normalized labour-market signals, market indices, and country-level intelligence over authenticated JSON endpoints for research, dashboards, and internal analytics pipelines.
@@ -92,7 +96,7 @@ Returns recent curated labour-market publications ordered by `timeline_at` desce
 
 ```json
 {
-  "count": 2,
+  "count": 1,
   "signals": [
     {
       "article_id": "ll-2026-12-27-001",

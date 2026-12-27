@@ -1,3 +1,7 @@
+---
+description: "Transparent LabourLens public product roadmap tracking live capabilities, near-term releases, long-term vision, and how community nominations shape priorities."
+---
+
 # Product Roadmap
 
 `Synced App Commit: df53126` · Community Guide: [Contributing & Usage](/guide/community)
@@ -45,7 +49,7 @@ LabourLens is a public labour-market intelligence platform built in transparent,
 | **Optional Reader Sync** | Optional **Logto sign-in** to sync starred and read stories across devices — browsing remains 100% open without an account. | `DONE` | [Getting Started](/guide/getting-started) |
 | **Multilingual UI & Themes** | Full **3-language interface** (`EN`, `RU`, `中文`) with Light and Dark themes for comfortable reading. | `DONE` | [Overview](/guide/overview) |
 | **Editorial Firewall & Promo Slots** | Single optional sidebar promo card (up to 5 slots, **10-second rotation**, disabled by default) strictly separated from editorial scores and citations. | `DONE` | [Advertising Policy](/guide/advertising-policy) |
-| **Transparency & Community** | Public `/changelog`, protected `/feedback` form, EN/RU glossary & FAQ, and bilingual documentation portal. | `DONE` | [Community](/guide/community) |
+| **Transparency & Community** | Public `/changelog`, protected [`/feedback`](https://career.artanovskaya.com/feedback) form, EN/RU glossary & FAQ, and bilingual EN/RU docs with localized search and dynamic SEO/OG cards. | `DONE` | [Community](/guide/community) |
 
 ---
 
@@ -79,6 +83,6 @@ LabourLens is a public labour-market intelligence platform built in transparent,
 ## 4. How to Shape the Roadmap
 
 LabourLens grows around real reader workflows:
-- **Nominate a source** using the [Source Intake Rubric](/guide/source-rubric) and submit it via `/feedback`.
+- **Nominate a source** using the [Source Intake Rubric](/guide/source-rubric) and submit it via [`/feedback`](https://career.artanovskaya.com/feedback).
 - **Explore practical workflows** in [Use Cases](/guide/use-cases) and [Why LabourLens](/guide/why-labourlens).
 - **Report corrections or request exports** anytime through the [Community & Contributing](/guide/community) guide.

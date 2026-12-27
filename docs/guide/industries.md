@@ -1,3 +1,7 @@
+---
+description: "Industry Intelligence across 8 core economic sectors tracking 7-day signal velocity, hiring momentum, layoffs, compensation news, and RTO shifts."
+---
+
 # Industry Intelligence
 
 **Industry Intelligence** (`/industries` and `/industries/:slug`) aggregates labour-market signals across **8 core economic sectors**. It helps operators, analysts, recruiters, and HR leaders compare where hiring demand is accelerating, where layoffs cluster, and where return-to-office mandates are reshaping talent markets.
