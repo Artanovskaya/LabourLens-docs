@@ -3,10 +3,10 @@
 LabourLens keeps editorial intelligence strictly separated from promotional offers. This document defines placement rules, visual standards, technical safeguards, and governance for the **single rotating promo card (up to 5 slots)**.
 
 ## 1. Placement & Carousel Logic
-- **Single prominent card:** rendered directly above the **`More`** button in the left desktop sidebar (`SidebarPromoSlots.tsx`).
+- **Single prominent card (156 × 200+ px):** rendered directly above the **`More`** button in the left desktop sidebar (`SidebarPromoSlots.tsx`), aligned to Carbon Ads / IAB readable sidebar proportions (`11px` badge, `15px` title, `13px` subtitle, `12px` full-width CTA button).
 - **0 active slots:** renders nothing (clean sidebar).
 - **1 active slot:** displayed permanently (no rotation dots, no timer).
-- **2–5 active slots:** automatically cycles every **6 seconds**, pausing on hover/focus and respecting `prefers-reduced-motion: reduce`, with clickable dot indicators for manual selection.
+- **2–5 active slots:** automatically cycles every **10 seconds** (IAB / NN/g reading window), pausing on hover/focus and respecting `prefers-reduced-motion: reduce`, with clickable dot indicators for manual selection.
 - **Zero feed interruption:** no popups, interstitials, sticky bottom banners, or fake news cards disguised as articles inside `/`, `/all`, `/daily`, `/items/:id`, or `/reports`.
 - **Disabled by default:** slots ship `enabled = false`. Empty or disabled slots never render.
 
