@@ -1,6 +1,6 @@
 # Product Roadmap
 
-`Synced App Commit: 0432377` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
+`Synced App Commit: fa9cd5b` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
 
 LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
 
