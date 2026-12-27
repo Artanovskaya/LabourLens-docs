@@ -1,21 +1,21 @@
 # AIHOT-labourlens-docs — Agent Rules
 
-## 1. Purpose & Baseline Pinning
-- This repository is the public **LabourLens Documentation Portal** (`https://labourlens.pages.dev/`), built with VitePress.
-- Another agent may be updating the application repository (`../AIHOT-productization`) concurrently. Always pin documentation updates to a specific verified commit SHA (`Synced App Commit: <sha>`) in `docs/guide/roadmap.md` and `docs/ru/guide/roadmap.md`.
-- Never copy secrets, `.env` values, tokens, or internal LAN credentials into this repository.
+## 1. Public Community-Only Boundary
+- This repository powers the **public** LabourLens Community Documentation Portal (`https://labourlens.pages.dev/`).
+- **NEVER** include internal infrastructure details, admin routes (`/admin/*`), internal host/LAN IPs (`192.168.*`, `127.0.0.1:*`), NAS/Portainer/Docker configs, secret/env paths, or internal repo/process names.
+- Pin roadmap updates via `Synced App Commit: <sha>` in `docs/guide/roadmap.md` and `docs/ru/guide/roadmap.md`.
 
-## 2. Mandatory Roadmap & Docs Sync Protocol
-Read [Docs & Roadmap Governance](docs/developers/docs-governance.md) before editing. Every agent completing a feature, module, or route change in `AIHOT-productization` MUST:
-1. Update the **Status Ledger** in `docs/guide/roadmap.md` and `docs/ru/guide/roadmap.md` (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED` + exact App Commit SHA).
-2. Add or update the corresponding `/guide/`, `/editorial/`, `/operators/`, or `/developers/` page, plus `docs/ru/` equivalents and `docs/.vitepress/config.mts`.
-3. Update `docs/public/llms.txt` and `docs/public/llms-full.txt` when modules, routes, or APIs change.
-4. Never reference removed UI routes or assets (e.g., `/admin/approvals`, `og-card-default.png`).
+## 2. Mandatory Sync Protocol
+Every agent updating public documentation MUST:
+1. Update the **Status Ledger** in `docs/guide/roadmap.md` and `docs/ru/guide/roadmap.md`.
+2. Keep EN (`/guide/`, `/developers/`) and RU (`/ru/guide/`, `/ru/developers/`) pages in parity, and keep `docs/.vitepress/config.mts` updated.
+3. Keep `docs/public/llms.txt` and `docs/public/llms-full.txt` strictly aligned with public community routes.
 
 ## 3. Verification Gate Before Commit / Push
-Always run both commands locally before committing or pushing:
+Always run all three commands before committing or pushing:
 ```bash
 npm run docs:check
 npm run docs:build
+npm run docs:smoke
 ```
-Both must exit `0`.
+All three must exit `0`.

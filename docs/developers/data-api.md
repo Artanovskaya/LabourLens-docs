@@ -6,7 +6,7 @@ The **LabourLens Data API** (`/api/data/v1/*`) provides normalized labour-market
 
 ## Authentication
 
-Pass an active Bearer token (issued in `/admin/data-api` with the `data:read` scope and bound to an active plan) on every authenticated request:
+Pass an active Bearer token (issued with the `data:read` scope and bound to an active free plan) on every authenticated request:
 
 ```http
 Authorization: Bearer <your_service_token>

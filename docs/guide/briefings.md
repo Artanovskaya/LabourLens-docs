@@ -8,7 +8,7 @@ LabourLens pairs individual news items with structured **Editorial Briefings** a
 
 - **Purpose:** Turns curated news items into structured, LinkedIn-ready analytical briefs directly on `/items/:id`.
 - **Grounded Synthesis:** Builds deterministic baseline briefs from verified article data and optionally enriches them via grounded LLM synthesis (`modules/editorial-briefing/`), enforcing citation and identity checks.
-- **Sharing:** Every item page includes the [LinkedIn Share Kit](/editorial/linkedin-share-kit) for 1-click post copying and canonical URL sharing.
+- **Sharing:** Every item page includes the **LinkedIn Share Kit** for 1-click post copying and canonical URL sharing.
 
 ---
 

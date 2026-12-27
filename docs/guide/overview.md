@@ -17,7 +17,8 @@
 
 ---
 
-## Public vs Admin Access
+## Public Access vs Personalization
 
-- Public reading pages require no login.
-- Administrative operations live behind `/admin` (**Admin MSP**) and governed **Admin MCP** tokens.
+- All public intelligence surfaces, reports, and methodology pages require no login.
+- Optional sign-in (`Logto OIDC`) unlocks personal saved/read synchronization across devices.
+- Community members can propose sources or report data corrections via `/feedback`.

@@ -4,29 +4,29 @@ layout: home
 hero:
   name: LabourLens Docs
   text: Платформа аналитики рынка труда
-  tagline: Документация для операторов, контент- и LinkedIn-менеджеров, разработчиков и потребителей Data API.
+  tagline: Публичная документация для читателей, исследователей, участников комьюнити и потребителей API/MCP.
   actions:
     - theme: brand
-      text: Руководство и Roadmap
+      text: Руководство и методология
       link: /ru/guide/overview
     - theme: alt
-      text: Операторам (Admin MSP)
-      link: /ru/operators/admin-msp
+      text: Комьюнити и участие
+      link: /ru/guide/community
     - theme: alt
-      text: Data API
+      text: API и MCP
       link: /ru/developers/data-api
 
 features:
-  - title: Пользователям и аналитикам
-    details: Как работают индексы рынка, аналитика по странам, исследования с цитатами и дорожная карта.
+  - title: Читателям и аналитикам
+    details: Как работают индексы рынка, аналитика стран, отраслей, компаний и профессий, а также отчёты с цитатами [C#].
     link: /ru/guide/overview
-  - title: Контент- и LinkedIn-менеджерам
-    details: Генерация еженедельных отчётов, проверка цитат [C#] и публикация через LinkedIn Share Kit.
-    link: /ru/editorial/research-publishing
-  - title: Операторам платформы
-    details: Admin MSP, токены, L2-подтверждения, журнал аудита, массовый импорт источников и деплой в Portainer.
-    link: /ru/operators/admin-msp
-  - title: Разработчикам
-    details: Защищённый Data API (/api/data/v1/*), квоты RPM и месячные лимиты UTC.
+  - title: Участникам комьюнити
+    details: Как предлагать источники по 100-балльной шкале, цитировать исследования и пользоваться открытой платформой.
+    link: /ru/guide/community
+  - title: Потребителям API и MCP
+    details: Бесплатный Data API (/api/data/v1/*), публичный MCP-сервер (/api/mcp) и форматы экспорта JSON / Markdown / RSS.
     link: /ru/developers/data-api
+  - title: Прозрачный Roadmap
+    details: Реестр готовых возможностей, план доработок и инициативы по росту платформы.
+    link: /ru/guide/roadmap
 ---

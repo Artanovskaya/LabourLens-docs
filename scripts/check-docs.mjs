@@ -27,24 +27,46 @@ for (const rel of ["docs/guide/roadmap.md", "docs/ru/guide/roadmap.md"]) {
   }
 }
 
-// 2. Forbid removed routes/assets across README and docs/
-const forbidden = ["/admin/approvals", "og-card-default.png"];
-const scanFiles = [path.join(root, "README.md"), ...walkMarkdown(docsDir), path.join(docsDir, "public/llms.txt"), path.join(docsDir, "public/llms-full.txt")];
+// 2. Security & Community Hygiene Gate: forbid internal/admin/infra leaks
+const forbiddenPatterns = [
+  { label: "/admin", regex: /\/admin\b/i },
+  { label: "/operators/", regex: /\/operators\b/i },
+  { label: "/editorial/", regex: /\/editorial\//i },
+  { label: "Portainer", regex: /\bPortainer\b/i },
+  { label: "ASUSTOR", regex: /\bASUSTOR\b/i },
+  { label: "ADMIN_PASSWORD", regex: /\bADMIN_PASSWORD\b/ },
+  { label: "LAN IP 192.168.", regex: /192\.168\./ },
+  { label: "Loopback 127.0.0.1", regex: /127\.0\.0\.1/ },
+  { label: "_bmad-output", regex: /_bmad-output/ },
+  { label: "lavatti/", regex: /\blavatti\//i },
+  { label: "~/.config/", regex: /~\/\.config\// },
+  { label: "27jsxb", regex: /27jsxb/ },
+  { label: "og-card-default.png", regex: /og-card-default\.png/ },
+];
+
+const scanFiles = [
+  path.join(root, "README.md"),
+  path.join(docsDir, ".vitepress/config.mts"),
+  ...walkMarkdown(docsDir),
+  path.join(docsDir, "public/llms.txt"),
+  path.join(docsDir, "public/llms-full.txt"),
+];
+
 for (const file of scanFiles) {
   const rel = path.relative(root, file);
-  if (rel === "docs/developers/docs-governance.md") continue;
   const txt = fs.readFileSync(file, "utf8");
-  for (const term of forbidden) {
-    if (txt.includes(term)) {
-      errors.push(`${rel}: contains removed reference '${term}'`);
+  for (const { label, regex } of forbiddenPatterns) {
+    if (regex.test(txt)) {
+      errors.push(`${rel}: contains forbidden internal/removed reference '${label}'`);
     }
   }
 }
 
-// 3. Verify all sidebar links in config.mts and llms.txt resolve to real .md files
+// 3. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md files
 const linkSources = [
   { file: "docs/.vitepress/config.mts", regex: /link:\s*"(\/[^"]+)"/g },
   { file: "docs/public/llms.txt", regex: /\]\((\/[^)]+)\)/g },
+  { file: "docs/public/llms-full.txt", regex: /(?:^|[\s(])(\/(?:guide|developers|ru)\/[a-z0-9-]+)/g },
 ];
 
 for (const { file, regex } of linkSources) {
@@ -61,9 +83,25 @@ for (const { file, regex } of linkSources) {
   }
 }
 
+// 4. Verify EN / RU parity for all /guide/ pages and data-api.md
+const enGuideFiles = fs
+  .readdirSync(path.join(docsDir, "guide"))
+  .filter((f) => f.endsWith(".md"))
+  .sort();
+
+for (const f of enGuideFiles) {
+  const ruPath = path.join(docsDir, "ru/guide", f);
+  if (!fs.existsSync(ruPath)) {
+    errors.push(`EN/RU parity: missing docs/ru/guide/${f}`);
+  }
+}
+if (!fs.existsSync(path.join(docsDir, "ru/developers/data-api.md"))) {
+  errors.push("EN/RU parity: missing docs/ru/developers/data-api.md");
+}
+
 if (errors.length > 0) {
   console.error("docs:check FAILED:\n" + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);
 }
 
-console.log(`docs:check PASSED (${scanFiles.length} files verified, zero broken links or stale references).`);
+console.log(`docs:check PASSED (${scanFiles.length} files verified, ${enGuideFiles.length} EN/RU guide pages in parity, zero leaks or broken links).`);

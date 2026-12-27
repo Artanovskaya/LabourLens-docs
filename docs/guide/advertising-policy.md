@@ -1,6 +1,6 @@
 # Advertising & Promo Slots Policy
 
-LabourLens keeps editorial intelligence strictly separated from promotional offers. This document defines placement rules, visual standards, technical safeguards, and governance for the **single rotating promo card (up to 5 slots)** managed via `/admin/promos`.
+LabourLens keeps editorial intelligence strictly separated from promotional offers. This document defines placement rules, visual standards, technical safeguards, and governance for the **single rotating promo card (up to 5 slots)**.
 
 ## 1. Placement & Carousel Logic
 - **Single prominent card:** rendered directly above the **`More`** button in the left desktop sidebar (`SidebarPromoSlots.tsx`).
@@ -21,6 +21,6 @@ LabourLens keeps editorial intelligence strictly separated from promotional offe
 - **Length limits:** Badge `≤ 24` chars, Title `≤ 60` chars, Subtitle `≤ 90` chars to stay readable across `EN`, `RU`, and `中文` locales.
 
 ## 4. Governance & Audit Trail
-- All edits require an authenticated admin session + CSRF token at `PUT /api/admin/promos/:slot`.
+- All placement changes require authenticated editorial approval and are logged in the audit trail.
 - Every change is logged to the hash-chained `audit_log` under action `promo_slot.update` (`promo:1` .. `promo:5`).
 - Optional locale targeting (`all` / `en` / `ru` / `zh`) ensures readers only see offers in an appropriate language.

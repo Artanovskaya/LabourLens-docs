@@ -9,7 +9,7 @@ LabourLens uses a **two-stage source intake funnel** so low-quality or noisy fee
 This documentation portal holds the **pre-production candidate rules** (not the live `sources` database). Candidates come from:
 - Readers via `/feedback`
 - Editors and researchers
-- Independent AI agents auditing coverage gaps via `/llms.txt` and `/admin/mcp` (`sources.list`)
+- Independent contributors and researchers auditing coverage gaps via `/llms.txt` and public `/api/mcp`
 
 ### Scoring Rubric (100 points total)
 
@@ -35,20 +35,16 @@ This documentation portal holds the **pre-production candidate rules** (not the 
 
 ---
 
-## Stage 2 — Admin Review & Bulk Import → Live `sources` (PostgreSQL)
+## Stage 2 — Editorial Verification & Activation
 
-Candidates that pass **Community Approval** enter `/admin/sources` either via:
-- **Bulk Import (`POST /api/admin/sources/import` or `/admin/sources` UI):** supports **CSV, TSV, semicolon-delimited, OPML, and JSON** with UTF-8 BOM stripping, automatic delimiter detection, `dry-run` preview, invalid-row diagnostics, `long_tail` tiering, and country/industry tagging.
-- **Admin MCP (`sources.create`):** creates a draft (`enabled: false`) or L2-gated active source with:
-  1. Clickable normalized `feedUrl` (checked for duplicates against existing `sources`).
-  2. 3–5 sample recent headlines from the live feed.
-  3. Rubric score, assigned `tier`, and `participation_mode`.
-  4. One-sentence rationale naming the gap it fills.
-
-A human administrator reviews the evidence and activates the source in `/admin/sources` (or approves the L2 `apr_<id>` request).
+Candidates that pass **Community Review** undergo editorial verification before entering live tracking:
+1. Normalized `feedUrl` duplicate check against active sources.
+2. Verification of 3–5 recent headlines, publication dates, and clean extractability.
+3. Assignment of source `tier` (`T1`, `T1_5`, `T2`, or `long_tail`) and `participation_mode`.
+4. One-sentence rationale naming the geographic or sectoral gap it fills.
 
 ---
 
-## 30-Day Pruning Rule
+## 30-Day Quality Review
 
-Review live source usefulness every 30 days in `/admin/sources` (`fetched / selected / rejected`). Any source with **0% selected items** or **persistent off-topic noise** is flagged for demotion or disabling (`enabled: false`).
+Live source usefulness is reviewed every 30 days (`fetched / selected / rejected`). Sources with **0% selected items** or **persistent off-topic noise** are demoted or paused.

@@ -1,23 +1,28 @@
-# LabourLens — Full LLM Context
+# LabourLens — Full Public LLM Context
 
-> Real-time global labour-market intelligence platform built on AIHOT.
+> Real-time global labour-market intelligence platform for readers, researchers, contributors, and API/MCP consumers.
 > Live app: https://career.artanovskaya.com/
 > Docs portal: https://labourlens.pages.dev/
 
-## Core Modules
-- `research-reports`: Grounded weekly reports with `[C#]` citations, KPIs, deterministic fallback, 1200x630 OG cards, and LinkedIn Share Kit (`/reports`).
-- `labor-indices`: 4 rolling 0–100 Media Signal Indices (*Hiring Momentum*, *Layoff Pressure*, *Remote & RTO Friction*, *AI & Skills Shift*) (`/indices`).
-- `country-intelligence`: 14 country/region labour-market dossiers and signal counts (`/countries`).
-- `industry-intelligence`: Sector-level hiring, layoff, and compensation signal dashboards (`/industries`).
-- `company-tracker`: Deterministic employer leaderboard for Hiring, Layoffs, RTO, and tracked skills (`/companies`).
-- `editorial-briefing`: Sidecar structured briefings on `/items/:id` with grounded LLM enrichment and LinkedIn Share Kit.
-- `data-api`: B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas (`/developers`, linked under `/more → Tools`).
+## Core Intelligence Modules
+- `labor-indices` (`/indices`): 4 rolling 0–100 Media Signal Indices (*Hiring Momentum*, *Layoff Pressure*, *Remote & RTO Friction*, *AI & Skills Shift*) with BLS JOLTS / Eurostat macro anchors and 1200×630 OG cards.
+- `country-intelligence` (`/countries`): 14 country/region labour-market dossiers (including MENA `EG`, `AE`, `SA`).
+- `industry-intelligence` (`/industries`): Sector-level hiring, layoff, and compensation signal dashboards.
+- `company-tracker` (`/companies`): Deterministic employer leaderboard for Hiring, Layoffs, RTO, and tracked skills.
+- `profession-intelligence` (`/professions`): 24 standardized O*NET-SOC 2019 occupation profiles and signal tracking.
+- `editorial-briefing` (`/items/:id`): Structured news briefings with grounded citations and LinkedIn Share Kit.
+- `research-reports` (`/reports`): Grounded weekly reports with `[C#]` citations, KPIs, deterministic fallback, 1200×630 OG cards, and LinkedIn Share Kit.
+- `data-api` (`/developers`, linked under `/more → Tools`): Free authenticated B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas.
 
-## Source Governance (Two-Stage Funnel)
-1. **Stage 1 — Community Candidates (`labourlens.pages.dev`):** candidates are scored against `/guide/source-rubric` (100-point rubric: Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10).
-2. **Stage 2 — Admin Review & Bulk Import (`/admin/sources`):** approved candidates enter via `/api/admin/sources/import` (CSV/TSV/OPML/JSON with `dry-run` and `long_tail` tiering) or Admin MCP `sources.create` with normalized `feedUrl` duplicate check and evidence card.
-3. **30-Day Pruning:** sources with 0% selected items or persistent noise are flagged for demotion/disabling in `/admin/sources`.
+## Public Exports & AI Access
+- **Public Read-Only MCP:** `POST https://career.artanovskaya.com/api/mcp`
+- **Official Exports:** JSON (`/api/v1/*`, `/api/data/v1/*`), Markdown (`/items/:id/markdown`, `/agent/*.md`), RSS (`/rss`), and 1200×630 PNG cards (`/og/reports/*`, `/og/indices/*`).
 
-## Authentication Policy
-- Do not build custom user auth/passwords. Future community/personal sign-in uses the existing `logto.io` (OIDC) provider.
-- Public `/feedback` stays open with built-in HMAC rate limits, bans, and LLM spam guards.
+## Community Source Governance
+1. **Stage 1 — Community Candidates (`/guide/source-rubric`):** candidates are scored against a 100-point rubric (Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10) and submitted via `/feedback`.
+2. **Stage 2 — Editorial Verification:** verified for duplicate `feedUrl`, recent headlines, extractability, and coverage gap before activation.
+3. **30-Day Quality Review:** sources with 0% selected items or persistent noise are demoted or paused.
+
+## Access & Independence Policy
+- 100% free public platform with no paywalls or subscriptions; optional `logto.io` OIDC sign-in enables cross-device `starred`/`read` sync.
+- Promotional sidebar placements follow `/guide/advertising-policy` (`rel="noopener noreferrer sponsored"`) and never affect editorial scores.

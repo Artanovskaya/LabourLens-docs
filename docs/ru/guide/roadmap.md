@@ -1,6 +1,6 @@
 # Дорожная карта продукта
 
-`Synced App Commit: 0432377` · Регламент: [Методика ведения документации и Roadmap](/developers/docs-governance)
+`Synced App Commit: f1eba24` · Руководство комьюнити: [Участие и использование](/ru/guide/community)
 
 LabourLens развивается поэтапно поверх движка AIHOT. Каждый этап фиксируется в **реестре статусов** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED` / `PARTIAL`) с привязкой к конкретному коммиту приложения.
 
@@ -10,19 +10,19 @@ LabourLens развивается поэтапно поверх движка AIH
 
 | Волна / ID | Возможность | Статус | Коммит | Документация / Примечания |
 |---|---|---|---|---|
-| **Core / Admin MSP** | Токены IAM (`/admin/iam/tokens`), контракт L2 `admin_approvals`, хеш-цепочка `audit_log` (`/admin/audit`), Admin MCP (`POST /api/admin/mcp`) | `DONE` | `3a9c0dc` | [Admin MSP](/ru/operators/admin-msp) |
+| **Core / Governance** | Сервисные токены, L2-подтверждения мутаций и неизменяемый журнал аудита | `DONE` | `3a9c0dc` | Внутренний контур управления |
 | **Core / Config** | Динамическая таксономия и брендинг (`config_sets`, `config_versions`), 3 языка UI (`EN/RU/中文`), светлая/тёмная 4-токенная тема | `DONE` | `e600334` | [Обзор](/ru/guide/overview) |
-| **Core / Auth** | Вход через `logto.io` OIDC (`/api/auth/oidc/*`, кнопка `Sign in` в `TopHeader`, работает на стенде) | `DONE` | `8175aa0` | Проверено в Portainer (`302` на `27jsxb.logto.app`, `S256`) |
+| **Core / Auth** | Опциональный вход через `logto.io` OIDC (`/api/auth/oidc/*`, кнопка `Sign in` в `TopHeader`) | `DONE` | `8175aa0` | Проверено (`S256` PKCE) |
 | **Stage 2D / Indices** | `modules/labor-indices/` (`/indices`, часовые индексы 0–100, обогащённые карточки) | `DONE` | `78a57d9` | [Market Indices](/guide/indices) |
 | **Stage 2D / Countries** | `modules/country-intelligence/` (`/countries`, 14 юрисдикций, включая MENA `EG`, `AE`, `SA`) | `DONE` | `677fc34` | [Country Intelligence](/guide/countries) |
 | **Stage 2D / Industries** | `modules/industry-intelligence/` (`/industries`, `/industries/:slug`, `signals_7d` + `Hiring/Layoffs/RTO`, фикс regex в PG) | `DONE` | `16243cc` | [Отраслевая аналитика](/ru/guide/industries) |
-| **Stage 2D / Data API** | `modules/data-api/` (`/api/data/v1/*`, `/admin/data-api`, `/developers` в `/more → Tools`) | `DONE` | `677fc34` | [Справочник Data API](/ru/developers/data-api) |
-| **Stage 2D / Reports** | `modules/research-reports/` (`/reports`, цитаты `[C#]`, LLM v2, OG PNG 1200×630, Share Kit) | `DONE` | `78a57d9` | [Research Reports](/ru/editorial/research-publishing) |
-| **Wave 0 / Epic 0.1–0.4** | Сканер CJK-zero по backend, `/changelog`, HMAC-защита `/feedback`, пайплайн `/hot`, `npm run allure:gate` | `DONE` | `677fc34` | [Local Testing](/developers/local-testing) |
+| **Stage 2D / Data API** | `modules/data-api/` (`/api/data/v1/*`, `/developers` в `/more → Tools`) | `DONE` | `677fc34` | [Справочник Data API](/ru/developers/data-api) |
+| **Stage 2D / Reports** | `modules/research-reports/` (`/reports`, цитаты `[C#]`, LLM v2, OG PNG 1200×630, Share Kit) | `DONE` | `78a57d9` | [Research Reports](/ru/guide/research-reports) |
+| **Wave 0 / Epic 0.1–0.4** | Сканер CJK-zero по backend, `/changelog`, HMAC-защита `/feedback`, пайплайн `/hot`, `npm run allure:gate` | `DONE` | `677fc34` | Проверено автотестами качества |
 | **Wave 1 / Epic 1.2** | `IntelligenceHero` (фикс фильтра `Policy`), полоса `HotTopics` под Hero, баннер `Workplace signals`, `TopHeader`, `/more`, EN `/terms` и `/privacy` | `DONE` | `9e36789` | [Обзор](/ru/guide/overview) |
-| **Wave 1 / Epic 1.3** | Портал документации (`llms.txt`, `llms-full.txt`, SEO, EN+RU, гейт `docs:check`) | `DONE` | `7a974ef` | [Docs Governance](/developers/docs-governance) |
+| **Wave 1 / Epic 1.3** | Портал документации (`llms.txt`, `llms-full.txt`, SEO, EN+RU, гейт `docs:check`) | `DONE` | `7a974ef` | [Комьюнити](/ru/guide/community) |
 | **Wave 1 / LI-04** | `modules/editorial-briefing/` (`/items/:id` брифинги + grounded LLM v4) | `DONE` | `63dd526` | [Брифинги и тренды](/ru/guide/briefings) |
-| **Wave 1 / LI-08** | Массовый импорт источников (`CSV/TSV/;/OPML/JSON`, `dry-run`, `long_tail`, 2-строчный тулбар `/admin/sources`) | `DONE` | `5614c73` | [Критерии отбора источников](/ru/guide/source-rubric) |
+| **Wave 1 / LI-08** | Массовый импорт источников (`CSV/TSV/;/OPML/JSON`, `dry-run`, `long_tail`) | `DONE` | `5614c73` | [Критерии отбора источников](/ru/guide/source-rubric) |
 | **Wave 1 / LI-13** | `WorkforceTrendCloud` без LLM на `/hot` (`lg:col-span-12`, RU-метки, скрытие `unknown` delta) | `DONE` | `0432377` | [Брифинги и тренды](/ru/guide/briefings) |
 | **Wave 2 / LI-12** | `modules/company-tracker/` (`/companies`, Hiring/Layoffs/RTO и навыки, расширен до 50/1500) | `DONE` | `78a57d9` | [Трекер компаний](/ru/guide/companies) |
 | **Wave 1 / Epic 1.1** | Расширение живых лент (`150` проверенных фидов по Waves 1–3; `14/14` стран, `8/8` отраслей, `1,442+` статей) | `DONE` | `78a57d9` | Проверено в БД стенда |
@@ -30,10 +30,10 @@ LabourLens развивается поэтапно поверх движка AIH
 | **Wave 2 / Epic 2.2** | Режим Executive Briefing (grounded LLM `v4`: `Executive Brief`, `Key Takeaways`, `Deep Dive`, `Impact Analysis`, `Action Checklist`) | `DONE` | `63dd526` | Проверено (`STATUS=ready`, `MODEL=llm_grounded`) |
 | **Wave 3 / Epic 3.1** | Официальные макро-якоря (BLS JOLTS, Eurostat vacancy rate) в `labor-indices` | `DONE` | `4061833` | `GET /api/indices/macro-anchors` (кэш 6ч) |
 | **Wave 3 / Epic 3.2** | Улучшенная детекция стран/отраслей (`sources.tags` `country:*`/`industry:*` работает; LLM-верификация в ожидании) | `PARTIAL` | `157603c` | Fallback по тегам источников (`14/14` стран, `8/8` отраслей) |
-| **Wave 3 / Promo Slots** | 3 промо-карточки в сайдбаре над `More` + `/admin/promos` CRUD + [Политика рекламы](/guide/advertising-policy) | `DONE` | `4061833` | Миграция `0325`, `rel="noopener noreferrer sponsored"` |
+| **Wave 3 / Promo Slots** | Единая ротируемая промо-карточка в сайдбаре (до 5 слотов, 6с ротация) + [Политика рекламы](/ru/guide/advertising-policy) | `DONE` | `f1eba24` | `rel="noopener noreferrer sponsored"` |
 | **Wave 4 / PM-23** | Чистый перенос в приватные `artanovskaya/LabourLens` и `Artanovskaya/labourlens-docs` | `IN_PROGRESS` | `101f221` | Подготовка завершена; ждёт приёмки стенда (`PM-08`) |
 | **Wave 3 / LI-06a** | `modules/profession-intelligence/` (24 роли `O*NET-SOC 2019`, `/professions`, `/professions/:slug`, Share Kit) | `DONE` | `4061833` | Готовый матчер; расширяется под полный импорт O*NET/ESCO |
-| **Wave 2 / LI-06b** | `modules/personal-intelligence/` (синк `starred`/`read` через `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Проверено (`401` guard, `LOGTO_*` активны в Portainer) |
+| **Wave 2 / LI-06b** | `modules/personal-intelligence/` (синк `starred`/`read` через `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Проверено (`401` guard) |
 
 ---
 

@@ -13,4 +13,4 @@
 
 ## Caveats
 
-- Sector coverage depends on the active source mix and taxonomy rules in `industry/taxonomy.ts` (or the active `config_versions` entry in `/admin/config`).
+- Sector coverage depends on the active source mix and published labour-market taxonomy rules.

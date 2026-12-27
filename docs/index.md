@@ -4,29 +4,29 @@ layout: home
 hero:
   name: LabourLens Docs
   text: Labour Market Intelligence Platform
-  tagline: English-first documentation for Platform Operators, Editorial & LinkedIn Managers, Developers, and API Consumers.
+  tagline: Public community documentation for readers, researchers, contributors, and API/MCP consumers.
   actions:
     - theme: brand
-      text: User Guide & Roadmap
+      text: User Guide & Methodology
       link: /guide/overview
     - theme: alt
-      text: Operator Runbook
-      link: /operators/admin-msp
+      text: Community & Contributing
+      link: /guide/community
     - theme: alt
-      text: Data API & Modules
+      text: Public API & MCP
       link: /developers/data-api
 
 features:
-  - title: For End Users & Analysts
-    details: Understand Market Indices, Country Intelligence briefs, grounded Research Reports, and our transparent Roadmap.
+  - title: For Readers & Analysts
+    details: Understand Market Indices, Country & Industry dossiers, Company Tracker, Profession Intelligence, and grounded Research Reports.
     link: /guide/overview
-  - title: For Editorial & LinkedIn Managers
-    details: Curate signals, approve L2 publications, generate weekly research drafts, and distribute via LinkedIn Share Kit.
-    link: /editorial/workflow
-  - title: For Platform Operators
-    details: Manage Admin MSP, Service Tokens, L2 Approvals, Data API quotas, Admin MCP agents, and Portainer staging.
-    link: /operators/admin-msp
-  - title: For Developers & API Consumers
-    details: Integrate authenticated Data API endpoints, build isolated modules, run PG17/Playwright gates, and sync upstream.
+  - title: For Community Contributors
+    details: Nominate high-signal labour-market sources, review our 100-point Source Intake Rubric, and learn how to cite LabourLens.
+    link: /guide/community
+  - title: For API & MCP Consumers
+    details: Integrate free authenticated Data API endpoints (/api/data/v1/*), public MCP tools (/api/mcp), and Markdown/RSS/JSON exports.
     link: /developers/data-api
+  - title: Transparent Roadmap
+    details: Track delivered capabilities, ongoing refinements, and upcoming low-complexity growth initiatives.
+    link: /guide/roadmap
 ---

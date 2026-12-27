@@ -24,7 +24,7 @@ modules/<name>/
 
 1. **`modules/<name>/package.json`** — export `./module`, `./server`, `./web`.
 2. **`site/modules/{index,server,web}.ts`** — add module imports to `MODULES`, `SERVER_MODULES`, and `WEB_MODULES`.
-3. **`Dockerfile`** — add `COPY modules/<name>/package.json modules/<name>/` before `RUN npm ci` so workspace resolution succeeds inside Docker/Portainer.
+3. **Container Build** — register `modules/<name>/package.json` in the workspace build manifest so module resolution succeeds in production images.
 4. **Migrations** — use the next sequential number (after `0324`), **one SQL statement per file**, `IF NOT EXISTS`, and `CREATE INDEX CONCURRENTLY` for indexes.
 
 ---
