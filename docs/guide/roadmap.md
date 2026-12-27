@@ -1,6 +1,6 @@
 # Product Roadmap
 
-`Synced App Commit: 78a57d9` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
+`Synced App Commit: 16243cc` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
 
 LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
 
@@ -12,10 +12,10 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 |---|---|---|---|---|
 | **Core / Admin MSP** | Service tokens (`/admin/iam/tokens`), L2 `admin_approvals` contract, hash-chained `audit_log` (`/admin/audit`), Admin MCP (`POST /api/admin/mcp`) | `DONE` | `3a9c0dc` | [Admin MSP](/operators/admin-msp), [Admin MCP](/operators/admin-mcp) |
 | **Core / Config** | Dynamic DB taxonomy & branding (`config_sets`, `config_versions`), 3-language UI (`EN/RU/中文`), Light/Dark 4-token themes | `DONE` | `e600334` | [Overview](/guide/overview) |
-| **Core / Auth** | `logto.io` OIDC sign-in (`/api/auth/oidc/*`, `Sign in` in `TopHeader`, graceful off when `LOGTO_*` unset) | `DONE` | `8175aa0` | Enabled via `LOGTO_*` env vars in Portainer |
+| **Core / Auth** | `logto.io` OIDC sign-in (`/api/auth/oidc/*`, `Sign in` in `TopHeader`, live on `https://career.artanovskaya.com/` via `Artanovskaya Web Support`) | `DONE` | `8175aa0` | Live verified (`enabled: true`, `302` to `27jsxb.logto.app`, `S256`) |
 | **Stage 2D / Indices** | `modules/labor-indices/` (`/indices`, hourly 0–100 indices, enriched cards) | `DONE` | `78a57d9` | [Market Indices](/guide/indices) |
 | **Stage 2D / Countries** | `modules/country-intelligence/` (`/countries`, 14 jurisdictions incl. MENA `EG`, `AE`, `SA`) | `DONE` | `677fc34` | [Country Intelligence](/guide/countries) |
-| **Stage 2D / Industries** | `modules/industry-intelligence/` (`/industries`, `/industries/:slug`, enriched cards) | `DONE` | `78a57d9` | [Industry Intelligence](/guide/industries) |
+| **Stage 2D / Industries** | `modules/industry-intelligence/` (`/industries`, `/industries/:slug`, `signals_7d` + `Hiring/Layoffs/RTO`, Postgres regex escape fix) | `DONE` | `16243cc` | [Industry Intelligence](/guide/industries) |
 | **Stage 2D / Data API** | `modules/data-api/` (`/api/data/v1/*`, `/admin/data-api`, `/developers` under `/more → Tools`) | `DONE` | `677fc34` | [Data API](/developers/data-api) |
 | **Stage 2D / Reports** | `modules/research-reports/` (`/reports`, `[C#]` citations, LLM v2 hardening, 1200×630 OG PNG, Share Kit) | `DONE` | `78a57d9` | [Research Reports](/guide/research-reports) |
 | **Wave 0 / Epic 0.1–0.4** | CJK-zero API scanner, `/changelog`, HMAC `/feedback`, `/hot` pipeline, `npm run allure:gate` | `DONE` | `677fc34` | [Local Testing](/developers/local-testing) |
@@ -25,11 +25,11 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 | **Wave 1 / LI-08** | Bulk source import (`CSV/TSV/;/OPML/JSON`, `dry-run`, `long_tail`, `/admin/sources` 2-row toolbar) | `DONE` | `5614c73` | [Source Rubric](/guide/source-rubric) |
 | **Wave 1 / LI-13** | Zero-LLM `WorkforceTrendCloud` on `/hot` | `DONE` | `4129195` | [Briefings & Trends](/guide/briefings) |
 | **Wave 2 / LI-12** | `modules/company-tracker/` (`/companies`, Hiring/Layoffs/RTO & skills, expanded to 50/1500) | `DONE` | `78a57d9` | [Company Tracker](/guide/companies) |
-| **Wave 1 / Epic 1.1** | Live institutional RSS/Atom onboarding (`BLS`, `Eurostat`, `OECD`, `ILO`) & `starter-sources-mena-eu-apac.csv` import in staging | `IN_PROGRESS` | `eed36e1` | Code ready; awaiting staging DB import & 30d pruning |
+| **Wave 1 / Epic 1.1** | Live RSS/Atom source expansion (`150` verified feeds imported across Waves 1–3; `14/14` countries, `8/8` industries, `1,442+` articles) | `DONE` | `78a57d9` | Live verified (`US:131, GB:101, AE:66, DE:64, SG:30, EG:12, SA:23, FR:17`) |
 | **Wave 2 / Epic 2.1** | Dedicated shareable OG/PNG cards for `/indices` and Weekly Labor Pulse | `PLANNED` | — | Research Reports OG/PNG already live |
-| **Wave 2 / Epic 2.2** | Executive Briefing Mode (3-bullet hiring/comp impact summary) | `IN_PROGRESS` | `63dd526` | Foundation live in `modules/editorial-briefing/` |
+| **Wave 2 / Epic 2.2** | Executive Briefing Mode (grounded LLM `v4`: `Executive Brief`, `Key Takeaways`, `Deep Dive`, `Impact Analysis`, `Action Checklist`) | `DONE` | `63dd526` | Live verified (`STATUS=ready`, `MODEL=llm_grounded`) |
 | **Wave 3 / Epic 3.1** | Official macro data anchors (BLS JOLTS, Eurostat vacancy rate) in `labor-indices` | `PLANNED` | — | — |
-| **Wave 3 / Epic 3.2** | Upgraded `country-intelligence` entity extraction (LLM/tag-verified) | `PLANNED` | — | — |
+| **Wave 3 / Epic 3.2** | Upgraded `country-intelligence` / `industry-intelligence` tagging (`sources.tags` `country:*`/`industry:*` live; LLM verification pending) | `PARTIAL` | `157603c` | Source-tag fallback live (`14/14` countries, `8/8` industries) |
 | **Wave 4 / PM-23** | Clean cutover to private `artanovskaya/LabourLens` and `Artanovskaya/labourlens-docs` | `IN_PROGRESS` | `101f221` | Hygiene complete; awaiting owner staging sign-off (`PM-08`) |
 | **Deferred / LI-06a** | `modules/profession-intelligence/` (O*NET / ESCO + wage/vacancy series) | `DEFERRED` | — | Blocked on external O*NET/ESCO datasets |
-| **Deferred / LI-06b** | `modules/personal-intelligence/` (`starred`/`read` sync via `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Module & migration `0324` live; activates when `LOGTO_*` is set in Portainer |
+| **Wave 2 / LI-06b** | `modules/personal-intelligence/` (`starred`/`read` sync via `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Live verified (`401` unauth guard, `LOGTO_*` active in Portainer) |
