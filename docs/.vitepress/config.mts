@@ -60,17 +60,24 @@ export default defineConfig({
       lang: "en",
       themeConfig: {
         nav: [
-          { text: "User Guide", link: "/guide/overview" },
+          { text: "Get Started", link: "/guide/getting-started" },
+          { text: "Methodology", link: "/guide/overview" },
+          { text: "API & MCP", link: "/developers/mcp-guide" },
           { text: "Community", link: "/guide/community" },
-          { text: "API & MCP", link: "/developers/data-api" },
-          { text: "Roadmap", link: "/guide/roadmap" },
         ],
         sidebar: {
           "/guide/": [
             {
-              text: "User Guide & Methodology",
+              text: "Start Here (Tutorials)",
               items: [
-                { text: "Overview", link: "/guide/overview" },
+                { text: "Start in 5 Minutes", link: "/guide/getting-started" },
+                { text: "Platform Overview", link: "/guide/overview" },
+                { text: "Glossary & FAQ", link: "/guide/glossary" },
+              ],
+            },
+            {
+              text: "Methodology & Signals",
+              items: [
                 { text: "Market Indices", link: "/guide/indices" },
                 { text: "Country Intelligence", link: "/guide/countries" },
                 { text: "Industry Intelligence", link: "/guide/industries" },
@@ -92,9 +99,11 @@ export default defineConfig({
           ],
           "/developers/": [
             {
-              text: "API & Module Architecture",
+              text: "API, MCP & Exports",
               items: [
+                { text: "Public MCP Guide", link: "/developers/mcp-guide" },
                 { text: "Data API Reference", link: "/developers/data-api" },
+                { text: "Exports, RSS & Feeds", link: "/developers/exports" },
                 { text: "Module Architecture", link: "/developers/module-development" },
               ],
             },
@@ -108,18 +117,25 @@ export default defineConfig({
       link: "/ru/",
       themeConfig: {
         nav: [
-          { text: "Обзор", link: "/ru/guide/overview" },
+          { text: "Быстрый старт", link: "/ru/guide/getting-started" },
+          { text: "Методология", link: "/ru/guide/overview" },
+          { text: "API и MCP", link: "/ru/developers/mcp-guide" },
           { text: "Комьюнити", link: "/ru/guide/community" },
-          { text: "Data API", link: "/ru/developers/data-api" },
-          { text: "Roadmap", link: "/ru/guide/roadmap" },
           { text: "English", link: "/" },
         ],
         sidebar: {
           "/ru/": [
             {
-              text: "Руководство и методология (RU)",
+              text: "Быстрый старт",
               items: [
+                { text: "Старт за 5 минут", link: "/ru/guide/getting-started" },
                 { text: "Обзор LabourLens", link: "/ru/guide/overview" },
+                { text: "Глоссарий и FAQ", link: "/ru/guide/glossary" },
+              ],
+            },
+            {
+              text: "Методология и сигналы",
+              items: [
                 { text: "Индексы рынка", link: "/ru/guide/indices" },
                 { text: "Аналитика стран", link: "/ru/guide/countries" },
                 { text: "Отраслевая аналитика", link: "/ru/guide/industries" },
@@ -130,13 +146,20 @@ export default defineConfig({
               ],
             },
             {
-              text: "Комьюнити и API (RU)",
+              text: "Комьюнити и стандарты",
               items: [
                 { text: "Комьюнити и участие", link: "/ru/guide/community" },
                 { text: "Критерии отбора источников", link: "/ru/guide/source-rubric" },
                 { text: "Политика рекламы", link: "/ru/guide/advertising-policy" },
                 { text: "Дорожная карта", link: "/ru/guide/roadmap" },
+              ],
+            },
+            {
+              text: "API, MCP и экспорты",
+              items: [
+                { text: "Подключение MCP", link: "/ru/developers/mcp-guide" },
                 { text: "Справочник Data API", link: "/ru/developers/data-api" },
+                { text: "Экспорты, RSS и фиды", link: "/ru/developers/exports" },
               ],
             },
           ],

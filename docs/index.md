@@ -7,26 +7,37 @@ hero:
   tagline: Public community documentation for readers, researchers, contributors, and API/MCP consumers.
   actions:
     - theme: brand
-      text: User Guide & Methodology
+      text: Start in 5 Minutes
+      link: /guide/getting-started
+    - theme: alt
+      text: Overview & Methodology
       link: /guide/overview
     - theme: alt
-      text: Community & Contributing
-      link: /guide/community
-    - theme: alt
       text: Public API & MCP
-      link: /developers/data-api
+      link: /developers/mcp-guide
 
 features:
-  - title: For Readers & Analysts
-    details: Understand Market Indices, Country & Industry dossiers, Company Tracker, Profession Intelligence, and grounded Research Reports.
+  - title: Start in 5 Minutes
+    details: Follow a hands-on walkthrough to check live market momentum, inspect dossiers, read grounded weekly reports, and share insights.
+    link: /guide/getting-started
+  - title: Methodology & Market Signals
+    details: Understand how LabourLens measures hiring, layoffs, RTO friction, and AI/skills shifts across countries, industries, companies, and professions.
     link: /guide/overview
-  - title: For Community Contributors
-    details: Nominate high-signal labour-market sources, review our 100-point Source Intake Rubric, and learn how to cite LabourLens.
+  - title: Public API, MCP & Exports
+    details: Connect AI assistants via the public MCP server, query authenticated Data API endpoints, or download Markdown, RSS, and JSON exports.
+    link: /developers/mcp-guide
+  - title: Community & Source Standards
+    details: Nominate high-signal labour-market sources, inspect our 100-point Source Intake Rubric, and learn how to cite LabourLens properly.
     link: /guide/community
-  - title: For API & MCP Consumers
-    details: Integrate free authenticated Data API endpoints (/api/data/v1/*), public MCP tools (/api/mcp), and Markdown/RSS/JSON exports.
-    link: /developers/data-api
-  - title: Transparent Roadmap
-    details: Track delivered capabilities, ongoing refinements, and upcoming low-complexity growth initiatives.
-    link: /guide/roadmap
 ---
+
+## Choose Your Path
+
+Jump directly to the guides, methodology references, and integration docs tailored to your role.
+
+| Role | Where to Start | Deep Dives & References |
+| --- | --- | --- |
+| **Readers & Analysts** | [Getting Started](/guide/getting-started) · [Overview](/guide/overview) | [Market Indices](/guide/indices) · [Countries](/guide/countries) · [Research Reports](/guide/research-reports) · [Glossary](/guide/glossary) |
+| **HR & Leaders** | [Company Tracker](/guide/companies) · [Profession Intelligence](/guide/professions) | [Market Indices](/guide/indices) · [Research Reports](/guide/research-reports) · [Editorial Briefings](/guide/briefings) |
+| **Community Contributors** | [Community & Contributing](/guide/community) | [Source Intake Rubric](/guide/source-rubric) · [Advertising Policy](/guide/advertising-policy) · [Product Roadmap](/guide/roadmap) |
+| **AI Builders & Developers** | [Public MCP Guide](/developers/mcp-guide) · [Data API Reference](/developers/data-api) | [Exports & Feeds](/developers/exports) · [Module Architecture](/developers/module-development) |

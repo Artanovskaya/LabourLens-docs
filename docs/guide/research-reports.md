@@ -1,14 +1,61 @@
 # Research Reports Methodology
 
-**Research Reports** (`/reports`, `/en/reports`) combine Market Indices, Country Intelligence, and curated publications into weekly, LinkedIn-ready briefs.
+**Research Reports** (`/reports` and `/reports/:slug`) synthesize LabourLens Market Indices, Country Intelligence cohorts, and curated public publications into structured, LinkedIn-ready weekly intelligence briefs. Every report is engineered for **reproducibility**, **citation traceability**, and **human editorial accountability**.
 
 ---
 
-## Grounding & Citation Verification
+## How a Report Is Built
 
-1. **Deterministic Evidence Window:** Collects the latest index values, top country cohorts, and up to 25 non-suppressed, public (`selected OR eligible`) publications.
-2. **SHA-256 `inputs_hash`:** Guarantees reproducible evidence snapshots.
-3. **Strict `[C#]` Citation Validation:**
-   - Reports work **100% deterministically** even when LLM calls are disabled (`generation_mode: "deterministic"`).
-   - When LLM narrative enhancement is enabled (`llm_grounded`), every `[C#]` token is validated against `research_report_citations`. Any uncited takeaway or unknown citation key triggers automatic fallback to the deterministic baseline (`llm_fallback`).
-4. **Editorial Publication Gate:** Scheduled jobs only create private `draft` reports; public visibility requires explicit human editorial approval before appearing on `/reports`.
+Each report follows a strict four-step evidence pipeline:
+
+1. **Deterministic Evidence Window:** Collects the latest hourly index readings, leading country cohorts, and up to **25 verified public publications** (non-suppressed, publicly visible `selected OR eligible` records).
+2. **`SHA-256` `inputs_hash`:** Computes a cryptographic SHA-256 digest over the exact input snapshot so editors and readers know whether two runs drew from identical source data.
+3. **Structured Synthesis & `[C#]` Citation Validation:** Assembles executive takeaways, key signals, and narrative paragraphs where every factual claim is tied back to numbered citation keys (`[C1]`, `[C2]`, ...) stored in the report's citation table.
+4. **Editorial Publication Gate:** Automated generation only creates a private draft. Public visibility on `/reports` requires explicit human editorial approval before release.
+
+---
+
+## Generation Modes Explained
+
+Every report records its exact `generation_mode` so readers always know how the narrative was produced:
+
+| Mode | Meaning | When It Happens |
+| :--- | :--- | :--- |
+| **`deterministic`** | 100% template- and rule-built directly from the verified evidence window (zero LLM calls) | Default baseline when LLM synthesis is off or unnecessary |
+| **`llm_grounded`** | Enhanced narrative prose synthesized with an LLM where **every `[C#]` citation token passes strict validation** | When LLM synthesis is enabled and all citation checks succeed |
+| **`llm_fallback`** | Automatic rollback to the safe `deterministic` baseline | Triggered whenever an uncited takeaway or unknown `[C#]` key is detected |
+
+::: info Zero Uncited Claims
+If the validator encounters even one unsupported `[C#]` reference or an uncited required takeaway, the report **automatically falls back** to `deterministic` rather than publishing unverified prose.
+:::
+
+---
+
+## Open Graph Cards & Sharing
+
+Public reports include distribution assets built for communities and LinkedIn audiences:
+
+- **Dynamic `1200×630` OG PNG cards:** Each report serves a dedicated preview image at `/og/research/:slug.png`.
+- **`LinkedInShareKit`:** One-click copy gives readers a ready-to-share summary with the canonical report URL, preserving attribution back to LabourLens and its underlying citations.
+
+---
+
+## What This Measures vs What It Does NOT Measure
+
+| What Research Reports Measure | What Research Reports Do NOT Measure |
+| :--- | :--- |
+| Multi-source synthesis of up to 25 verified public publications per window | Exhaustive academic literature reviews or proprietary market surveys |
+| Reproducible evidence snapshots protected by `SHA-256` `inputs_hash` | Unverified social-media rumors or private company filings |
+| Traceable claims checked against explicit `[C#]` citation keys | Formal legal, investment, or macroeconomic forecasting guarantees |
+
+::: warning Editorial Gate & Attribution
+Research Reports are analytical briefings grounded in tracked public sources. When republishing takeaways, always keep the report's canonical URL and citation context intact.
+:::
+
+---
+
+## Related Guides
+
+- [Market Indices Methodology](/guide/indices) — understand the hourly `0–100` signals inside weekly reports
+- [Glossary & FAQ](/guide/glossary) — quick reference for *`inputs_hash`*, *`[C#]` citations*, and how to cite LabourLens
+- [Community & Participation](/guide/community) — how to share feedback or suggest tracked sources

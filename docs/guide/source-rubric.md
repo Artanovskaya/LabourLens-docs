@@ -1,12 +1,12 @@
 # Source Intake Rubric & Two-Stage Approval
 
-LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter the live PostgreSQL `sources` database without review.
+LabourLens uses a **two-stage source intake funnel** so low-quality or noisy feeds never enter live tracking without review.
 
 ---
 
 ## Stage 1 — Community Candidates (`labourlens.pages.dev`)
 
-This documentation portal holds the **pre-production candidate rules** (not the live `sources` database). Candidates come from:
+This documentation portal holds the **pre-production candidate rules** (not the live source database). Candidates come from:
 - Readers via `/feedback`
 - Editors and researchers
 - Independent contributors and researchers auditing coverage gaps via `/llms.txt` and public `/api/mcp`
@@ -32,6 +32,38 @@ This documentation portal holds the **pre-production candidate rules** (not the 
 - `editorial` — curated into reports, briefings, and main feed
 - `hot_signal` — high-frequency feeds used to detect multi-source trending clusters on `/hot`
 - `isolated` — tracked without affecting public feed or hot ranking
+
+---
+
+## Worked Scoring Examples
+
+These two examples show how editors score real nominations against the 100-point rubric.
+
+### Example 1: Strong `T1` institutional feed — Accepted
+
+**Candidate:** An official national statistics office RSS feed publishing monthly labour-force, unemployment, wage-growth, and job-vacancy releases (e.g., an under-covered EU or APAC statistical agency).
+
+| Criterion | Score | Rationale |
+|---|---:|---|
+| **Institutional Authority** | 28 / 30 | Primary government statistical agency with documented methodology and revision calendar. |
+| **Labour-Market Relevance** | 25 / 25 | Every release directly covers employment, wages, hours worked, or vacancies. |
+| **Signal-to-Noise Ratio** | 19 / 20 | Nearly all feed entries are scheduled labour-market bulletins; minimal unrelated announcements. |
+| **Language & Extractability** | 14 / 15 | Clean, valid English RSS XML with stable canonical URLs, timestamps, and structured summaries. |
+| **Cadence & Coverage Gap** | 8 / 10 | Predictable monthly/quarterly schedule filling a country gap not yet covered at `T1` depth. |
+| **Total** | **94 / 100** | **`T1` — Accepted (`editorial`)** |
+
+### Example 2: Generic tech aggregator — Rejected
+
+**Candidate:** A broad consumer-tech news aggregator republishing startup launches, gadget reviews, product changelogs, and occasional layoff headlines from other sites.
+
+| Criterion | Score | Rationale |
+|---|---:|---|
+| **Institutional Authority** | 10 / 30 | Secondary re-aggregator; rarely produces original reporting or primary data. |
+| **Labour-Market Relevance** | 8 / 25 | Only a small fraction of headlines touch hiring, layoffs, or skills policy. |
+| **Signal-to-Noise Ratio** | 5 / 20 | Heavy daily volume of off-topic gadget, gaming, and funding stories drowns out labour signals. |
+| **Language & Extractability** | 12 / 15 | Valid English RSS, though summaries are truncated blurbs pointing to third-party links. |
+| **Cadence & Coverage Gap** | 2 / 10 | High frequency, but any real labour event it links is already covered directly by existing sources. |
+| **Total** | **37 / 100** | **Reject (`< 50`)** — Reason recorded: *low signal-to-noise; secondary aggregator duplicating existing coverage.* |
 
 ---
 

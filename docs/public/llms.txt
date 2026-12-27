@@ -5,8 +5,12 @@
 - Live app: https://career.artanovskaya.com/
 - Docs portal: https://labourlens.pages.dev/
 
-## User Guide & Methodology
-- [Overview](/guide/overview)
+## Start Here
+- [Start in 5 Minutes](/guide/getting-started)
+- [Platform Overview](/guide/overview)
+- [Glossary & FAQ](/guide/glossary)
+
+## Methodology & Signals
 - [Market Indices Methodology](/guide/indices)
 - [Country Intelligence](/guide/countries)
 - [Industry Intelligence](/guide/industries)
@@ -21,6 +25,8 @@
 - [Advertising & Promo Policy](/guide/advertising-policy)
 - [Product Roadmap](/guide/roadmap)
 
-## API & Architecture
+## API, MCP & Exports
+- [Public MCP Guide](/developers/mcp-guide)
 - [Data API Reference](/developers/data-api)
+- [Exports, RSS & Feeds](/developers/exports)
 - [Module Architecture](/developers/module-development)

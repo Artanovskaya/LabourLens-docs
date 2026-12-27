@@ -64,5 +64,5 @@ LabourLens развивается поэтапно поверх движка AIH
 | **T-2** | Внутренняя перелинковка `Related Dossiers` на `/items/:id` и `/reports/:slug` | `DONE` | `df53126` | `extractRelatedDossiers` в `@aihot/contracts/dossiers` |
 | **T-3** | Единый `OG PNG 1200×630` + `LinkedIn Share Kit` на `/countries/:code` и `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Переиспользует готовый паттерн `OG PNG` из `reports` и `indices` |
 | **T-4** | Лёгкий фид / webhook готовых `linkedin_post_en`/`ru` для внешней дистрибуции (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Выносит автопостинг за пределы ядра AIHOT |
-| **T-5** | Публичный EN+RU глоссарий и FAQ («Как читать показатели рынка труда», JOLTS, vacancy rate) | `PLANNED` | `Playbook v3` / `§7` | Accessible Layer со ссылками на живые `/indices` и `/reports` |
+| **T-5** | Публичный EN+RU глоссарий и FAQ («Как читать показатели рынка труда», JOLTS, vacancy rate) | `DONE` | `docs` | [Глоссарий и FAQ](/ru/guide/glossary) |
 | **T-6** | Перевести `GET /llms.txt` приложения (`llmsTxt()` в `llms.ts`) на английский при `SITE.locale = "en"` + добавить ссылку на `https://labourlens.pages.dev/llms.txt` | `DONE` | `df53126` | Реализовано в `llmsTxtEnglishPrimary` + юнит-тесты |

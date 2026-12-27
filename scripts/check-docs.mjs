@@ -95,8 +95,10 @@ for (const f of enGuideFiles) {
     errors.push(`EN/RU parity: missing docs/ru/guide/${f}`);
   }
 }
-if (!fs.existsSync(path.join(docsDir, "ru/developers/data-api.md"))) {
-  errors.push("EN/RU parity: missing docs/ru/developers/data-api.md");
+for (const devFile of ["data-api.md", "mcp-guide.md", "exports.md"]) {
+  if (!fs.existsSync(path.join(docsDir, "ru/developers", devFile))) {
+    errors.push(`EN/RU parity: missing docs/ru/developers/${devFile}`);
+  }
 }
 
 if (errors.length > 0) {

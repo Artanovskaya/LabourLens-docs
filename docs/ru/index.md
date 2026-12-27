@@ -7,26 +7,37 @@ hero:
   tagline: Публичная документация для читателей, исследователей, участников комьюнити и потребителей API/MCP.
   actions:
     - theme: brand
-      text: Руководство и методология
+      text: Старт за 5 минут
+      link: /ru/guide/getting-started
+    - theme: alt
+      text: Обзор и методология
       link: /ru/guide/overview
     - theme: alt
-      text: Комьюнити и участие
-      link: /ru/guide/community
-    - theme: alt
-      text: API и MCP
-      link: /ru/developers/data-api
+      text: Публичный API и MCP
+      link: /ru/developers/mcp-guide
 
 features:
-  - title: Читателям и аналитикам
-    details: Как работают индексы рынка, аналитика стран, отраслей, компаний и профессий, а также отчёты с цитатами [C#].
+  - title: Старт за 5 минут
+    details: "Практический гид для первого визита: пульс индексов, досье стран и компаний, еженедельные отчёты и экспорт для LinkedIn."
+    link: /ru/guide/getting-started
+  - title: Методология и сигналы рынка
+    details: Как LabourLens измеряет найм, сокращения, трения вокруг RTO и сдвиги в AI и навыках по странам, отраслям, компаниям и профессиям.
     link: /ru/guide/overview
-  - title: Участникам комьюнити
-    details: Как предлагать источники по 100-балльной шкале, цитировать исследования и пользоваться открытой платформой.
+  - title: Публичный API, MCP и экспорт
+    details: Подключение AI-ассистентов через публичный MCP-сервер, запросы к Data API и выгрузки в форматах Markdown, RSS и JSON.
+    link: /ru/developers/mcp-guide
+  - title: Комьюнити и стандарты источников
+    details: Как предложить источник по 100-балльной шкале отбора, проверять качество данных и корректно цитировать LabourLens.
     link: /ru/guide/community
-  - title: Потребителям API и MCP
-    details: Бесплатный Data API (/api/data/v1/*), публичный MCP-сервер (/api/mcp) и форматы экспорта JSON / Markdown / RSS.
-    link: /ru/developers/data-api
-  - title: Прозрачный Roadmap
-    details: Реестр готовых возможностей, план доработок и инициативы по росту платформы.
-    link: /ru/guide/roadmap
 ---
+
+## С чего начать
+
+Выберите путь по вашей роли, чтобы сразу перейти к нужным руководствам, методологии и справочникам.
+
+| Роль | С чего начать | Углублённые разделы и справочники |
+| --- | --- | --- |
+| **Читатели и аналитики** | [Старт за 5 минут](/ru/guide/getting-started) · [Обзор](/ru/guide/overview) | [Индексы рынка](/ru/guide/indices) · [Страны](/ru/guide/countries) · [Research Reports](/ru/guide/research-reports) · [Глоссарий](/ru/guide/glossary) |
+| **HR и руководители** | [Трекер компаний](/ru/guide/companies) · [Аналитика профессий](/ru/guide/professions) | [Индексы рынка](/ru/guide/indices) · [Research Reports](/ru/guide/research-reports) · [Брифинги и тренды](/ru/guide/briefings) |
+| **Участники комьюнити** | [Комьюнити и участие](/ru/guide/community) | [Критерии отбора источников](/ru/guide/source-rubric) · [Политика рекламы](/ru/guide/advertising-policy) · [Дорожная карта](/ru/guide/roadmap) |
+| **AI-разработчики** | [Руководство по MCP](/ru/developers/mcp-guide) · [Справочник Data API](/ru/developers/data-api) | [Экспорт и ленты](/ru/developers/exports) |
