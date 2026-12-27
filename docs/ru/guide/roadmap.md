@@ -1,6 +1,6 @@
 # Дорожная карта продукта
 
-`Synced App Commit: f1eba24` · Руководство комьюнити: [Участие и использование](/ru/guide/community)
+`Synced App Commit: df53126` · Руководство комьюнити: [Участие и использование](/ru/guide/community)
 
 LabourLens развивается поэтапно поверх движка AIHOT. Каждый этап фиксируется в **реестре статусов** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED` / `PARTIAL`) с привязкой к конкретному коммиту приложения.
 
@@ -60,9 +60,9 @@ LabourLens развивается поэтапно поверх движка AIH
 
 | ID | Доработка для трафика | Статус | Источник | Примечания / Основание аудита |
 |---|---|---|---|---|
-| **T-1** | Включить `/indices/*` и `/countries/*` в `sitemap.xml` | `PLANNED` | `Roadmap v0.3 §7` | В `companies`, `industries`, `professions`, `reports` уже есть `sitemap` в `server.ts`; в `indices` и `countries` — ещё нет |
-| **T-2** | Внутренняя перелинковка `Related Dossiers` на `/items/:id` и `/reports/:slug` | `PLANNED` | `Roadmap v0.3 §7` | Связка новостей/отчётов с досье страны, отрасли, профессии и компании |
+| **T-1** | Включить `/indices/*` и `/countries/*` в `sitemap.xml` | `DONE` | `df53126` | Подключено в `labor-indices` и `country-intelligence` |
+| **T-2** | Внутренняя перелинковка `Related Dossiers` на `/items/:id` и `/reports/:slug` | `DONE` | `df53126` | `extractRelatedDossiers` в `@aihot/contracts/dossiers` |
 | **T-3** | Единый `OG PNG 1200×630` + `LinkedIn Share Kit` на `/countries/:code` и `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Переиспользует готовый паттерн `OG PNG` из `reports` и `indices` |
 | **T-4** | Лёгкий фид / webhook готовых `linkedin_post_en`/`ru` для внешней дистрибуции (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Выносит автопостинг за пределы ядра AIHOT |
 | **T-5** | Публичный EN+RU глоссарий и FAQ («Как читать показатели рынка труда», JOLTS, vacancy rate) | `PLANNED` | `Playbook v3` / `§7` | Accessible Layer со ссылками на живые `/indices` и `/reports` |
-| **T-6** | Перевести `GET /llms.txt` приложения (`llmsTxt()` в `llms.ts`) на английский при `SITE.locale = "en"` + добавить ссылку на `https://labourlens.pages.dev/llms.txt` | `PLANNED` | `Аудит кода` | Сейчас `llmsTxt()` отдаёт китайский шаблонный текст при `ENGLISH = null` |
+| **T-6** | Перевести `GET /llms.txt` приложения (`llmsTxt()` в `llms.ts`) на английский при `SITE.locale = "en"` + добавить ссылку на `https://labourlens.pages.dev/llms.txt` | `DONE` | `df53126` | Реализовано в `llmsTxtEnglishPrimary` + юнит-тесты |

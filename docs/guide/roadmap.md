@@ -1,6 +1,6 @@
 # Product Roadmap
 
-`Synced App Commit: f1eba24` · Community Guide: [Contributing & Usage](/guide/community)
+`Synced App Commit: df53126` · Community Guide: [Contributing & Usage](/guide/community)
 
 LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
 
@@ -60,9 +60,9 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 
 | ID | Growth / Traffic Item | Status | Source Ref | Notes / Audit Basis |
 |---|---|---|---|---|
-| **T-1** | Expose `/indices/*` and `/countries/*` in `sitemap.xml` | `PLANNED` | `Roadmap v0.3 §7` | `companies`, `industries`, `professions`, `reports` already register `sitemap` in `server.ts`; `indices` and `countries` do not |
-| **T-2** | Cross-module `Related Dossiers` internal linking on `/items/:id` and `/reports/:slug` | `PLANNED` | `Roadmap v0.3 §7` | Link articles/reports to matching Country, Industry, Profession, and Company dossiers |
+| **T-1** | Expose `/indices/*` and `/countries/*` in `sitemap.xml` | `DONE` | `df53126` | `sitemap` registered in `labor-indices` & `country-intelligence` |
+| **T-2** | Cross-module `Related Dossiers` internal linking on `/items/:id` and `/reports/:slug` | `DONE` | `df53126` | `extractRelatedDossiers` in `@aihot/contracts/dossiers` |
 | **T-3** | Unified `OG PNG 1200×630` + `LinkedIn Share Kit` on `/countries/:code` and `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Reuses existing `OG PNG` pattern from `reports` and `indices` |
 | **T-4** | Lightweight feed / webhook of published `linkedin_post_en`/`ru` for external distribution (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Keeps social posting outside core AIHOT |
 | **T-5** | Public EN+RU glossary & FAQ (*How to Read Labour-Market Metrics*, JOLTS, vacancy rate) | `PLANNED` | `Playbook v3` / `§7` | Accessible Layer explainer pages linking to `/indices` and `/reports` |
-| **T-6** | Localize app `GET /llms.txt` (`llmsTxt()` in `llms.ts`) to English when `SITE.locale = "en"` + link to `https://labourlens.pages.dev/llms.txt` | `PLANNED` | `Code audit` | Currently `llmsTxt()` outputs Chinese template strings while `ENGLISH = null` |
+| **T-6** | Localize app `GET /llms.txt` (`llmsTxt()` in `llms.ts`) to English when `SITE.locale = "en"` + link to `https://labourlens.pages.dev/llms.txt` | `DONE` | `df53126` | English-primary `llmsTxtEnglishPrimary` + unit tests |
