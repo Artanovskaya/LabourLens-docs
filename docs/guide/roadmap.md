@@ -1,6 +1,6 @@
 # Product Roadmap
 
-`Synced App Commit: 3a20cc1` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
+`Synced App Commit: f1eba24` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
 
 LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
 
@@ -30,7 +30,7 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 | **Wave 2 / Epic 2.2** | Executive Briefing Mode (grounded LLM `v4`: `Executive Brief`, `Key Takeaways`, `Deep Dive`, `Impact Analysis`, `Action Checklist`) | `DONE` | `63dd526` | Live verified (`STATUS=ready`, `MODEL=llm_grounded`) |
 | **Wave 3 / Epic 3.1** | Official macro data anchors (BLS JOLTS, Eurostat vacancy rate) in `labor-indices` | `DONE` | `4061833` | `GET /api/indices/macro-anchors` (6h cache, graceful fallback) |
 | **Wave 3 / Epic 3.2** | Upgraded `country-intelligence` / `industry-intelligence` tagging (deterministic regex `0.85–0.90` + `sources.tags` fallback `0.70–0.75` live; optional LLM verification reserved only for low-confidence review) | `PARTIAL` | `157603c` | Zero-LLM contour live (`14/14` countries, `8/8` industries) |
-| **Wave 3 / Promo Slots** | 3 sidebar promo cards above `More` + `/admin/promos` CRUD + [Advertising Policy](/guide/advertising-policy) | `DONE` | `4061833` | Migration `0325`, `rel="noopener noreferrer sponsored"`, `enabled=false` default |
+| **Wave 3 / Promo Slots** | Single rotating sidebar promo card (up to 5 slots, 6s auto-rotate, static when 1, no `Ad` label) + `/admin/promos` CRUD + [Advertising Policy](/guide/advertising-policy) | `DONE` | `f1eba24` | Migrations `0325–0328`, `rel="noopener noreferrer sponsored"`, `enabled=false` default |
 | **Wave 4 / PM-23** | Clean cutover to private `artanovskaya/LabourLens` and `Artanovskaya/labourlens-docs` | `IN_PROGRESS` | `101f221` | Hygiene complete; awaiting owner staging sign-off (`PM-08`) |
 | **Wave 3 / LI-06a** | `modules/profession-intelligence/` (24 official O*NET-SOC 2019 roles, `/professions`, `/professions/:slug`, Share Kit) | `DONE` | `4061833` | [Profession Intelligence](/guide/professions) |
 | **Wave 2 / LI-06b** | `modules/personal-intelligence/` (`starred`/`read` sync via `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Live verified (`401` unauth guard, `LOGTO_*` active in Portainer) |
