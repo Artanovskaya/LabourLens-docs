@@ -6,24 +6,24 @@ LabourLens keeps editorial intelligence strictly separated from promotional offe
 
 ## 1. Placement & Carousel Logic
 
-- **Single prominent card (156 × 200+ px):** rendered directly above the **`More`** button in the left desktop sidebar (`SidebarPromoSlots.tsx`), aligned to Carbon Ads / IAB readable sidebar proportions (`11px` badge, `15px` title, `13px` subtitle, `12px` full-width CTA button).
+- **Single prominent card (156 × 200+ px):** rendered directly above the **`More`** button in the left desktop sidebar, aligned to Carbon Ads / IAB readable sidebar proportions (`11px` badge, `15px` title, `13px` subtitle, `12px` full-width CTA button).
 - **0 active slots:** renders nothing (clean sidebar).
 - **1 active slot:** displayed permanently (no rotation dots, no timer).
-- **2–5 active slots:** automatically cycles every **10 seconds** (IAB / NN/g reading window), pausing on hover/focus and respecting `prefers-reduced-motion: reduce`, with clickable dot indicators for manual selection.
+- **2–5 active slots:** automatically cycles every **10 seconds** (IAB / NN/g reading window), pausing on hover/focus and respecting reduced-motion preferences, with clickable dot indicators for manual selection.
 - **Zero feed interruption:** no popups, interstitials, sticky bottom banners, or sponsored cards disguised as news articles inside `/`, `/all`, `/daily`, `/items/:id`, or `/reports`.
-- **Disabled by default:** slots ship `enabled = false`. Empty or disabled slots never render.
+- **Disabled by default:** all promo slots remain off unless explicitly approved and enabled. Empty or disabled slots never render.
 
 ---
 
 ## 2. Clean Visual Presentation, Link Integrity & Editorial Firewall
 
 - **Clear labeling without visual clutter:** cards display a concise category **badge** (`Course`, `Club`, `Offer`, `Tool`, `Event`), a 2-line **title**, an optional 2-line **subtitle**, and a subtle external arrow icon (`↗`) — without noisy `Ad` tags inside the card.
-- **Explicit sponsored link attributes:** every external promo link uses `rel="noopener noreferrer sponsored"` and `target="_blank"` so browsers and search engines cleanly distinguish promotional links from editorial citations.
-- **Editorial independence firewall:** promotional placements **never** influence article scoring, rankings, `labor-indices`, `country-intelligence`, `industry-intelligence`, `profession-intelligence`, source tiering, or `research-reports` citations.
+- **Explicit sponsored link attributes:** every external promo link carries standard sponsored and security link attributes and opens in a new tab so browsers and search engines cleanly distinguish promotional links from editorial citations.
+- **Editorial independence firewall:** promotional placements **never** influence article scoring, rankings, market indices, country/industry/profession dossiers, source tiering, or research report citations.
 
 ---
 
-## 3. Allowed Content, Prohibited Categories & Technical Security
+## 3. Allowed Content, Prohibited Categories & Safety Checks
 
 ### Allowed Categories
 - Artanovskaya courses, discounts, and promotions
@@ -40,13 +40,13 @@ LabourLens does **not** accept promotional placements for:
 - Any offer that implies editorial endorsement by LabourLens or alters independent research findings
 
 ### URL Validation & Length Limits
-- **Strict URL validation:** `isSafePromoUrl()` allows only `https://`, `http://`, or site-relative `/path` URLs (`javascript:`, `data:`, and protocol-relative `//` URLs are rejected).
+- **URL protocol validation:** only secure external web links (`https://`, `http://`) and internal site-relative paths are accepted. Unsafe or obfuscated link schemes (such as executable script links, embedded data URIs, or protocol-relative redirects) are automatically rejected.
 - **Length limits:** Badge `≤ 24` chars, Title `≤ 60` chars, Subtitle `≤ 90` chars to remain legible across `EN`, `RU`, and `中文` locales.
 
 ---
 
 ## 4. Governance & Audit Trail
 
-- All placement changes require authenticated editorial approval and are recorded in the audit trail.
-- Every change is logged to the hash-chained `audit_log` under action `promo_slot.update` (`promo:1` .. `promo:5`).
-- Optional locale targeting (`all` / `en` / `ru` / `zh`) ensures readers only see offers in an appropriate language.
+- All placement changes require authenticated editorial approval before going live.
+- Every creation, edit, or toggle across the 5 promo slots is permanently recorded in an immutable, tamper-evident editorial audit trail.
+- Optional language targeting (`all` / `en` / `ru` / `zh`) ensures readers only see offers in an appropriate locale.

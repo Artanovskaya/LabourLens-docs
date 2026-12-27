@@ -2,67 +2,83 @@
 
 `Synced App Commit: df53126` · Community Guide: [Contributing & Usage](/guide/community)
 
-LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
+LabourLens is a public labour-market intelligence platform built in transparent, quality-gated releases. This roadmap tracks what is **live today**, what we are building **next**, and our **long-term vision** for readers, HR leaders, analysts, and researchers.
 
 ---
 
-## Status Ledger (Waves 0–4 & LinkedIn Companion)
+## 1. Live Today (`DONE`)
 
-| Wave / ID | Capability | Status | App Commit | Docs / Notes |
-|---|---|---|---|---|
-| **Core / Governance** | Scoped service tokens, approval-gated mutations, and immutable audit trail | `DONE` | `3a9c0dc` | Internal governance boundary |
-| **Core / Config** | Dynamic DB taxonomy & branding (`config_sets`, `config_versions`), 3-language UI (`EN/RU/中文`), Light/Dark 4-token themes | `DONE` | `e600334` | [Overview](/guide/overview) |
-| **Core / Auth** | Optional `logto.io` OIDC sign-in (`/api/auth/oidc/*`, `Sign in` in `TopHeader`) | `DONE` | `8175aa0` | Live verified (`S256` PKCE) |
-| **Stage 2D / Indices** | `modules/labor-indices/` (`/indices`, hourly 0–100 indices, enriched cards) | `DONE` | `78a57d9` | [Market Indices](/guide/indices) |
-| **Stage 2D / Countries** | `modules/country-intelligence/` (`/countries`, 14 jurisdictions incl. MENA `EG`, `AE`, `SA`) | `DONE` | `677fc34` | [Country Intelligence](/guide/countries) |
-| **Stage 2D / Industries** | `modules/industry-intelligence/` (`/industries`, `/industries/:slug`, `signals_7d` + `Hiring/Layoffs/RTO`, Postgres regex escape fix) | `DONE` | `16243cc` | [Industry Intelligence](/guide/industries) |
-| **Stage 2D / Data API** | `modules/data-api/` (`/api/data/v1/*`, `/developers` under `/more → Tools`) | `DONE` | `677fc34` | [Data API](/developers/data-api) |
-| **Stage 2D / Reports** | `modules/research-reports/` (`/reports`, `[C#]` citations, LLM v2 hardening, 1200×630 OG PNG, Share Kit) | `DONE` | `78a57d9` | [Research Reports](/guide/research-reports) |
-| **Wave 0 / Epic 0.1–0.4** | CJK-zero API scanner, `/changelog`, HMAC `/feedback`, `/hot` pipeline, `npm run allure:gate` | `DONE` | `677fc34` | Verified by automated CI/local gates |
-| **Wave 1 / Epic 1.2** | `IntelligenceHero` (fixed `Policy` filter link `→ category=industry`), `HotTopics` strip directly under Hero (`>= 1` entry), `Workplace signals` banner (`→ /companies`), sticky `TopHeader`, 4-group `/more`, EN `/terms` & `/privacy` | `DONE` | `9e36789` | [Overview](/guide/overview) |
-| **Wave 1 / Epic 1.3** | Docs portal (`llms.txt`, `llms-full.txt`, SEO, EN+RU parity, `docs:check` gate) | `DONE` | `7a974ef` | [Community Guide](/guide/community) |
-| **Wave 1 / LI-04** | `modules/editorial-briefing/` (`/items/:id` sidecar briefings + grounded LLM v4) | `DONE` | `63dd526` | [Briefings & Trends](/guide/briefings) |
-| **Wave 1 / LI-08** | Structured bulk source import (`CSV/TSV/;/OPML/JSON`, `dry-run`, `long_tail` tiering) | `DONE` | `5614c73` | [Source Rubric](/guide/source-rubric) |
-| **Wave 1 / LI-13** | Zero-LLM `WorkforceTrendCloud` on `/hot` (`lg:col-span-12` solo lead, `mt-6`, clean RU labels, hidden `unknown` delta badge) | `DONE` | `0432377` | [Briefings & Trends](/guide/briefings) |
-| **Wave 2 / LI-12** | `modules/company-tracker/` (`/companies`, Hiring/Layoffs/RTO & skills, expanded to 50/1500) | `DONE` | `78a57d9` | [Company Tracker](/guide/companies) |
-| **Wave 1 / Epic 1.1** | Live RSS/Atom source expansion (`150` verified feeds imported across Waves 1–3; `14/14` countries, `8/8` industries, `1,442+` articles) | `DONE` | `78a57d9` | Live verified (`US:131, GB:101, AE:66, DE:64, SG:30, EG:12, SA:23, FR:17`) |
-| **Wave 2 / Epic 2.1** | Dedicated shareable OG/PNG cards (`1200×630` + ETag/304) for `/indices` and `/indices/:slug` | `DONE` | `4061833` | `/og/indices.png` & `/og/indices/:slug.png` |
-| **Wave 2 / Epic 2.2** | Executive Briefing Mode (grounded LLM `v4`: `Executive Brief`, `Key Takeaways`, `Deep Dive`, `Impact Analysis`, `Action Checklist`) | `DONE` | `63dd526` | Live verified (`STATUS=ready`, `MODEL=llm_grounded`) |
-| **Wave 3 / Epic 3.1** | Official macro data anchors (BLS JOLTS, Eurostat vacancy rate) in `labor-indices` | `DONE` | `4061833` | `GET /api/indices/macro-anchors` (6h cache, graceful fallback) |
-| **Wave 3 / Epic 3.2** | Upgraded `country-intelligence` / `industry-intelligence` tagging (deterministic regex `0.85–0.90` + `sources.tags` fallback `0.70–0.75` live; optional LLM verification reserved only for low-confidence review) | `PARTIAL` | `157603c` | Zero-LLM contour live (`14/14` countries, `8/8` industries) |
-| **Wave 3 / Promo Slots** | Single rotating sidebar promo card (up to 5 slots, 6s auto-rotate, static when 1, no `Ad` label) + [Advertising Policy](/guide/advertising-policy) | `DONE` | `f1eba24` | `rel="noopener noreferrer sponsored"`, `enabled=false` default |
-| **Wave 4 / PM-23** | Clean cutover to private `artanovskaya/LabourLens` and `Artanovskaya/labourlens-docs` | `IN_PROGRESS` | `101f221` | Hygiene complete; awaiting owner staging sign-off (`PM-08`) |
-| **Wave 3 / LI-06a** | `modules/profession-intelligence/` (24 official O*NET-SOC 2019 roles, `/professions`, `/professions/:slug`, Share Kit) | `DONE` | `4061833` | [Profession Intelligence](/guide/professions) |
-| **Wave 2 / LI-06b** | `modules/personal-intelligence/` (`starred`/`read` sync via `logto.io` OIDC, `/api/me/state`) | `DONE` | `52a70df` | Live verified (`401` unauth guard) |
+### Intelligence Dossiers
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Country Briefings** | Live coverage across **14 jurisdictions** (including MENA: Egypt, UAE, Saudi Arabia), highlighting regional policy, hiring, and workforce trends. | `DONE` | [Country Intelligence](/guide/countries) |
+| **Industry Dossiers** | Sector views across **8 core industries** tracking 7-day signal velocity plus Hiring, Layoffs, and RTO shifts. | `DONE` | [Industry Intelligence](/guide/industries) |
+| **Profession Briefings** | Role-level intelligence mapped to **24 official O*NET-SOC 2019 occupations** with shareable briefing pages. | `DONE` | [Profession Intelligence](/guide/professions) |
+| **Company Tracker** | Signal monitoring across tracked employers for Hiring, Layoffs, Return-to-Office changes, and emerging skill demand. | `DONE` | [Company Tracker](/guide/companies) |
+| **Related Dossiers** | Automatic cross-linking between stories, reports, and relevant country, industry, profession, and company dossiers. | `DONE` | [Overview](/guide/overview) |
 
----
+### Market Indices & Macro Anchors
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Composite Labour Indices** | Hourly **0–100 indices** summarizing hiring momentum, layoff pressure, and market shifts on `/indices`. | `DONE` | [Market Indices](/guide/indices) |
+| **Official Macro Anchors** | Contextual reference data from **BLS JOLTS** and **Eurostat vacancy rates** cached alongside live news-derived indices. | `DONE` | [Glossary & FAQ](/guide/glossary) |
+| **Shareable Index Cards** | High-resolution **1200×630 Open Graph preview cards** for `/indices` and individual index pages. | `DONE` | [Exports](/developers/exports) |
 
-## Approved Refinement Plan (Target Audience & User Scenarios)
+### Grounded Briefings & Research Reports
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Executive Briefings** | Structured sidecar briefings on stories (*Executive Brief, Key Takeaways, Deep Dive, Impact Analysis, Action Checklist*) grounded in source text. | `DONE` | [Briefings & Trends](/guide/briefings) |
+| **Research Reports** | Multi-source synthesis reports with clickable **`[C#]` primary-source citations**, **1200×630 OG cards**, and a LinkedIn Share Kit. | `DONE` | [Research Reports](/guide/research-reports) |
+| **Workforce Trend Cloud** | Live topic momentum view on `/hot` helping readers spot rising workforce themes at a glance. | `DONE` | [Briefings & Trends](/guide/briefings) |
+| **Verified Source Network** | **150+ verified RSS/Atom feeds** spanning official institutions, research bodies, and quality news publications. | `DONE` | [Source Rubric](/guide/source-rubric) |
 
-*Source specification: `docs/Целевая_аудитория_пользовательские_сценарии.md` (audited against `AIHOT-productization@0432377`). Note: `JSON` (`/api/v1/*`, `/api/data/v1/*`), `Markdown` (`/items/:id/markdown`, `/agent/*.md`), `RSS` (`/rss`), and `PNG` (`/og/*.png`) exports are already live.*
+### Public API, 13-Tool MCP & Exports
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Read-Only MCP Server** | Public MCP endpoint exposing **13 read-only tools** so AI assistants can search signals, read briefings, and query dossiers directly. | `DONE` | [MCP Server Guide](/developers/mcp-guide) |
+| **Structured Data API** | Public `GET /api/v1/*` and authenticated `/api/data/v1/*` JSON endpoints for researchers, dashboards, and automation workflows. | `DONE` | [Data API](/developers/data-api) |
+| **Open Exports & AI Discovery** | Clean **Markdown** exports, **RSS feeds** (`/feed.xml` and `/feed/*.xml`), expanded **`sitemap.xml`**, and English-primary **`llms.txt`**. | `DONE` | [Exports](/developers/exports) |
 
-| ID | Refinement over Existing Modules | Status | Source Ref | Notes / Audit Basis |
-|---|---|---|---|---|
-| **D-EXP** | Tabular & document export (`CSV`, `Excel`, `PDF`) for `/reports` and `/indices` with methodology/version metadata | `PLANNED` | `§2.11` | Complements existing `JSON`, `Markdown`, and `RSS` exports |
-| **D-WAGE** | Compensation & salary bands layer in `modules/profession-intelligence/` (distinguishing official wages vs job-post ranges) | `PLANNED` | `§2.5 (#5, #16)`, `§2.9`, `§2.20` | Extends `O*NET-SOC 2019` roles (`4061833`) with numeric pay series |
-| **D-SUB** | Change alerts/subscriptions (by country, profession, company, skill) & saved comparisons in `modules/personal-intelligence/` | `PLANNED` | `§2.5`, `§2.15`, `§2.18` | Extends `user_reader_state` (`starred`/`read`, `52a70df`) |
-| **D-ASK** | Public natural-language AI research assistant UI on the site backed by existing `/api/mcp` | `PLANNED` | `§2.8`, `§2.17`, `§2.19` | Backend MCP (`7` read-only tools) is live; adds public web UI |
-| **D-LANG** | Arabic (`AR`) for MENA + `ES` / `DE` / `FR` UI and multilingual non-EN/ZH feed ingestion & normalization | `PLANNED` | `§2.12`, `§2.13` | Extends `EN / RU / 中文` UI and `editorial/english.ts` |
-| **D-LAW** | Structured country labour & migration law cards in `/countries/:code` (statutory norm vs practice, effective date, non-legal disclaimer) | `PLANNED` | `§2.14` | Extends `14` country dossiers (`countries.ts`) |
-| **D-SPACE** | Dedicated collaborative `Business`, `Research`, and `Education & Policy` spaces | `DEFERRED` | `§2.8`, `§2.10`, `§2.18` | Deferred until `D-SUB` and core stabilization |
-| **D-AI-MATRIX** | Task-level AI impact matrix (automation vs augmentation vs demand) & multi-factor country hiring comparator | `DEFERRED` | `§2.20`, `§2.21`, `§2.22` | Deferred until `D-WAGE` and `Wave 3 / Epic 3.2` complete |
+### Optional Logto Sync & Editorial Independence
+| Capability | What It Delivers for Readers | Status | Learn More |
+|---|---|---|---|
+| **Optional Reader Sync** | Optional **Logto sign-in** to sync starred and read stories across devices — browsing remains 100% open without an account. | `DONE` | [Getting Started](/guide/getting-started) |
+| **Multilingual UI & Themes** | Full **3-language interface** (`EN`, `RU`, `中文`) with Light and Dark themes for comfortable reading. | `DONE` | [Overview](/guide/overview) |
+| **Editorial Firewall & Promo Slots** | Single optional sidebar promo card (up to 5 slots, **10-second rotation**, disabled by default) strictly separated from editorial scores and citations. | `DONE` | [Advertising Policy](/guide/advertising-policy) |
+| **Transparency & Community** | Public `/changelog`, protected `/feedback` form, EN/RU glossary & FAQ, and bilingual documentation portal. | `DONE` | [Community](/guide/community) |
 
 ---
 
-## Traffic & Distribution Plan (Low-Complexity Growth)
+## 2. In Progress & Near-Term (`IN_PROGRESS` / `PLANNED`)
 
-*Source: `docs/LabourLens_Application_Roadmap_v0.3.md` (§1, §7, §9) & `docs/Playbook_LabourLens_v3.docx` (audited against `AIHOT-productization@3a20cc1`).*
+| Track | Feature | User Outcome | Status |
+|---|---|---|---|
+| **Wave 3** | **Enhanced country & industry verification** | Higher precision when tagging multi-region and cross-sector stories beyond deterministic rules and source metadata. | `PARTIAL` |
+| **Platform** | **Production readiness & standalone hosting** | Streamlined standalone deployment and repository hygiene for long-term independent maintenance. | `IN_PROGRESS` |
+| **T-3** | **Shareable OG cards for Countries & Industries** | Unified `1200×630` Open Graph previews and LinkedIn Share Kit on every country and industry dossier. | `PLANNED` |
+| **T-4** | **Automated social distribution feeds** | Lightweight webhook/feed output for published summaries so external social tools can share updates automatically. | `PLANNED` |
+| **D-EXP** | **Tabular `CSV / Excel / PDF` exports** | One-click spreadsheet and PDF downloads for reports and indices with embedded methodology and data-version notes. | `PLANNED` |
+| **D-WAGE** | **Compensation & salary bands** | Structured pay ranges layered onto profession dossiers, clearly separating official wage data from job-post ranges. | `PLANNED` |
+| **D-SUB** | **Change alerts & saved comparisons** | Reader subscriptions by country, profession, company, or skill plus saved side-by-side comparisons. | `PLANNED` |
+| **D-ASK** | **Public web AI researcher UI** | Natural-language Q&A experience directly on the site, powered by the live **13-tool read-only MCP server**. | `PLANNED` |
+| **D-LANG** | **Arabic (`AR`) + `ES / DE / FR` expansion** | Broader regional UI support (starting with Arabic for MENA) plus multilingual feed normalization. | `PLANNED` |
+| **D-LAW** | **Country labour-law reference cards** | Concise statutory-norm vs. practice cards inside country dossiers with effective dates and non-legal disclaimers. | `PLANNED` |
 
-| ID | Growth / Traffic Item | Status | Source Ref | Notes / Audit Basis |
-|---|---|---|---|---|
-| **T-1** | Expose `/indices/*` and `/countries/*` in `sitemap.xml` | `DONE` | `df53126` | `sitemap` registered in `labor-indices` & `country-intelligence` |
-| **T-2** | Cross-module `Related Dossiers` internal linking on `/items/:id` and `/reports/:slug` | `DONE` | `df53126` | `extractRelatedDossiers` in `@aihot/contracts/dossiers` |
-| **T-3** | Unified `OG PNG 1200×630` + `LinkedIn Share Kit` on `/countries/:code` and `/industries/:slug` | `PLANNED` | `Playbook v3` / `§7` | Reuses existing `OG PNG` pattern from `reports` and `indices` |
-| **T-4** | Lightweight feed / webhook of published `linkedin_post_en`/`ru` for external distribution (`n8n` / `Postiz`) | `PLANNED` | `Roadmap v0.3 §1, §9` | Keeps social posting outside core AIHOT |
-| **T-5** | Public EN+RU glossary & FAQ (*How to Read Labour-Market Metrics*, JOLTS, vacancy rate) | `DONE` | `docs` | [Glossary & FAQ](/guide/glossary) |
-| **T-6** | Localize app `GET /llms.txt` (`llmsTxt()` in `llms.ts`) to English when `SITE.locale = "en"` + link to `https://labourlens.pages.dev/llms.txt` | `DONE` | `df53126` | English-primary `llmsTxtEnglishPrimary` + unit tests |
+---
+
+## 3. Long-Term Vision (`DEFERRED`)
+
+| Track | Vision Item | Why It Matters | Status |
+|---|---|---|---|
+| **D-SPACE** | **Collaborative spaces** | Dedicated *Business*, *Research*, and *Education & Policy* workspaces for teams curating briefings together. | `DEFERRED` |
+| **D-AI-MATRIX** | **Task-level AI impact matrix** | Task-by-task mapping of automation vs. augmentation vs. growing demand, paired with a multi-factor country hiring comparator. | `DEFERRED` |
+| **Coverage** | **Broader non-tech sector coverage** | Deeper signal coverage across healthcare, manufacturing, logistics, hospitality, skilled trades, and public-sector workforces. | `DEFERRED` |
+
+---
+
+## 4. How to Shape the Roadmap
+
+LabourLens grows around real reader workflows:
+- **Nominate a source** using the [Source Intake Rubric](/guide/source-rubric) and submit it via `/feedback`.
+- **Explore practical workflows** in [Use Cases](/guide/use-cases) and [Why LabourLens](/guide/why-labourlens).
+- **Report corrections or request exports** anytime through the [Community & Contributing](/guide/community) guide.

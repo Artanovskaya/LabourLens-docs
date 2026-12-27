@@ -14,6 +14,8 @@
 - A paywalled aggregator or a sponsored content feed — promotional placements never affect editorial scores, indices, or citations.
 :::
 
+Explore more: [Why LabourLens](/guide/why-labourlens) · [Use Cases](/guide/use-cases) · [Product Roadmap](/guide/roadmap)
+
 ---
 
 ## 1. How to Nominate a New Labour-Market Source
@@ -93,7 +95,7 @@ Developers, researchers, and AI-assistant builders can query structured LabourLe
 
 - **[MCP Server Guide](/developers/mcp-guide)** — Connect AI assistants and research workflows to the public read-only MCP endpoint (`https://career.artanovskaya.com/api/mcp`) to search signals, fetch latest stories, and read daily/weekly/monthly briefings.
 - **[Data API Reference](/developers/data-api)** — Query structured JSON via public `GET /api/v1/*` and authenticated `/api/data/v1/*` endpoints.
-- **[Exports & Syndication](/developers/exports)** — Consume clean Markdown (`GET /items/:id/markdown`, `/agent/*.md`), RSS (`GET /rss`), and `1200×630` Open Graph cards (`/og/reports/*`, `/og/indices/*`).
+- **[Exports & Syndication](/developers/exports)** — Consume clean Markdown (`GET /items/:id/markdown`, `/agent/*.md`), RSS (`/feed.xml` and `/feed/*.xml`), and `1200×630` Open Graph cards (`/og/reports/*`, `/og/indices/*`).
 
 ---
 

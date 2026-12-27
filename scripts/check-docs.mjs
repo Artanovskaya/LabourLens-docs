@@ -42,6 +42,10 @@ const forbiddenPatterns = [
   { label: "~/.config/", regex: /~\/\.config\// },
   { label: "27jsxb", regex: /27jsxb/ },
   { label: "og-card-default.png", regex: /og-card-default\.png/ },
+  { label: "SidebarPromoSlots.tsx", regex: /SidebarPromoSlots\.tsx/ },
+  { label: "isSafePromoUrl", regex: /isSafePromoUrl/ },
+  { label: "PM-23", regex: /\bPM-23\b/ },
+  { label: ".docx internal draft", regex: /\.docx\b/i },
 ];
 
 const scanFiles = [
@@ -62,7 +66,13 @@ for (const file of scanFiles) {
   }
 }
 
-// 3. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md files
+// 3. Forbid duplicate language links inside VitePress nav arrays (VitePress already renders locale switcher)
+const configText = readText("docs/.vitepress/config.mts");
+if (/nav:\s*\[[\s\S]*?\{\s*text:\s*"(?:English|Русский)"/m.test(configText)) {
+  errors.push("docs/.vitepress/config.mts: duplicate language link found inside nav (use VitePress built-in locale switcher only)");
+}
+
+// 4. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md files
 const linkSources = [
   { file: "docs/.vitepress/config.mts", regex: /link:\s*"(\/[^"]+)"/g },
   { file: "docs/public/llms.txt", regex: /\]\((\/[^)]+)\)/g },
@@ -83,21 +93,17 @@ for (const { file, regex } of linkSources) {
   }
 }
 
-// 4. Verify EN / RU parity for all /guide/ pages and data-api.md
-const enGuideFiles = fs
-  .readdirSync(path.join(docsDir, "guide"))
-  .filter((f) => f.endsWith(".md"))
-  .sort();
-
-for (const f of enGuideFiles) {
-  const ruPath = path.join(docsDir, "ru/guide", f);
-  if (!fs.existsSync(ruPath)) {
-    errors.push(`EN/RU parity: missing docs/ru/guide/${f}`);
-  }
-}
-for (const devFile of ["data-api.md", "mcp-guide.md", "exports.md"]) {
-  if (!fs.existsSync(path.join(docsDir, "ru/developers", devFile))) {
-    errors.push(`EN/RU parity: missing docs/ru/developers/${devFile}`);
+// 5. Verify 100% EN / RU parity across all /guide/ and /developers/ pages
+for (const section of ["guide", "developers"]) {
+  const enFiles = fs
+    .readdirSync(path.join(docsDir, section))
+    .filter((f) => f.endsWith(".md"))
+    .sort();
+  for (const f of enFiles) {
+    const ruPath = path.join(docsDir, "ru", section, f);
+    if (!fs.existsSync(ruPath)) {
+      errors.push(`EN/RU parity: missing docs/ru/${section}/${f}`);
+    }
   }
 }
 
@@ -106,4 +112,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`docs:check PASSED (${scanFiles.length} files verified, ${enGuideFiles.length} EN/RU guide pages in parity, zero leaks or broken links).`);
+console.log(`docs:check PASSED (${scanFiles.length} files verified, 100% EN/RU parity, zero duplicate nav locales, zero leaks or broken links).`);

@@ -53,15 +53,18 @@ try {
     if (body.trim().length < 20) {
       failures.push(`${p}: empty body`);
     }
-    if (/\/admin\b|Portainer|ASUSTOR|ADMIN_PASSWORD|_bmad-output/i.test(body)) {
+    if (/\/admin\b|Portainer|ASUSTOR|ADMIN_PASSWORD|_bmad-output|SidebarPromoSlots\.tsx/i.test(body)) {
       failures.push(`${p}: leaked internal/admin token in served output`);
+    }
+    if (p.startsWith("/ru") && /VPNavBarMenuLink[^>]*>[^<]*English/i.test(body)) {
+      failures.push(`${p}: duplicate 'English' top-nav link rendered on RU page`);
     }
   }
   if (failures.length > 0) {
     console.error("docs:smoke FAILED:\n" + failures.map((f) => `  - ${f}`).join("\n"));
     process.exitCode = 1;
   } else {
-    console.log(`docs:smoke PASSED (${allPaths.length} endpoints returned HTTP 200 with zero leaks).`);
+    console.log(`docs:smoke PASSED (${allPaths.length} endpoints returned HTTP 200, zero leaks, zero duplicate RU nav locales).`);
   }
 } finally {
   server.kill("SIGTERM");

@@ -1,32 +1,34 @@
 # LabourLens Community Documentation
 
-> Real-time global labour-market intelligence: curated sources, market indices, country/industry/company/profession dossiers, grounded weekly research reports, public MCP, and free B2B Data API.
+> Real-time global labour-market intelligence: curated sources, market indices, country/industry/company/profession dossiers, grounded weekly research reports, public MCP (13 read-only tools), and free B2B Data API.
 
 - Live app: https://career.artanovskaya.com/
 - Docs portal: https://labourlens.pages.dev/
 
-## Start Here
+## Why LabourLens & Getting Started
+- [What Is LabourLens?](/guide/overview)
 - [Start in 5 Minutes](/guide/getting-started)
-- [Platform Overview](/guide/overview)
-- [Glossary & FAQ](/guide/glossary)
+- [Why Choose LabourLens?](/guide/why-labourlens)
+- [Who It Helps (Playbooks)](/guide/use-cases)
 
-## Methodology & Signals
+## How to Read the Data
+- [How Our Data Works](/guide/how-data-works)
 - [Market Indices Methodology](/guide/indices)
 - [Country Intelligence](/guide/countries)
 - [Industry Intelligence](/guide/industries)
 - [Company Tracker](/guide/companies)
 - [Profession Intelligence](/guide/professions)
 - [Editorial Briefings & Trends](/guide/briefings)
-- [Research Reports](/guide/research-reports)
+- [Weekly Research Reports](/guide/research-reports)
+- [Glossary & FAQ](/guide/glossary)
 
-## Community & Governance
-- [Community & Contributing](/guide/community)
+## Community & Standards
+- [How to Contribute & Cite](/guide/community)
 - [Source Intake Rubric](/guide/source-rubric)
-- [Advertising & Promo Policy](/guide/advertising-policy)
-- [Product Roadmap](/guide/roadmap)
+- [Independence & Promo Policy](/guide/advertising-policy)
+- [Public Roadmap](/guide/roadmap)
 
-## API, MCP & Exports
-- [Public MCP Guide](/developers/mcp-guide)
-- [Data API Reference](/developers/data-api)
-- [Exports, RSS & Feeds](/developers/exports)
-- [Module Architecture](/developers/module-development)
+## Connect & Export
+- [Connect an AI Assistant (MCP)](/developers/mcp-guide)
+- [Query the Data API](/developers/data-api)
+- [RSS, Markdown & Open Data Exports](/developers/exports)

@@ -15,8 +15,8 @@
 - `data-api` (`/developers`, linked under `/more → Tools`): Free authenticated B2B REST `/api/data/v1/{signals,indices,countries,usage}` with `data:read` scope, RPM limits, and atomic UTC monthly quotas.
 
 ## Public Exports & AI Access
-- **Public Read-Only MCP:** `POST https://career.artanovskaya.com/api/mcp`
-- **Official Exports:** JSON (`/api/v1/*`, `/api/data/v1/*`), Markdown (`/items/:id/markdown`, `/agent/*.md`), RSS (`/rss`), and 1200×630 PNG cards (`/og/reports/*`, `/og/indices/*`).
+- **Public Read-Only MCP:** `POST https://career.artanovskaya.com/api/mcp` (`13` read-only tools — see `/developers/mcp-guide`)
+- **Official Exports:** JSON (`/api/v1/*`, `/api/data/v1/*`), Markdown (`/items/:id/markdown`, `/agent/*.md`), RSS (`/feed.xml`, `/feed/*.xml`), and 1200×630 PNG cards (`/og/reports/*`, `/og/indices/*`). See `/developers/exports`.
 
 ## Community Source Governance
 1. **Stage 1 — Community Candidates (`/guide/source-rubric`):** candidates are scored against a 100-point rubric (Authority 30, Relevance 25, Signal-to-Noise 20, Language 15, Cadence/Gap 10) and submitted via `/feedback`.

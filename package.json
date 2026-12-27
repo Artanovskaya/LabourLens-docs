@@ -12,9 +12,11 @@
     "docs:build": "vitepress build docs",
     "docs:check": "node scripts/check-docs.mjs",
     "docs:preview": "vitepress preview docs",
-    "docs:smoke": "node scripts/smoke-docs.mjs"
+    "docs:smoke": "node scripts/smoke-docs.mjs",
+    "allure:gate": "node scripts/run-allure-gate.mjs"
   },
   "devDependencies": {
+    "allure": "^3.34.1",
     "vitepress": "^1.6.4"
   }
 }

@@ -14,6 +14,8 @@
 - Платный агрегатор или лента скрытой рекламы — промо-размещения никогда не влияют на скоринг материалов, индексы и цитаты.
 :::
 
+Подробнее о платформе: [Почему LabourLens](/ru/guide/why-labourlens) · [Сценарии использования](/ru/guide/use-cases) · [Дорожная карта](/ru/guide/roadmap)
+
 ---
 
 ## 1. Как предложить новый источник пошагово
@@ -93,7 +95,7 @@ URL страницы: <https://career.artanovskaya.com/...>
 
 - **[Руководство по MCP-серверу](/ru/developers/mcp-guide)** — подключение ИИ-ассистентов и исследовательских сценариев к публичному read-only эндпоинту `https://career.artanovskaya.com/api/mcp` для поиска сигналов, чтения свежих материалов и дайджестов.
 - **[Справочник Data API](/ru/developers/data-api)** — доступ к структурированному JSON через публичный `GET /api/v1/*` и авторизованный `/api/data/v1/*`.
-- **[Экспорты и синдикация](/ru/developers/exports)** — чистый Markdown (`GET /items/:id/markdown`, `/agent/*.md`), RSS (`GET /rss`) и Open Graph карточки `1200×630` (`/og/reports/*`, `/og/indices/*`).
+- **[Экспорты и синдикация](/ru/developers/exports)** — чистый Markdown (`GET /items/:id/markdown`, `/agent/*.md`), RSS (`/feed.xml` и `/feed/*.xml`) и Open Graph карточки `1200×630` (`/og/reports/*`, `/og/indices/*`).
 
 ---
 

@@ -1,42 +1,74 @@
-# LabourLens Overview
+# What Is LabourLens?
 
-**LabourLens** by Artanovskaya is an evidence-backed labour-market intelligence platform designed for HR leaders, recruiters, executives, analysts, and the LinkedIn community.
+**LabourLens** is the Global Labour Market Intelligence Platform by **Artanovskaya**.
 
-It aggregates curated public workforce publications, organizes them into directional market indices and structured dossiers, and synthesizes citation-verified weekly reports.
+> *Understand the world of work. Discover what comes next.*
 
----
-
-## What LabourLens Is — and Is Not
-
-Understanding the scope of the platform helps you use its signals responsibly.
-
-**What LabourLens IS:**
-- A **directional intelligence layer** built on curated, scored public sources across 14 jurisdictions.
-- A **citation-first research workspace** where indices, company trackers, and weekly reports link back to verifiable public items.
-- An **open public resource** with free browsing, shareable LinkedIn briefings, and structured API/MCP access.
-
-**What LabourLens is NOT:**
-- **Not a job board** — LabourLens does not host individual job applications or act as a recruiting marketplace.
-- **Not legal or HR compliance advice** — Regulatory summaries are informational only; always consult qualified counsel for employment law decisions.
-- **Not a guaranteed salary prediction engine** — Compensation signals reflect directional reporting in tracked sources, not binding pay benchmarks.
-- **Not a replacement for official government statistics** — Media-signal indices complement, rather than replace, releases from agencies such as BLS, Eurostat, and ONS.
+It continuously gathers curated public workforce publications across 14 jurisdictions, scores and deduplicates them against transparent standards, organizes them into directional market indices and structured dossiers, and synthesizes citation-verified weekly reports.
 
 ---
 
-## The Two-Layer Approach
+## 1. What Is LabourLens?
 
-LabourLens intentionally serves two audiences on top of the same verified evidence base:
+LabourLens is an open, evidence-backed intelligence layer for everyone who makes decisions about careers, hiring, teams, policy, or workforce research.
+
+Instead of forcing you to stitch together scattered news alerts, delayed government PDFs, and anecdotal social feeds, LabourLens brings those signals into one structured workspace where every score, trend, and report traces back to verifiable public sources.
+
+---
+
+## 2. Why Does It Exist?
+
+Labour-market information is **not scarce** — it is **fragmented, incompatible, and uncontextualized**:
+
+- **Official statistics lag:** Releases from agencies like BLS, Eurostat, and ILO are authoritative, but they arrive weeks or months after shifts begin on the ground.
+- **News creates hype without proof:** Headlines amplify isolated announcements without deduplicating syndicated repeats, grading source quality, or measuring baseline volume.
+- **Job boards do not show macro direction:** Open listings show active demand *today*, not the policy changes, RTO mandates, layoff pressures, or skill shifts that determine whether those roles will exist next quarter.
+
+LabourLens bridges that gap by turning daily public signals into comparable, reproducible indicators and concise briefings.
+
+---
+
+## 3. What Is LabourLens NOT?
+
+Understanding the boundaries of the platform helps you use its signals responsibly:
+
+- **Not a job board** — LabourLens does not host job applications or operate as a recruiting marketplace.
+- **Not an ATS or candidate screener** — It never evaluates, scores, or ranks individual job applicants.
+- **Not worker surveillance** — It tracks public macro, company, sector, and policy signals, never private employee activity.
+- **Not legal, tax, or immigration advice** — Regulatory summaries are informational only; consult qualified counsel for employment, tax, or visa decisions.
+- **Not a guaranteed salary predictor** — Compensation signals reflect directional reporting in tracked sources, not binding pay benchmarks or offers.
+- **Not a paywalled SaaS** — Core intelligence, reports, indices, and public feeds are not locked behind paid subscriptions.
+
+---
+
+## 4. Why Is It 100% Free — and How Is It Funded?
+
+LabourLens provides **free public access** without subscriptions, paywalls, or paid API tiers. Technical rate limits exist only to protect infrastructure availability and fair use for everyone.
+
+Sustainable funding comes from three transparent channels:
+
+1. **Artanovskaya** — Core product engineering, infrastructure, and editorial stewardship.
+2. **Optional transparent promotional placements** — Clearly labeled placements governed by strict editorial independence (see the [Advertising & Editorial Independence Policy](/guide/advertising-policy)).
+3. **Future grants and research partnerships** — Institutional collaborations that strengthen open labour-market data.
+
+We **never** sell personal user data and **never** allow sponsors or advertisers to influence source scores, market indices, company trackers, or editorial conclusions.
+
+---
+
+## 5. Two Layers on One Evidence Base
+
+LabourLens intentionally serves two audiences on top of the same verified dataset:
 
 | Layer | Built For | What It Emphasizes |
 | --- | --- | --- |
-| **Accessible Layer** | Readers, HR leaders, executives, LinkedIn community | Clear visual pulse (`IntelligenceHero`), plain-language **Editorial Briefings**, **Workforce Trend Cloud**, **Research Reports**, and 1-click **LinkedIn Share Kit**. |
-| **Professional Layer** | Analysts, researchers, developers, AI builders | Rolling `0–100` index scores with `delta_7d` and `sample_size`, SHA-256 `inputs_hash` snapshots, clickable `[C#]` citations, authenticated **Data API** (`/api/data/v1/*`), public **MCP** (`/api/mcp`), and JSON/Markdown/RSS exports. |
+| **Accessible Layer** | Specialists, job seekers, HR leaders, executives, LinkedIn community | Clear visual pulse (`IntelligenceHero`), plain-language **Editorial Briefings**, **Workforce Trend Cloud**, **Research Reports**, and 1-click **LinkedIn Share Kit**. |
+| **Professional Layer** | Analysts, researchers, developers, AI builders | Rolling `0–100` index scores with `delta_7d` and `sample_size`, SHA-256 `inputs_hash` snapshots, clickable `[C#]` citations, **Data API** (`/api/data/v1/*`), public **MCP** (`/api/mcp`), and JSON/Markdown/RSS exports. |
 
 ---
 
-## Public Surfaces
+## Public Intelligence Surfaces
 
-All public intelligence surfaces are accessible without logging in:
+All public intelligence surfaces are open without signing in:
 
 | Route | Surface | Purpose |
 | --- | --- | --- |
@@ -49,7 +81,7 @@ All public intelligence surfaces are accessible without logging in:
 | `/professions` | Profession Intelligence | Role-level signal dossiers covering AI adoption, skill shifts, and workforce demand. |
 | `/reports` | Research Reports | Grounded weekly analytical briefs with clickable `[C#]` citations, methodology, limitations, 1200×630 Open Graph cards, and the **LinkedIn Share Kit**. |
 | `/items/:id` | Item & Editorial Briefing | Individual curated source view paired with structured **Editorial Briefings** and LinkedIn sharing controls. |
-| `/developers` *(under `/more → Tools`)* | Data API & Developer Portal | Documentation and access overview for authenticated JSON endpoints (`/api/data/v1/*`) with RPM sliding windows and atomic monthly UTC quotas. |
+| `/developers` *(under `/more → Tools`)* | Data API & Developer Portal | Documentation and access overview for JSON endpoints (`/api/data/v1/*`) with RPM sliding windows and fair-use monthly UTC quotas. |
 
 ---
 
@@ -59,6 +91,8 @@ All public intelligence surfaces are accessible without logging in:
 - **Optional sign-in (`Logto OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
 - **Community input (`/feedback`):** Readers and contributors can propose high-signal sources or report data corrections directly via `/feedback`.
 
-::: tip First time here?
-Walk through all key views step by step in [Getting Started in 5 Minutes](/guide/getting-started).
+::: tip Next steps
+- New to the platform? Walk through the key views in [Getting Started in 5 Minutes](/guide/getting-started).
+- Comparing tools? See [Why Choose LabourLens?](/guide/why-labourlens).
+- Looking for practical workflows? Explore [Role Playbooks & Use Cases](/guide/use-cases).
 :::
