@@ -1,6 +1,6 @@
 # Product Roadmap
 
-`Synced App Commit: 9e36789` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
+`Synced App Commit: 0432377` · Governance: [Agent & Roadmap Governance](/developers/docs-governance)
 
 LabourLens is built in staged, verification-gated waves on top of the AIHOT core engine. Every item below is tracked in a **Status Ledger** (`DONE` / `IN_PROGRESS` / `PLANNED` / `DEFERRED`) with its verifying commit SHA.
 
@@ -23,7 +23,7 @@ LabourLens is built in staged, verification-gated waves on top of the AIHOT core
 | **Wave 1 / Epic 1.3** | Docs portal (`llms.txt`, `llms-full.txt`, SEO, EN+RU parity, `docs:check` gate) | `DONE` | `7a974ef` | [Docs Governance](/developers/docs-governance) |
 | **Wave 1 / LI-04** | `modules/editorial-briefing/` (`/items/:id` sidecar briefings + grounded LLM v4) | `DONE` | `63dd526` | [Briefings & Trends](/guide/briefings) |
 | **Wave 1 / LI-08** | Bulk source import (`CSV/TSV/;/OPML/JSON`, `dry-run`, `long_tail`, `/admin/sources` 2-row toolbar) | `DONE` | `5614c73` | [Source Rubric](/guide/source-rubric) |
-| **Wave 1 / LI-13** | Zero-LLM `WorkforceTrendCloud` on `/hot` | `DONE` | `4129195` | [Briefings & Trends](/guide/briefings) |
+| **Wave 1 / LI-13** | Zero-LLM `WorkforceTrendCloud` on `/hot` (`lg:col-span-12` solo lead, `mt-6`, clean RU labels, hidden `unknown` delta badge) | `DONE` | `0432377` | [Briefings & Trends](/guide/briefings) |
 | **Wave 2 / LI-12** | `modules/company-tracker/` (`/companies`, Hiring/Layoffs/RTO & skills, expanded to 50/1500) | `DONE` | `78a57d9` | [Company Tracker](/guide/companies) |
 | **Wave 1 / Epic 1.1** | Live RSS/Atom source expansion (`150` verified feeds imported across Waves 1–3; `14/14` countries, `8/8` industries, `1,442+` articles) | `DONE` | `78a57d9` | Live verified (`US:131, GB:101, AE:66, DE:64, SG:30, EG:12, SA:23, FR:17`) |
 | **Wave 2 / Epic 2.1** | Dedicated shareable OG/PNG cards (`1200×630` + ETag/304) for `/indices` and `/indices/:slug` | `DONE` | `4061833` | `/og/indices.png` & `/og/indices/:slug.png` |
