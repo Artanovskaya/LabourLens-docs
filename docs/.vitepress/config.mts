@@ -6,6 +6,8 @@ import {
   EN_SECTIONS,
   LINKEDIN_URL,
   LIVE_APP_URL,
+  OLMSP_DOCS_URL,
+  OLMSP_REPO_URL,
   RU_SECTIONS,
   SITE_URL,
   SUPPORT_URL,
@@ -89,7 +91,14 @@ export default defineConfig({
       "@type": "Organization",
       name: "LabourLens by Artanovskaya",
       url: `${LIVE_APP_URL}/`,
-      sameAs: [`${ARTANOVSKAYA_URL}/`, COMMUNITY_URL, LINKEDIN_URL, `${SUPPORT_URL}/`],
+      sameAs: [
+        `${ARTANOVSKAYA_URL}/`,
+        COMMUNITY_URL,
+        LINKEDIN_URL,
+        `${SUPPORT_URL}/`,
+        `${OLMSP_DOCS_URL}/`,
+        OLMSP_REPO_URL,
+      ],
     };
 
     const jsonLd = isHome
@@ -173,7 +182,7 @@ export default defineConfig({
       { icon: "linkedin", link: LINKEDIN_URL, ariaLabel: "ARTANOVSKAYA on LinkedIn" },
     ],
     footer: {
-      message: `Community-governed by <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">LabourLens App</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Support</a>`,
+      message: `Community-governed by <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${OLMSP_DOCS_URL}/" target="_blank" rel="noopener">OLMSP Standard</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">LabourLens App</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Support</a>`,
       copyright: resolveBuildStamp(),
     },
   },
@@ -258,6 +267,8 @@ export default defineConfig({
               { text: "Community Rules", link: "/guide/community-rules" },
               { text: "Contribute & Cite", link: "/guide/community" },
               { text: "Public Roadmap", link: "/guide/roadmap" },
+              { text: "OLMSP Standard Portal ↗", link: `${OLMSP_DOCS_URL}/` },
+              { text: "OLMSP GitHub Repo ↗", link: OLMSP_REPO_URL },
               { text: "ARTANOVSKAYA Community ↗", link: COMMUNITY_URL },
               { text: "ARTANOVSKAYA Education ↗", link: `${ARTANOVSKAYA_URL}/` },
               { text: "LinkedIn Hub ↗", link: LINKEDIN_URL },
@@ -315,6 +326,8 @@ export default defineConfig({
               { text: "Правила сообщества", link: "/ru/guide/community-rules" },
               { text: "Участие и цитирование", link: "/ru/guide/community" },
               { text: "Публичный Roadmap", link: "/ru/guide/roadmap" },
+              { text: "Портал стандарта OLMSP ↗", link: `${OLMSP_DOCS_URL}/` },
+              { text: "GitHub стандарта OLMSP ↗", link: OLMSP_REPO_URL },
               { text: "ARTANOVSKAYA Community ↗", link: COMMUNITY_URL },
               { text: "Обучение ARTANOVSKAYA ↗", link: `${ARTANOVSKAYA_URL}/` },
               { text: "LinkedIn ↗", link: LINKEDIN_URL },
@@ -324,7 +337,7 @@ export default defineConfig({
           { text: "API и MCP", link: "/ru/developers/mcp-guide" },
         ],
         footer: {
-          message: `Управляется сообществом <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">Платформа LabourLens</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Поддержка</a>`,
+          message: `Управляется сообществом <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${OLMSP_DOCS_URL}/" target="_blank" rel="noopener">Стандарт OLMSP</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">Платформа LabourLens</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Поддержка</a>`,
           copyright: resolveBuildStamp(),
         },
         sidebar: {

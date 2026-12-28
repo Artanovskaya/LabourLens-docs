@@ -38,7 +38,7 @@ features:
 
 Наша архитектура чётко разделяет три слоя:
 
-1. **Стандарт — `OLMSP` ([Подробнее об OLMSP](/ru/guide/olmsp-standard)):** нейтральный **Open Labour Market Signals Protocol**, объединяющий макро-реальность (`BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `WARN`), верификацию найма, кроссволк `O*NET-SOC ↔ ESCO` и контракты для ИИ-агентов.
+1. **Стандарт — `OLMSP` ([Обзор](/ru/guide/olmsp-standard) · [olmsp.pages.dev](https://olmsp.pages.dev/) · [GitHub](https://github.com/OLMSP/OLMSP)):** нейтральный **Open Labour Market Signals Protocol**, объединяющий макро-реальность (`BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `WARN`), верификацию найма, кроссволк `O*NET-SOC ↔ ESCO` и контракты для ИИ-агентов.
 2. **Продукт — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** эталонная реализация №1 — бесплатная доказательная платформа под управлением **ARTANOVSKAYA Community** с первоисточниками `[C#]`.
 3. **Мышление и обучение — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** переучивает людей мыслить по-новому — переходить от откликов по старым должностям к устойчивым навыкам, проектам, бизнесу и союзам ([Сообщество](https://community.artanovskaya.com)).
 
@@ -62,6 +62,7 @@ features:
 
 ## Официальная экосистема ARTANOVSKAYA и LabourLens
 
+- **Портал и репозиторий стандарта OLMSP:** [olmsp.pages.dev](https://olmsp.pages.dev/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP)
 - **Живая платформа LabourLens (эталонная реализация OLMSP №1):** [career.artanovskaya.com](https://career.artanovskaya.com/)
 - **Образование, коучинг и перестройка мышления ARTANOVSKAYA:** [www.artanovskaya.com](https://www.artanovskaya.com/)
 - **Сообщество ARTANOVSKAYA (управление, союзы и голосование):** [community.artanovskaya.com](https://community.artanovskaya.com)

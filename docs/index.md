@@ -38,7 +38,7 @@ The global hiring system broke across **every layer** — job boards (`Indeed`, 
 
 Our architecture separates three distinct layers:
 
-1. **Standard — `OLMSP` ([Explore OLMSP](/guide/olmsp-standard)):** Neutral **Open Labour Market Signals Protocol** uniting macro reality (`BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `WARN`), hiring-trust verification, `O*NET-SOC ↔ ESCO` task-skill crosswalks, and AI-agent contracts.
+1. **Standard — `OLMSP` ([Overview](/guide/olmsp-standard) · [olmsp.pages.dev](https://olmsp.pages.dev/) · [GitHub](https://github.com/OLMSP/OLMSP)):** Neutral **Open Labour Market Signals Protocol** uniting macro reality (`BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `WARN`), hiring-trust verification, `O*NET-SOC ↔ ESCO` task-skill crosswalks, and AI-agent contracts.
 2. **Product — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Reference Implementation #1 — a free, evidence-backed intelligence platform governed by the **ARTANOVSKAYA Community** with verifiable `[C#]` primary sources.
 3. **Mindset & Education — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently — shifting from legacy job applications to resilient skills, independent ventures, and strategic alliances ([Community](https://community.artanovskaya.com)).
 
@@ -62,6 +62,7 @@ Jump directly to the guides, playbooks, governance standards, and developer docs
 
 ## Official ARTANOVSKAYA & LabourLens Ecosystem
 
+- **OLMSP Open Standard Portal & Repository:** [olmsp.pages.dev](https://olmsp.pages.dev/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP)
 - **LabourLens Live Platform (OLMSP Reference Impl #1):** [career.artanovskaya.com](https://career.artanovskaya.com/)
 - **ARTANOVSKAYA Education, Coaching & Mindset Reinvention:** [www.artanovskaya.com](https://www.artanovskaya.com/)
 - **ARTANOVSKAYA Community (Governance, Alliances & Voting):** [community.artanovskaya.com](https://community.artanovskaya.com)

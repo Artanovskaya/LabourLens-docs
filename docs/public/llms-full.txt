@@ -13,6 +13,8 @@
 > ARTANOVSKAYA Community (Discourse): https://community.artanovskaya.com
 > Official LinkedIn Hub: https://www.linkedin.com/in/artanovskaya/
 > Support Portal: https://support.artanovskaya.com/
+> OLMSP Standard Portal (Docusaurus): https://olmsp.pages.dev/
+> OLMSP Spec Repository (GitHub): https://github.com/OLMSP/OLMSP
 > Public MCP Endpoint: POST https://career.artanovskaya.com/api/mcp (13 read-only tools)
 > Public Data API Plans: https://career.artanovskaya.com/api/data/v1/plans
 
@@ -111,7 +113,7 @@ All public intelligence surfaces are open without signing in:
 ## Public Access, Community Governance & Support
 
 - **No login required:** All public intelligence surfaces on [career.artanovskaya.com](https://career.artanovskaya.com/) are open to everyone.
-- **Optional sign-in (`Logto OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
+- **Optional sign-in (`OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
 - **Open governance & alliances:** Propose sources, vote on roadmap priorities, and join peers on [community.artanovskaya.com](https://community.artanovskaya.com).
 - **Quick corrections & support:** Report bugs via [`/feedback`](https://career.artanovskaya.com/feedback), follow updates on [LinkedIn](https://www.linkedin.com/in/artanovskaya/), or contact [support.artanovskaya.com](https://support.artanovskaya.com/).
 
@@ -195,12 +197,12 @@ Published Research Reports lock their evidence window with a SHA-256 `inputs_has
 
 ---
 
-## Step 5 — Optional Sign-In to Sync Bookmarks (`Logto OIDC`)
+## Step 5 — Optional Sign-In to Sync Bookmarks
 
 If you want to keep track of saved reports and read items across desktop and mobile:
 
 1. Click **Sign in** in the top navigation bar.
-2. Authenticate using **`Logto OIDC`**.
+2. Complete sign-in using your account (**`OIDC`**).
 3. Your saved items and read status now synchronize automatically across your signed-in devices.
 
 ---
@@ -226,7 +228,7 @@ The global hiring and job-search system is broken — not on one platform, but a
 
 **OLMSP** separates the **neutral open standard** from any single commercial product or platform:
 
-1. **Open Standard — `OLMSP` (`olmsp-spec`, planned public GitHub):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts.
+1. **Open Standard — `OLMSP` ([olmsp.pages.dev](https://olmsp.pages.dev/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Repository & Docusaurus portal initialized; `v0.1` spec authoring underway.)*
 2. **Product / Reference Implementation #1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Free, evidence-backed intelligence platform built on OLMSP with a closed core and protected Source Registry.
 3. **Education & Mindset Steward — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently in the AI-agent era — shifting from legacy job-title applications to skills, ventures, projects, and strategic alliances.
 
@@ -277,28 +279,29 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
 - **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is **Reference Implementation #1** — keeping its proprietary core and protected Source Registry closed while publishing open interoperability contracts.
 - **ARTANOVSKAYA** ([www.artanovskaya.com](https://www.artanovskaya.com/)) is the educational steward helping humans retrain their thinking, build ventures, and form alliances for the new market.
 
-### Planned Open-Standard / Closed-Core GitHub Architecture
+### Open-Standard / Closed-Core GitHub Architecture
 
 ```text
-1. PUBLIC STANDARD SPEC REPO (planned at OLMSP-3: olmsp-spec, Apache-2.0 / CC-BY-4.0)
-   • OLMSP spec, JSON Schemas, OpenAPI/MCP contracts, RFC process
+1. OPEN STANDARD SPEC REPO (github.com/OLMSP/OLMSP · docs: olmsp.pages.dev)
+   • Docusaurus docs portal live; Apache-2.0 / CC-BY-4.0 v0.1 spec authoring
+   • JSON Schemas, OpenAPI/MCP contracts, conformance tests & RFC process
    • Interoperability maps: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Symmetric anti-ghost-job & anti-spam checklists (zero closed product code)
                               │
         ┌─────────────────────┴─────────────────────┐
         ▼                                           ▼
-2. PUBLIC DOCS & GOVERNANCE REPO            3. CLOSED CORE PRODUCT REPO (private)
+2. PUBLIC LABOURLENS DOCS & GOVERNANCE      3. CLOSED CORE PRODUCT REPO (private)
    (this repo: labourlens.pages.dev)           (career.artanovskaya.com)
    • Docs-First SSoT for LabourLens            • Protected Source Registry
    • AI Agent Protocol & Discourse rules       • Universal connector pipelines (CON-*)
-   • Public Roadmap & EN/RU parity             • Scoring, deduplication, Logto auth
+   • Public Roadmap & EN/RU parity             • Scoring, deduplication, OIDC auth
                               │
                               ▼ (optional Phase 2)
 4. LIGHTWEIGHT OPEN VALIDATOR / SDK REPO (MIT / Apache-2.0)
    • CLI/TS/Python OLMSP conformance checker for HR, ATS & AI agents
 ```
 
-Initially, the **`OLMSP v0.1`** draft contracts live inside `/developers/` of this documentation portal and graduate into the dedicated public `olmsp-spec` repository at track **`OLMSP-3`**.
+The independent **`OLMSP/OLMSP`** repository and **`https://olmsp.pages.dev/`** Docusaurus site are now initialized to author **`OLMSP v0.1`** specs separately from LabourLens product documentation. *(Note: ensure the GitHub repository visibility is switched to Public before the `v0.1` open-community announcement.)*
 
 ---
 
@@ -338,7 +341,8 @@ Whether you are **planning a personal pivot** or **calibrating an employer hirin
 
 ## Related Specifications & Tracks
 
-- **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`olmsp-spec` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
+- **OLMSP Official Home:** [olmsp.pages.dev](https://olmsp.pages.dev/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent spec repo & Docusaurus portal)*
+- **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`OLMSP/OLMSP` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
 - **For AI Agents & Developers:** [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) · [Public MCP Guide](/developers/mcp-guide) · [Data API](/developers/data-api) · [RSS, Markdown & Exports](/developers/exports).
 - **Methodology & Governance:** [Constitution & Governance](/guide/governance) · [How Our Data Works](/guide/how-data-works) · [Source Intake Rubric](/guide/source-rubric) · [Core Engine & Connectors](/guide/ingestion-architecture).
 
@@ -1479,7 +1483,7 @@ Welcome to the plain-language **Glossary & FAQ** for LabourLens. Whether you are
 | **Grounded Citations `[C#]`** | Numbered inline evidence markers (`[C1]`, `[C2]`, ...) linking each takeaway in a Research Report directly to a verified public source publication. | [Research Reports](/guide/research-reports) (`/reports`) |
 | **`inputs_hash`** | A cryptographic `SHA-256` fingerprint of the exact indices, country cohorts, and up to 25 publications used to generate a Research Report—ensuring reproducibility. | `/reports/:slug` |
 | **`deterministic` vs `llm_grounded`** | **`deterministic`** outputs rely 100% on explicit rules and templates with zero LLM calls. **`llm_grounded`** uses an LLM to enrich narrative prose *only* when every `[C#]` citation passes strict validation; otherwise it rolls back to **`llm_fallback`** (the safe deterministic baseline). | `/reports`, `/items/:id` |
-| **OLMSP (*Open Labour Market Signals Protocol*)** | Neutral, open two-sided standard (*sole preliminary finalist*, US alias *Open Labor Market Signals Protocol*) uniting macro reality, hiring-trust verification, task-and-skills graphs, and AI-agent contracts across all job boards and ATS. Planned public spec repo: `olmsp-spec`. | [OLMSP Open Protocol](/guide/olmsp-standard) |
+| **OLMSP (*Open Labour Market Signals Protocol*)** | Neutral, open two-sided standard (*sole preliminary finalist*, US alias *Open Labor Market Signals Protocol*) uniting macro reality, hiring-trust verification, task-and-skills graphs, and AI-agent contracts across all job boards and ATS. Spec repo: [`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · Docs portal: [olmsp.pages.dev](https://olmsp.pages.dev/). | [OLMSP Open Protocol](/guide/olmsp-standard) |
 | **Reference Implementation #1 (`LabourLens`)** | The live, community-governed product ([career.artanovskaya.com](https://career.artanovskaya.com/)) implementing OLMSP while keeping its proprietary core and protected Source Registry closed. | [What Is LabourLens?](/guide/overview) |
 | **Ghost Job Signal (`OLMSP-1`)** | Observable freshness & provenance flags on a `Job Entity` (direct ATS/company origin vs. aggregator, posting age, cross-board duplicates, `fresh` / `aging` / `stale_suspect`) separating active demand from stale listings. | [OLMSP Open Protocol](/guide/olmsp-standard) |
 | **Skills-First Crosswalk (`O*NET ↔ ESCO`, `OLMSP-2`)** | Planned deterministic bridge mapping U.S. `O*NET-SOC 2019` occupations to EU `ESCO` IDs, task clusters, and transferable skills — moving search beyond legacy job titles. | [Product Roadmap](/guide/roadmap) |
@@ -1491,10 +1495,10 @@ Welcome to the plain-language **Glossary & FAQ** for LabourLens. Whether you are
 | **Role Lifecycle Trajectory (`NAV-1`)** | Planned deterministic profession/industry indicator (`Contracting Pressure`, `Transforming / Pivot Window`, `Stable`, `Expanding / Emerging`) computed from directional signals, `ai-skills-shift`, and macro anchors with `sample_size` and `[C#]`. | [Product Roadmap](/guide/roadmap) |
 | **AI Agent Manifest (`/agent-manifest.json`)** | Auto-generated machine-readable JSON contract giving autonomous AI agents (Discourse MCP, core engineering, career/hiring & OLMSP MCP) instant access to `open_standard_spec`, the North Star, 5 official URLs, Discourse blueprint, and roadmap order. | [AI Agent Protocol](/guide/agent-protocol) |
 | **Two-Dimensional Phased Delivery** | Mandatory anti-big-bang execution rule pairing vertical echelon priority (`A → B → C → D → E`) with thin horizontal feature slices (`S1 → S2 → S3 → S4 → S5`) built on existing core data/auth with zero extra AI cost before expanding scope. | [Product Roadmap](/guide/roadmap) |
-| **Personal Intelligence Workspace (`MY-1..MY-4`)** | Planned authenticated tier reusing existing Logto sign-in so users save private deterministic filters and custom cross-country charts with zero extra LLM load, evolving the public `STD-3` comparator. | [Product Roadmap](/guide/roadmap) |
+| **Personal Intelligence Workspace (`MY-1..MY-4`)** | Planned authenticated tier reusing existing account sign-in (`OIDC`) so users save private deterministic filters and custom cross-country charts with zero extra LLM load, evolving the public `STD-3` comparator. | [Product Roadmap](/guide/roadmap) |
 | **Mode 1 vs. Mode 2 Publishing** | Two ways users share personal LabourLens charts: **Mode 1 (Snapshot)** exports `PNG`/`PDF`/`CSV` + ready copy for manual cross-platform sharing; **Mode 2 (Research Page)** publishes a unique LabourLens URL with interactive chart, takeaways, and preserved source/date/methodology. | [Product Roadmap](/guide/roadmap) |
 | **Idea-to-Shipped Pipeline (`L0–L6`)** | 7-stage lifecycle moving daily ideas from `L0 idea-inbox` through evidence (`L1`), local-agent core audit (`L2`), conditional voting (`L3`), Docs-First spec (`L4`), thin-slice build (`L5`), and verified release (`L6`). | [Product Roadmap](/guide/roadmap) |
-| **Core Reuse Audit (`core_reuse_pct`)** | Local-agent check at `L2` measuring what `%` (`0–100%`) of an idea already exists in the live database, API, Logto auth, UI, or MCP. Ideas at **`>= 60%`** + Score `>= 75` qualify for **`fast-track`**. | [AI Agent Protocol](/guide/agent-protocol) |
+| **Core Reuse Audit (`core_reuse_pct`)** | Local-agent check at `L2` measuring what `%` (`0–100%`) of an idea already exists in the live database, API, auth (`OIDC`), UI, or MCP. Ideas at **`>= 60%`** + Score `>= 75` qualify for **`fast-track`**. | [AI Agent Protocol](/guide/agent-protocol) |
 | **Idea Rubric `v1.0`** | Versioned 100-point weighted model scoring **product ideas & RFC slices** (distinct from the 100-pt Source Rubric for feeds), recalibrated quarterly against real post-ship outcomes. | [Product Roadmap](/guide/roadmap) |
 
 ::: info Two Complementary Lenses
@@ -1643,6 +1647,8 @@ LabourLens and the ARTANOVSKAYA ecosystem operate across five official public hu
 | **Official LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Global professional discussions, weekly intelligence highlights, career leadership |
 | **Support Portal** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Technical assistance, privacy/legal inquiries, and moderation appeals |
 
+*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.pages.dev/)** (`olmsp.pages.dev` — Docusaurus spec portal, `v0.1` authoring in progress) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
+
 ### Recommended Discourse Categories (`community.artanovskaya.com`)
 To keep governance structured and transparent, community workflows map to six clear workspace sections:
 
@@ -1651,7 +1657,7 @@ To keep governance structured and transparent, community workflows map to six cl
 3. **Roadmap & Feature Voting** — Open proposals powered by Discourse **Topic Voting** on the unified 7-level state machine (`idea-inbox → evidence-check → core-audit → voting → spec-approved → in-progress/fast-track → shipped`; terminal: `needs-evidence`, `deferred`, `declined`).
 4. **Source Nominations & Audits** — New feed nominations scored with the [Source Intake Rubric](/guide/source-rubric) plus **Source Challenges** against noisy feeds.
 5. **Methodology & Data Corrections** — Evidence-backed bug reports, entity-matching fixes, and index/citation audits.
-6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — `OLMSP` open-spec RFCs (`olmsp-spec`), `[C#]`-backed posts across any platform, research workflows, and AI-assistant integrations.
+6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — `OLMSP` open-spec RFCs ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) / [`olmsp.pages.dev`](https://olmsp.pages.dev/)), `[C#]`-backed posts across any platform, research workflows, and AI-assistant integrations.
 
 > **For Discourse MCP & Autonomous Provisioning Agents:** Exact category slugs, HEX colors, Topic Voting flags, tag taxonomy, chat channels, copy-paste templates, and idempotency rules are published in the **[AI Agent Execution Protocol & Discourse Blueprint](/guide/agent-protocol)** and machine-readable **[`/agent-manifest.json`](https://labourlens.pages.dev/agent-manifest.json)**.
 
@@ -1691,6 +1697,8 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 | **Community Parliament (Discourse)** | `https://community.artanovskaya.com` |
 | **Official LinkedIn Hub** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Support & Escalations URL** | `https://support.artanovskaya.com/` |
+| **OLMSP Standard Portal** | `https://olmsp.pages.dev/` (independent open-standard docs, Docusaurus) |
+| **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (currently private/pending Public switch) |
 | **Public MCP Endpoint** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only tools, anonymous) |
 | **Public Data API Plans** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
 
@@ -1699,7 +1707,7 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 - **MUST** pass every feature, category, source, or workflow decision through the **North Star Gate** ([Constitution Article I](/guide/governance)): *Does this help people navigate shifting professions, skills, employers, and industries in the AI-agent era?*
 - **MUST** ground every factual market claim in verifiable primary sources (`[C#]`), `sample_size`, lookback window (`7d`/`30d`/`90d`), and canonical links.
 - **MUST** treat this documentation portal (`labourlens.pages.dev`) as the **Docs-First Single Source of Truth**.
-- **MUST** deliver engineering features via **2D Phased Delivery** ([Roadmap](/guide/roadmap)): follow vertical echelons (`A → B → C → D → E`) and ship thin horizontal slices (`S1 → S2 → S3 → S4 → S5`) reusing existing core data and Logto auth with zero extra AI load before adding LLM steps, publishing, alerts, or new external integrations.
+- **MUST** deliver engineering features via **2D Phased Delivery** ([Roadmap](/guide/roadmap)): follow vertical echelons (`A → B → C → D → E`) and ship thin horizontal slices (`S1 → S2 → S3 → S4 → S5`) reusing existing core data and account auth (`OIDC`) with zero extra AI load before adding LLM steps, publishing, alerts, or new external integrations.
 - **MUST NOT** hardcode community member counts or unverified layoff statistics (never write fixed audience sizes).
 - **MUST NOT** promise "guaranteed jobs", fabricate exact dates for when a profession will disappear, or present media signal counts as official payroll totals.
 - **MUST NOT** publish private repository paths, admin routes, internal hostnames, or unpublished credentials anywhere in public pages, Discourse posts, or outputs.
@@ -1717,6 +1725,7 @@ Identify your active agent role and follow the exact entrypoints and execution c
 | **Role B: Core Platform Engineering Agent** | Ship thin horizontal slices in order: data integrity (`Q-1..Q-4`), AI-Era Navigator & OLMSP Core (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), OLMSP Ecosystem, Registry & Personal Workspace (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`), and Universal Connectors (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Product Roadmap](/guide/roadmap) (`Agent Execution Contract`) <br>3. [Core Connectors](/guide/ingestion-architecture) & [Source Rubric](/guide/source-rubric) | Live platform (`career.artanovskaya.com` codebase) |
 | **Role C: Career, Hiring & OLMSP MCP Agent** (`career_hiring_standard_mcp_agent`) | Advise candidates on pivots, support HR/ATS teams with external demand anchors & skills-first checks, verify companies/roles, and draft `[C#]`-cited insights for any platform | 1. Section 4 below <br>2. [OLMSP Open Protocol](/guide/olmsp-standard) <br>3. [Public MCP Guide](/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
 | **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.pages.dev` repo (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
+| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the Docusaurus docs portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.pages.dev/` |
 
 ---
 
@@ -1748,7 +1757,7 @@ Create or reconcile these **6 top-level categories** using exact slugs so extern
 | 3 | **Roadmap & Feature Voting** | `roadmap-voting` | `4F46E5` | **ON** | All Members create & vote | Community RFCs for new modules, countries, O\*NET-SOC professions, industries, and employers (requires North Star Gate) |
 | 4 | **Source Nominations & Audits** | `source-nominations` | `0369A1` | **ON** | All Members create & vote | Nominating new T1/T1.5/T2 feeds with 100-point rubric score + filing **Source Challenges** to demote noisy/biased feeds |
 | 5 | **Methodology & Data Corrections** | `methodology-audits` | `B45309` | Off | All Members create & reply | False-positive entity matches, macro-anchor checks, citation audits, and index calibration discussions |
-| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Off | All Members create & reply | `OLMSP` open-spec RFCs (`olmsp-spec`), `[C#]`-cited posts across any platform, MCP agent workflows, Data API scripts, and open-data research |
+| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Off | All Members create & reply | `OLMSP` open-spec RFCs ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · [olmsp.pages.dev](https://olmsp.pages.dev/)), `[C#]`-cited posts across any platform, MCP agent workflows, Data API scripts, and open-data research |
 
 ### 3.3. Canonical Tag Taxonomy
 
@@ -1861,7 +1870,7 @@ When a **local AI agent** connects to daily ideas in `roadmap-voting` / `/feedba
 
 1. **Pull `L0` (`idea-inbox`) items** and check for duplicates against existing Track IDs in `/guide/roadmap` and `/agent-manifest.json`.
 2. **Run `L1` (`evidence-check`):** Apply the North Star Gate and verify `>= 1` proof link/audit finding. Missing proof → tag `needs-evidence` and ask one concrete clarifying question. Off-mission → tag `declined` with written reason.
-3. **Run `L2` (`core-audit`):** Inspect live DB schemas, API routes, auth (`Logto`), UI components, and MCP tools. Output:
+3. **Run `L2` (`core-audit`):** Inspect live DB schemas, API routes, auth (`OIDC`), UI components, and MCP tools. Output:
    - **`core_reuse_pct` (`0–100%`)** backed by actual file/route references,
    - **LLM cost impact** (`zero` / `low` / `recurring`),
    - **Horizontal Slice Decomposition (`S1 → S2 → ...`)** with the thinnest usable `S1` first.
@@ -2080,7 +2089,7 @@ Beyond daily signals, the ARTANOVSKAYA Community elevates the broader workforce-
 
 Promotional placements follow our [Advertising & Promo Slots Policy](/guide/advertising-policy). Sponsors and partners cannot purchase rankings, alter index weights, or influence source inclusion.
 
-- **Live App:** [career.artanovskaya.com](https://career.artanovskaya.com/) · **Community:** [community.artanovskaya.com](https://community.artanovskaya.com) · **Education & Coaching:** [www.artanovskaya.com](https://www.artanovskaya.com/) · **LinkedIn:** [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) · **Support:** [support.artanovskaya.com](https://support.artanovskaya.com/)
+- **Live App:** [career.artanovskaya.com](https://career.artanovskaya.com/) · **Community:** [community.artanovskaya.com](https://community.artanovskaya.com) · **Education & Coaching:** [www.artanovskaya.com](https://www.artanovskaya.com/) · **LinkedIn:** [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) · **Support:** [support.artanovskaya.com](https://support.artanovskaya.com/) · **OLMSP Portal:** [olmsp.pages.dev](https://olmsp.pages.dev/) · **OLMSP GitHub:** [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP)
 
 ---
 
@@ -2373,7 +2382,7 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 1. **Product North Star:** LabourLens is **Reference Implementation #1** of **`OLMSP`** (*Open Labour Market Signals Protocol*) — a neutral open two-sided standard for **people/candidates, HR/employers/ATS teams, and autonomous AI agents**. Every new module or open-spec RFC must distinguish **contracting**, **transforming**, and **expanding** roles, skills, industries, and employers across the global market.
 2. **Preserve Track Continuity (Pre-Launch Clean Replacement):** Legacy single-platform `LI-*` IDs are replaced cleanly by **`STD-1..STD-4`** and dedicated open-protocol tracks **`OLMSP-1..OLMSP-4`**. Execute tracks in strict priority order: **Echelon A (Data Trust `Q-1..Q-4`) → Echelon B (AI-Era Navigator & `OLMSP` Core `NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`) → Echelon C (`OLMSP` Ecosystem, Employer Trust & Personal Workspace `STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`) → Echelon D (Global Coverage, Connectors & Extensions `CON-1..CON-4`, `D-*`) → Echelon E (Vision)**.
 3. **Honest Evidence Gate:** Never ship opaque black-box predictions or unverifiable "job expiration countdowns." Every indicator must expose deterministic rules or verified `[C#]` primary sources, `sample_size`, and explicit limitations.
-4. **Two-Dimensional Phased Delivery (Vertical Echelons × Horizontal Slices):** Agents MUST NOT build an entire mega-feature end-to-end in a single release. **Vertical axis** sets *what* comes first (`Echelon A → B → C → D → E`). **Horizontal axis** sets *how* each feature ships in thin, verified slices reusing existing core data and auth first (**zero extra AI/LLM load**): **`S1`** public deterministic view on live data → **`S2`** authenticated saved filters/charts reusing Logto sign-in → **`S3`** shareable snapshot & published research page → **`S4`** opt-in email/RSS/webhook digest alerts → **`S5`** official wage/job-demand datasets (`ILOSTAT`, `OECD`, `Eurostat`, `ATS`). Verify each slice live before starting the next.
+4. **Two-Dimensional Phased Delivery (Vertical Echelons × Horizontal Slices):** Agents MUST NOT build an entire mega-feature end-to-end in a single release. **Vertical axis** sets *what* comes first (`Echelon A → B → C → D → E`). **Horizontal axis** sets *how* each feature ships in thin, verified slices reusing existing core data and auth first (**zero extra AI/LLM load**): **`S1`** public deterministic view on live data → **`S2`** authenticated saved filters/charts reusing existing account sign-in (`OIDC`) → **`S3`** shareable snapshot & published research page → **`S4`** opt-in email/RSS/webhook digest alerts → **`S5`** official wage/job-demand datasets (`ILOSTAT`, `OECD`, `Eurostat`, `ATS`). Verify each slice live before starting the next.
 5. **No Idea Jumps Straight to Code (`L0 → L6`):** Every new daily idea enters the **Idea-to-Shipped State Machine** below. A local agent runs the **Core Reuse Audit (`L2`)** to measure real `%` already built in the live core; only ideas passing `L1–L4` (with `fast-track` lane for **`>= 60%` core reuse + Score `>= 75`**) enter active engineering (`L5`).
 :::
 
@@ -2415,7 +2424,7 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 ### Unified Design, Optional Sync & Community Governance
 | Capability | What It Delivers for Readers | Status | Learn More |
 |---|---|---|---|
-| **Optional Reader Sync** | Optional **Logto sign-in** to sync starred and read stories across devices — browsing remains 100% open without an account. | `DONE` | [Getting Started](/guide/getting-started) |
+| **Optional Reader Sync** | Optional **account sign-in (`OIDC`)** to sync starred and read stories across devices — browsing remains 100% open without an account. | `DONE` | [Getting Started](/guide/getting-started) |
 | **Unified LabourDocs Palette & Multilingual UI** | Cohesive Inter typography and aligned Light/Dark palette across the live app and docs portal (`EN`, `RU`, `中文`). | `DONE` | [Overview](/guide/overview) |
 | **Editorial Firewall & WCAG Promo Slots** | Single optional sidebar promo card (up to 5 slots, 7 accessible themes, **10-second rotation**, disabled by default) strictly separated from scores and citations. | `DONE` | [Advertising Policy](/guide/advertising-policy) |
 | **Community Governance & Docs-First Portal** | Public `/changelog`, [`/feedback`](https://career.artanovskaya.com/feedback), [Community Constitution](/guide/governance), [Community Rules](/guide/community-rules), [OLMSP Open Protocol](/guide/olmsp-standard), and automated EN/RU quality gates. | `DONE` | [Governance](/guide/governance) |
@@ -2448,7 +2457,7 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 | :--- | :---: | :--- | :--- |
 | **North Star & Two-Sided Standard Impact** | **25** | Directly advances `OLMSP` open two-sided standard (**candidates + HR/ATS + AI agents**) to navigate contracting/transforming/expanding roles, skills, or verified hiring | Generic news clutter, single-platform lock-in, or vanity UI |
 | **Evidence & Demand Proof** | **20** | Verified audit gap, repeated user demand, `[C#]` backing, and/or strong `L3` vote signal | Single opinion with zero supporting proof |
-| **Core Reuse Leverage (`core_reuse_pct`)** | **20** | **`60–100%` already built** in live DB/API/Logto/UI/MCP (fast thin slice!) | `< 20%` built; requires heavy greenfield stack |
+| **Core Reuse Leverage (`core_reuse_pct`)** | **20** | **`60–100%` already built** in live DB/API/Auth/UI/MCP (fast thin slice!) | `< 20%` built; requires heavy greenfield stack |
 | **Signal Trust & Zero-AI Cost Fit** | **15** | Deterministic math, separated data classes, **zero extra LLM cost** | Heavy recurring LLM spend or mixes media with official stats |
 | **Sliceability & Risk Control** | **10** | Clean independent `S1` usable in days; low auth/legal/copyright risk | Coupled big-bang change with high legal/security exposure |
 | **Ecosystem & Attribution Loop** | **10** | Drives verified backlinks (`Mode 2`), community feedback, or MCP/API reuse | Dead-end feature with zero sharing or reuse |
@@ -2495,7 +2504,7 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 | **`NAV-2`** | **AI-Agent Impact & Skill-Pivot Panel** | Inside each O\*NET-SOC profession dossier, highlight which routine workflows show rising automation/AI-agent coverage and which complementary skills are accelerating in demand. *DoD: every listed task/skill links to verified `[C#]` public publications across all tracked professions.* | `PLANNED` |
 | **`NAV-3`** | **Adjacent Career Pivot Pathways (`From → To`)** | Help specialists in high-contraction roles discover **adjacent expanding roles and sectors** that reuse existing domain experience, paired with transparent next-step links to mindset retraining and reskilling at [ARTANOVSKAYA](https://www.artanovskaya.com/) and peer pivot groups at [community.artanovskaya.com](https://community.artanovskaya.com). *DoD: mapped across O\*NET-SOC families using live `NAV-1` signals without fabricated employment guarantees.* | `PLANNED` |
 | **`NAV-4`** | **Emerging Roles & Venture Opportunity Radar** | Dedicated discovery view highlighting newly emerging AI-native roles, fast-growing skill clusters, and expanding sectors suitable for independent specialists, consulting, and new business launches. *DoD: deterministic 30d/90d acceleration detection integrated into `/hot` and `/professions` with `[C#]` evidence.* | `PLANNED` |
-| **`OLMSP-1`** *(Open Spec)* | **Job & Hiring Signal Verification Schema** | Anti-ghost-job & cross-platform deduplication schema layered on `Job Entity` (`CON-2`): posting date, direct ATS/company origin vs. aggregator, posting age, duplicates, and freshness status (`fresh` / `aging` / `stale_suspect`). *DoD: transparent JSON Schema drafted in `/developers/` (ready for `olmsp-spec`); zero unverified accusations without observable thresholds and `[C#]`/dates.* | `PLANNED` |
+| **`OLMSP-1`** *(Open Spec)* | **Job & Hiring Signal Verification Schema** | Anti-ghost-job & cross-platform deduplication schema layered on `Job Entity` (`CON-2`): posting date, direct ATS/company origin vs. aggregator, posting age, duplicates, and freshness status (`fresh` / `aging` / `stale_suspect`). *DoD: transparent JSON Schema published in [`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) & [olmsp.pages.dev](https://olmsp.pages.dev/); zero unverified accusations without observable thresholds and `[C#]`/dates.* | `PLANNED` |
 | **`OLMSP-2`** *(Open Spec)* | **Task & Skills Graph (`O*NET-SOC 2019` ↔ `ESCO` Crosswalk)** | Move search from past job titles to **tasks & transferable skills**. Deterministic mapping table for all 24 tracked roles (`O*NET-SOC 2019` ↔ `ESCO` ID + task clusters & adjacent skills) feeding `NAV-2`/`NAV-3` and HR briefs. *DoD: 100% of 24 roles mapped with `>= 1` verifiable adjacent pathway; public read via API/MCP.* | `PLANNED` |
 
 ---
@@ -2511,7 +2520,7 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 | **`STD-2`** *(absorbs **T-3**)* | **Universal Cross-Platform Visual Share Kit (`1200×630` + `1080×1350`)** | **`S1` (`T-3`):** unified `1200×630` OG previews on every country/industry/profession dossier. **`S2`:** one-click `1080×1350` portrait cards with `[C#]` attribution for *any* channel (LinkedIn, X, Telegram, newsletters, Slack, HR decks, blogs). | `PLANNED` |
 | **`STD-3`** | **Side-by-Side Market, Role & Employer Comparator (`/compare`)** | Compare 2–5 countries, professions, or employers across demand momentum, RTO friction, AI-skills pressure, and official macro anchors for relocation, pivot, or hiring planning (evolved via **`MY-1..MY-4`** below). | `PLANNED` |
 | **`STD-4`** | **Discourse Community Bridge & Standard Curators Ledger** | Contextual *"Discuss, Find Allies & Vote"* links from reports, dossiers, and roadmap items directly into [community.artanovskaya.com](https://community.artanovskaya.com) plus public recognition for **`OLMSP`** and LabourLens curators. | `PLANNED` |
-| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v1.0` Protocol Spec & Interop Bridge (`olmsp-spec`)** | Machine-readable interoperability contract bridging **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`**. Drafted as `v0.1` in `/developers/`, then graduated to public GitHub repo **`olmsp-spec`** (`Apache-2.0` / `CC-BY-4.0`) keeping LabourLens core closed. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate and HR/ATS flows.* | `PLANNED` |
+| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v0.1 → v1.0` Protocol Spec & Interop Bridge (`OLMSP/OLMSP`)** | Dedicated repo [**`github.com/OLMSP/OLMSP`**](https://github.com/OLMSP/OLMSP) and Docusaurus portal [**`olmsp.pages.dev`**](https://olmsp.pages.dev/) initialized (scaffold live; `v0.1` spec authoring underway). Bridges **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`** (`Apache-2.0` / `CC-BY-4.0`) without LabourLens closed core. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate & HR/ATS flows + public GitHub visibility before `v0.1` launch.* | `IN_PROGRESS` |
 | **`OLMSP-4`** *(Open Spec)* | **Symmetric Hiring Integrity & Anti-Spam Charter** | Open ethics charter against ghost jobs, opaque AI rejections, mass auto-apply spam, and fake identities (referencing `NYC Local Law 144` / `Colorado SB 26-189` principles). *DoD: published manifesto + two-sided self-audit checklists aligned with Community Rules and 14-day review window.* | `PLANNED` |
 | **`SRC-1`** | **Protected Source Registry Lookup & Instant URL Check Queue** | Keep the full Source Registry **hidden and non-downloadable**, while adding a public URL-check input box: paste any candidate link (RSS, HTML, JSON, SDMX, CSV/XLSX, PDF, Careers/ATS/X) for an **instant existence check** (`Already Tracked` / `In Review Queue` / `Not in Registry → Queued for Importance & 100-Point Rubric Review`). *DoD: canonical URL hash lookup, zero bulk registry exposure, anti-enumeration rate limits, SSRF validation, automated connector-family detection.* | `PLANNED` |
 | **`T-3`** | **Shareable OG cards for Countries & Industries** *(folded into **`STD-2 S1`**)* | Canonical historic ID preserved for traceability; execute once as Slice `S1` of **`STD-2`** (see Section 2.3). | `PLANNED` |
@@ -2519,15 +2528,15 @@ Source URL: https://labourlens.pages.dev/guide/roadmap
 
 ### Two-Tier Product Slice Matrix — Global Career Intelligence & Personal Workspace (`MY-1..MY-4`, evolving `STD-3`)
 
-*Reference implementation of the **Horizontal Slice Rule**: evolve from an anonymous public comparison into a private, deterministic workspace and shareable research engine — reusing existing Logto sign-in with **zero extra AI/LLM load**.*
+*Reference implementation of the **Horizontal Slice Rule**: evolve from an anonymous public comparison into a private, deterministic workspace and shareable research engine — reusing existing account sign-in (`OIDC`) with **zero extra AI/LLM load**.*
 
 - **Public Tier — Global Career Intelligence (free & anonymous):** Homepage/comparison view comparing **1 profession across 2–5 countries** (`3/6/12/24m` window), demand trend dynamics, tracked skills, and (once `Slice 5` lands) contextual compensation bands.
-- **Authenticated Tier — Personal Intelligence Workspace (Logto sign-in):** Private dashboard where signed-in users save custom deterministic filter presets (`country`, `profession`, `industry`, `metrics`, `timeframe`, `chart type`) generating personal charts visible only to that account.
+- **Authenticated Tier — Personal Intelligence Workspace (`OIDC` sign-in):** Private dashboard where signed-in users save custom deterministic filter presets (`country`, `profession`, `industry`, `metrics`, `timeframe`, `chart type`) generating personal charts visible only to that account.
 
 | Slice | Track | Scope & Zero-Extra-AI Design | Acceptance Criteria (DoD) | Status |
 |---|---|---|---|---|
 | **`S1`** | **`MY-1`** *(extends `STD-3`)* | **Public Cross-Country Comparison on Existing Data** | Compare 1 profession across 2–5 countries (`3/6/12/24m`) using live deterministic series and top tracked skills; zero extra LLM calls; displays explicit data-scope labels. | `PLANNED` |
-| **`S2`** | **`MY-2`** *(reuses Logto)* | **Authenticated Personal Workspace & Saved Filters** | Signed-in users store private filter presets and custom charts (`country`, `profession`, `industry`, `metrics`, `timeframe`, `chart type`) scoped strictly to their account; deterministic SQL/API queries only (**zero extra AI load**). | `PLANNED` |
+| **`S2`** | **`MY-2`** *(reuses `OIDC`)* | **Authenticated Personal Workspace & Saved Filters** | Signed-in users store private filter presets and custom charts (`country`, `profession`, `industry`, `metrics`, `timeframe`, `chart type`) scoped strictly to their account; deterministic SQL/API queries only (**zero extra AI load**). | `PLANNED` |
 | **`S3`** | **`MY-3`** *(extends `STD-2`/`T-3`)* | **Two Publishing Modes (Snapshot + Research Page)** | **Mode 1 — Chart Snapshot Share:** downloadable `PNG`/`PDF`/`CSV` + ready-to-post copy for manual sharing across *any* platform (LinkedIn, X, Telegram, newsletters, Slack, HR decks). **Mode 2 — Published LabourLens Research Page (strategic priority):** unique public shareable URL with interactive chart + user takeaways + **mandatory preserved data source, observation date & methodology**, turning every shared chart into verified backlinks to LabourLens. | `PLANNED` |
 | **`S4`** | **`MY-4`** *(extends `D-SUB`)* | **Opt-In Digest Subscriptions & Alerts** | Users subscribe to scheduled changes matching a saved filter/study via **email**, **RSS**, or **webhook** — shipped *only after* `MY-2` saved filters prove active usage. | `PLANNED` |
 | **`S5`** | **`D-WAGE` + `CON-2`** | **Official Salary & Vacancy Datasets** | Layer real occupation compensation and demand datasets (`ILOSTAT` API/SDMX/bulk, `OECD Employment Database`, `Eurostat` REST/SDMX, national stats APIs, `Job Board APIs`, `ATS`/corporate postings). Every salary comparison MUST show **median, range, currency, cost-of-living context, and observation date**. | `PLANNED` |

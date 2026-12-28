@@ -52,6 +52,7 @@ const forbiddenPatterns = [
   { label: ".docx internal draft", regex: /\.docx\b/i },
   { label: "internal branch test-server", regex: /\btest-server\b/i },
   { label: "hardcoded community size", regex: /\b10[ ,]?000\+?\s*(?:members|users|people|professionals|человек|участник)/i },
+  { label: "Logto auth vendor name (use neutral OIDC/account auth)", regex: /\bLogto\b/i },
 ];
 
 const optionalExtraFiles = [
@@ -259,6 +260,15 @@ if (!fs.existsSync(path.join(root, "docs/public/agent-manifest.json")) || readTe
     }
     if (parsed?.open_standard_spec?.acronym !== "OLMSP") {
       errors.push(`docs/public/agent-manifest.json: open_standard_spec.acronym must be 'OLMSP' (got '${parsed?.open_standard_spec?.acronym}')`);
+    }
+    if (parsed?.open_standard_spec?.spec_docs_url !== "https://olmsp.pages.dev") {
+      errors.push(`docs/public/agent-manifest.json: open_standard_spec.spec_docs_url must be 'https://olmsp.pages.dev'`);
+    }
+    if (parsed?.open_standard_spec?.spec_repo !== "https://github.com/OLMSP/OLMSP") {
+      errors.push(`docs/public/agent-manifest.json: open_standard_spec.spec_repo must be 'https://github.com/OLMSP/OLMSP'`);
+    }
+    if (parsed?.official_urls?.olmsp_docs !== "https://olmsp.pages.dev/") {
+      errors.push(`docs/public/agent-manifest.json: official_urls.olmsp_docs must be 'https://olmsp.pages.dev/'`);
     }
   } catch (err) {
     errors.push(`docs/public/agent-manifest.json: invalid JSON (${err.message})`);

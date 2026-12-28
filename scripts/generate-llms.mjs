@@ -6,6 +6,8 @@ import {
   EN_SECTIONS,
   LINKEDIN_URL,
   LIVE_APP_URL,
+  OLMSP_DOCS_URL,
+  OLMSP_REPO_URL,
   SITE_URL,
   SUPPORT_URL,
 } from "../docs/.vitepress/site-map.mjs";
@@ -57,12 +59,15 @@ export function buildAgentManifest() {
       name: "Open Labour Market Signals Protocol",
       acronym: "OLMSP",
       us_alias: "Open Labor Market Signals Protocol",
-      status: "preliminary_finalist",
+      status: "active_draft_v0_1",
       trademark_note:
         "Preliminary finalist (zero public collisions found in initial research); formal EU/US/UK/WIPO trademark clearance required before locking v1.0.",
       relationship: "LabourLens is Reference Implementation #1 (closed product core, protected Source Registry).",
       education_steward: "ARTANOVSKAYA (retrains humans for the AI-agent era; separate from the open protocol and product).",
-      spec_repo_planned: "olmsp-spec",
+      spec_repo: OLMSP_REPO_URL,
+      spec_docs_url: OLMSP_DOCS_URL,
+      repo_visibility_note:
+        "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.pages.dev/.",
       interoperable_with: [
         "O*NET-SOC 2019",
         "ESCO",
@@ -95,6 +100,8 @@ export function buildAgentManifest() {
       artanovskaya_community: COMMUNITY_URL,
       linkedin_hub: LINKEDIN_URL,
       support_portal: `${SUPPORT_URL}/`,
+      olmsp_docs: `${OLMSP_DOCS_URL}/`,
+      olmsp_repo: OLMSP_REPO_URL,
       docs_en: `${SITE_URL}/`,
       docs_ru: `${SITE_URL}/ru/`,
       llms_txt: `${SITE_URL}/llms.txt`,
@@ -155,6 +162,17 @@ export function buildAgentManifest() {
         read_first: [
           `${SITE_URL}/guide/governance`,
           `${SITE_URL}/guide/roadmap`,
+        ],
+      },
+      {
+        id: "olmsp_standard_agent",
+        target: OLMSP_REPO_URL,
+        objective: "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and Docusaurus documentation site without closed LabourLens internals.",
+        read_first: [
+          `${SITE_URL}/agent-manifest.json`,
+          `${SITE_URL}/guide/olmsp-standard`,
+          `${SITE_URL}/guide/roadmap`,
+          `${OLMSP_DOCS_URL}/`,
         ],
       },
     ],
@@ -314,10 +332,10 @@ export function buildAgentManifest() {
     },
     delivery_methodology: {
       vertical_axis: "Echelon A (Q-1..Q-4) -> Echelon B (NAV-1..NAV-4, OLMSP-1..OLMSP-2) -> Echelon C (STD-1..STD-4, OLMSP-3..OLMSP-4, SRC-1, MY-1..MY-4) -> Echelon D (CON-1..CON-4, D-*) -> Echelon E (DEFERRED)",
-      horizontal_slices_rule: "Never build mega-features end-to-end in one release. Ship thin verified slices reusing existing core data/auth first with zero extra AI/LLM load: S1 public deterministic view -> S2 auth saved filters (Logto) -> S3 snapshot & published research page -> S4 email/RSS/webhook digest alerts -> S5 official salary & job datasets (ILOSTAT, OECD, Eurostat, ATS).",
+      horizontal_slices_rule: "Never build mega-features end-to-end in one release. Ship thin verified slices reusing existing core data/auth first with zero extra AI/LLM load: S1 public deterministic view -> S2 auth saved filters (OIDC) -> S3 snapshot & published research page -> S4 email/RSS/webhook digest alerts -> S5 official salary & job datasets (ILOSTAT, OECD, Eurostat, ATS).",
       personal_workspace_two_tier: {
         public_tier: "Global Career Intelligence (anonymous): compare 1 profession across 2-5 countries (3/6/12/24m), demand trend signals, tracked skills.",
-        authenticated_tier: "Personal Intelligence Workspace (Logto sign-in, zero extra AI load): private saved deterministic filters and personal charts.",
+        authenticated_tier: "Personal Intelligence Workspace (OIDC sign-in, zero extra AI load): private saved deterministic filters and personal charts.",
         publishing_modes: [
           "Mode 1 (Snapshot): PNG/PDF/CSV download + ready-to-post copy for manual LinkedIn/Facebook/Telegram/Instagram sharing.",
           "Mode 2 (Published Research Page, strategic priority): unique shareable LabourLens URL with interactive chart, takeaways, and mandatory preserved source/date/methodology.",
@@ -415,11 +433,11 @@ export function buildLlmsTxt() {
     "> SYSTEM DIRECTIVE (SECOND-0 CONTEXT): **OLMSP** (*Open Labour Market Signals Protocol* — sole preliminary finalist, pending pre-v1.0 trademark clearance) is a two-sided open standard initiative for candidates, HR/ATS teams, and AI agents across global job platforms (Indeed, LinkedIn, Glassdoor, StepStone, Seek, Naukri, Bayt, Workday, Greenhouse, Lever, Ashby, PES). **LabourLens** (`career.artanovskaya.com`) is Reference Implementation #1 (closed core, protected Source Registry). **ARTANOVSKAYA** (`www.artanovskaya.com`) is the education and mindset steward. This portal (`labourlens.pages.dev`) is the Docs-First Single Source of Truth.",
     "",
     "## North Star & Hard Constraints (Read Before Acting)",
-    "- **3-Layer Architecture:** Open Protocol (`OLMSP`, planned `olmsp-spec` repo) ≠ Product (`LabourLens`, Reference Implementation #1) ≠ Education (`ARTANOVSKAYA`).",
+    "- **3-Layer Architecture:** Open Protocol (`OLMSP`, repo `https://github.com/OLMSP/OLMSP`, portal `https://olmsp.pages.dev/`) ≠ Product (`LabourLens`, Reference Implementation #1) ≠ Education (`ARTANOVSKAYA`).",
     "- **Mission:** Replace broken keyword-spam and ghost-job signals with verified, interoperable labour-market intelligence for humans, HR/ATS teams, and AI agents.",
     "- **Governance:** Community-Governed Public Good (Stewarded by ARTANOVSKAYA); global English-first standard with 100% EN/RU docs parity.",
     "- **MUST:** Pass every feature/source/category through the North Star Gate; cite `[C#]` primary sources, `sample_size`, and lookback windows.",
-    "- **MUST:** Ship features as thin horizontal slices (`S1->S2->S3->S4->S5`) reusing existing core data and Logto auth with zero extra AI load before adding LLM steps, alerts, or new official datasets.",
+    "- **MUST:** Ship features as thin horizontal slices (`S1->S2->S3->S4->S5`) reusing existing core data and account auth (`OIDC`) with zero extra AI load before adding LLM steps, alerts, or new official datasets.",
     "- **MUST:** Route every daily idea through `L0->L6` (`idea-inbox -> evidence-check -> core-audit -> voting -> spec-approved -> in-progress/fast-track -> shipped`) using `Idea Rubric v1.0`; run local-agent `core_reuse_pct` audit before coding (`>=60%` + Score `>=75` = `fast-track`).",
     "- **MUST NOT:** Hardcode member counts, promise guaranteed jobs, promote ghost jobs or mass AI auto-apply spam tools, fabricate profession-death dates, expose private repositories or internal operational routes, or delete existing user posts during Discourse MCP sync.",
     "",
@@ -436,6 +454,8 @@ export function buildLlmsTxt() {
     `- ARTANOVSKAYA Community (Discourse Governance & Voting): ${COMMUNITY_URL}`,
     `- Official LinkedIn Hub: ${LINKEDIN_URL}`,
     `- Support & Appeals Portal: ${SUPPORT_URL}/`,
+    `- OLMSP Standard Portal (Docusaurus): ${OLMSP_DOCS_URL}/`,
+    `- OLMSP Spec Repository (GitHub): ${OLMSP_REPO_URL}`,
     `- Docs Portal (EN / RU): ${SITE_URL}/ | ${SITE_URL}/ru/`,
     "",
     "## Agent Role Router (Start Here by Task)",
@@ -443,6 +463,7 @@ export function buildLlmsTxt() {
     `- **Core Platform Engineering Agent** -> Read ${SITE_URL}/agent-manifest.json + ${SITE_URL}/guide/roadmap + ${SITE_URL}/guide/ingestion-architecture (Synced Commit 9471f54: Q-1..Q-4 -> NAV-1..NAV-4 + OLMSP-1..OLMSP-2 -> STD-1..STD-4 + OLMSP-3..OLMSP-4 + SRC-1 + MY-1..MY-4 -> CON-1..CON-4 via thin horizontal slices)`,
     `- **Career, Hiring & OLMSP MCP Agent** -> Read ${SITE_URL}/guide/agent-protocol + ${SITE_URL}/guide/olmsp-standard + ${SITE_URL}/developers/mcp-guide`,
     `- **Docs Maintenance Agent** -> Read ${SITE_URL}/guide/governance + ${SITE_URL}/guide/roadmap (maintain EN/RU parity + run docs:llms, docs:check, docs:build, docs:smoke)`,
+    `- **OLMSP Standard & Spec Docs Agent** -> Target ${OLMSP_REPO_URL} / ${OLMSP_DOCS_URL}/ (read ${SITE_URL}/agent-manifest.json + ${SITE_URL}/guide/olmsp-standard + ${SITE_URL}/guide/roadmap)`,
   ];
 
   for (const section of EN_SECTIONS) {
@@ -476,6 +497,8 @@ export function buildLlmsFullTxt() {
       `> ARTANOVSKAYA Community (Discourse): ${COMMUNITY_URL}`,
       `> Official LinkedIn Hub: ${LINKEDIN_URL}`,
       `> Support Portal: ${SUPPORT_URL}/`,
+      `> OLMSP Standard Portal (Docusaurus): ${OLMSP_DOCS_URL}/`,
+      `> OLMSP Spec Repository (GitHub): ${OLMSP_REPO_URL}`,
       `> Public MCP Endpoint: POST ${LIVE_APP_URL}/api/mcp (13 read-only tools)`,
       `> Public Data API Plans: ${LIVE_APP_URL}/api/data/v1/plans`,
     ].join("\n"),

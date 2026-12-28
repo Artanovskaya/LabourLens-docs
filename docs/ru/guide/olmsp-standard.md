@@ -10,7 +10,7 @@ description: "OLMSP (Open Labour Market Signals Protocol): нейтральны�
 
 **OLMSP** чётко разделяет **нейтральный открытый стандарт** и конкретный продукт:
 
-1. **Открытый стандарт — `OLMSP` (планируемый публичный GitHub `olmsp-spec`):** нейтральная спецификация (`Apache-2.0` / `CC-BY-4.0`) проверяемых сигналов рынка труда, доверия к найму, графа задач/навыков и контрактов для ИИ-агентов.
+1. **Открытый стандарт — `OLMSP` ([olmsp.pages.dev](https://olmsp.pages.dev/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** нейтральная спецификация (`Apache-2.0` / `CC-BY-4.0`) проверяемых сигналов рынка труда, доверия к найму, графа задач/навыков и контрактов для ИИ-агентов. *(Репозиторий и портал на Docusaurus развёрнуты; идёт подготовка спецификации `v0.1`.)*
 2. **Продукт / Эталонная реализация №1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** бесплатная доказательная платформа на базе OLMSP с закрытым ядром и защищённым реестром источников.
 3. **Образовательный и управляющий партнёр — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** переучивает людей мыслить по-новому в эпоху ИИ-агентов — переходить от откликов по прошлым должностям к переносимым навыкам, проектам, бизнесу и союзам.
 
@@ -61,11 +61,12 @@ OLMSP объединяет **4 элемента** в одном нейтраль
 - **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) — **эталонная реализация №1** с закрытым ядром и защищённым реестром источников.
 - **ARTANOVSKAYA** ([www.artanovskaya.com](https://www.artanovskaya.com/)) — образовательный партнёр, переучивающий людей мыслить, запускать проекты и строить союзы в новой экономике.
 
-### Планируемая архитектура репозиториев
+### Архитектура репозиториев (открытый стандарт / закрытое ядро)
 
 ```text
-1. ОТКРЫТЫЙ РЕПОЗИТОРИЙ СТАНДАРТА (на этапе OLMSP-3: olmsp-spec, Apache-2.0 / CC-BY-4.0)
-   • Спецификация OLMSP, JSON Schemas, OpenAPI/MCP-контракты, RFC-процесс
+1. ОТКРЫТЫЙ РЕПОЗИТОРИЙ СТАНДАРТА (github.com/OLMSP/OLMSP · сайт: olmsp.pages.dev)
+   • Портал на Docusaurus запущен; подготовка спецификации v0.1 (Apache-2.0 / CC-BY-4.0)
+   • JSON Schemas, OpenAPI/MCP-контракты, тесты соответствия и RFC-процесс
    • Карты совместимости: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Чеклисты против ghost jobs и ИИ-спама (без закрытого кода продукта)
                               │
@@ -75,14 +76,14 @@ OLMSP объединяет **4 элемента** в одном нейтраль
    СООБЩЕСТВО (этот репо: labourlens.pages.dev) (career.artanovskaya.com)
    • Docs-First SSoT для LabourLens            • Защищённый Source Registry
    • Протокол ИИ-агентов и Discourse           • Универсальные коннекторы (CON-*)
-   • Roadmap и 100% EN/RU паритет              • Скоринг, дедупликация, Logto
+   • Roadmap и 100% EN/RU паритет              • Скоринг, дедупликация, OIDC-вход
                               │
                               ▼ (опционально, Фаза 2)
 4. ЛЁГКИЙ ОТКРЫТЫЙ ВАЛИДАТОР / SDK (MIT / Apache-2.0)
    • CLI/TS/Python проверка соответствия OLMSP для HR, ATS и ИИ-агентов
 ```
 
-На старте черновики контрактов **`OLMSP v0.1`** оформляются в разделе `/ru/developers/` и `/developers/` этого портала и выносятся в отдельный публичный репозиторий `olmsp-spec` на этапе **`OLMSP-3`**.
+Независимый репозиторий **`OLMSP/OLMSP`** и портал **`https://olmsp.pages.dev/`** (Docusaurus) уже созданы для разработки спецификации **`OLMSP v0.1`** отдельно от документации LabourLens. *(Перед публичным анонсом `v0.1` необходимо перевести видимость GitHub-репозитория в Public.)*
 
 ---
 
@@ -122,6 +123,7 @@ OLMSP и LabourLens работают **над** отдельными площа�
 
 ## Связанные спецификации и треки
 
-- **Треки Roadmap:** `OLMSP-1` (Верификация сигналов найма) · `OLMSP-2` (Кроссволк `O*NET ↔ ESCO`) · `OLMSP-3` (`olmsp-spec` и мост совместимости) · `OLMSP-4` (Хартия симметричной честности найма) · `STD-1..STD-4` — см. [Публичный Roadmap](/ru/guide/roadmap).
+- **Официальные площадки OLMSP:** [olmsp.pages.dev](https://olmsp.pages.dev/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(независимый репозиторий спецификации и портал на Docusaurus)*
+- **Треки Roadmap:** `OLMSP-1` (Верификация сигналов найма) · `OLMSP-2` (Кроссволк `O*NET ↔ ESCO`) · `OLMSP-3` (`OLMSP/OLMSP` и мост совместимости) · `OLMSP-4` (Хартия симметричной честности найма) · `STD-1..STD-4` — см. [Публичный Roadmap](/ru/guide/roadmap).
 - **Для ИИ-агентов и разработчиков:** [Протокол ИИ-агентов и Discourse](/ru/guide/agent-protocol) · [Руководство по MCP](/ru/developers/mcp-guide) · [Data API](/ru/developers/data-api) · [RSS, Markdown и экспорт](/ru/developers/exports).
 - **Методология и управление:** [Конституция и управление](/ru/guide/governance) · [Как устроены данные](/ru/guide/how-data-works) · [Критерии отбора источников](/ru/guide/source-rubric) · [Ядро и коннекторы](/ru/guide/ingestion-architecture).

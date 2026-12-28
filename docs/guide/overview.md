@@ -92,7 +92,7 @@ All public intelligence surfaces are open without signing in:
 ## Public Access, Community Governance & Support
 
 - **No login required:** All public intelligence surfaces on [career.artanovskaya.com](https://career.artanovskaya.com/) are open to everyone.
-- **Optional sign-in (`Logto OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
+- **Optional sign-in (`OIDC`):** Unlocks personal saved/read synchronization across desktop and mobile devices.
 - **Open governance & alliances:** Propose sources, vote on roadmap priorities, and join peers on [community.artanovskaya.com](https://community.artanovskaya.com).
 - **Quick corrections & support:** Report bugs via [`/feedback`](https://career.artanovskaya.com/feedback), follow updates on [LinkedIn](https://www.linkedin.com/in/artanovskaya/), or contact [support.artanovskaya.com](https://support.artanovskaya.com/).
 

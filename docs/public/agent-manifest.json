@@ -12,11 +12,13 @@
     "name": "Open Labour Market Signals Protocol",
     "acronym": "OLMSP",
     "us_alias": "Open Labor Market Signals Protocol",
-    "status": "preliminary_finalist",
+    "status": "active_draft_v0_1",
     "trademark_note": "Preliminary finalist (zero public collisions found in initial research); formal EU/US/UK/WIPO trademark clearance required before locking v1.0.",
     "relationship": "LabourLens is Reference Implementation #1 (closed product core, protected Source Registry).",
     "education_steward": "ARTANOVSKAYA (retrains humans for the AI-agent era; separate from the open protocol and product).",
-    "spec_repo_planned": "olmsp-spec",
+    "spec_repo": "https://github.com/OLMSP/OLMSP",
+    "spec_docs_url": "https://olmsp.pages.dev",
+    "repo_visibility_note": "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.pages.dev/.",
     "interoperable_with": [
       "O*NET-SOC 2019",
       "ESCO",
@@ -47,6 +49,8 @@
     "artanovskaya_community": "https://community.artanovskaya.com",
     "linkedin_hub": "https://www.linkedin.com/in/artanovskaya/",
     "support_portal": "https://support.artanovskaya.com/",
+    "olmsp_docs": "https://olmsp.pages.dev/",
+    "olmsp_repo": "https://github.com/OLMSP/OLMSP",
     "docs_en": "https://labourlens.pages.dev/",
     "docs_ru": "https://labourlens.pages.dev/ru/",
     "llms_txt": "https://labourlens.pages.dev/llms.txt",
@@ -107,6 +111,17 @@
       "read_first": [
         "https://labourlens.pages.dev/guide/governance",
         "https://labourlens.pages.dev/guide/roadmap"
+      ]
+    },
+    {
+      "id": "olmsp_standard_agent",
+      "target": "https://github.com/OLMSP/OLMSP",
+      "objective": "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and Docusaurus documentation site without closed LabourLens internals.",
+      "read_first": [
+        "https://labourlens.pages.dev/agent-manifest.json",
+        "https://labourlens.pages.dev/guide/olmsp-standard",
+        "https://labourlens.pages.dev/guide/roadmap",
+        "https://olmsp.pages.dev/"
       ]
     }
   ],
@@ -269,10 +284,10 @@
   },
   "delivery_methodology": {
     "vertical_axis": "Echelon A (Q-1..Q-4) -> Echelon B (NAV-1..NAV-4, OLMSP-1..OLMSP-2) -> Echelon C (STD-1..STD-4, OLMSP-3..OLMSP-4, SRC-1, MY-1..MY-4) -> Echelon D (CON-1..CON-4, D-*) -> Echelon E (DEFERRED)",
-    "horizontal_slices_rule": "Never build mega-features end-to-end in one release. Ship thin verified slices reusing existing core data/auth first with zero extra AI/LLM load: S1 public deterministic view -> S2 auth saved filters (Logto) -> S3 snapshot & published research page -> S4 email/RSS/webhook digest alerts -> S5 official salary & job datasets (ILOSTAT, OECD, Eurostat, ATS).",
+    "horizontal_slices_rule": "Never build mega-features end-to-end in one release. Ship thin verified slices reusing existing core data/auth first with zero extra AI/LLM load: S1 public deterministic view -> S2 auth saved filters (OIDC) -> S3 snapshot & published research page -> S4 email/RSS/webhook digest alerts -> S5 official salary & job datasets (ILOSTAT, OECD, Eurostat, ATS).",
     "personal_workspace_two_tier": {
       "public_tier": "Global Career Intelligence (anonymous): compare 1 profession across 2-5 countries (3/6/12/24m), demand trend signals, tracked skills.",
-      "authenticated_tier": "Personal Intelligence Workspace (Logto sign-in, zero extra AI load): private saved deterministic filters and personal charts.",
+      "authenticated_tier": "Personal Intelligence Workspace (OIDC sign-in, zero extra AI load): private saved deterministic filters and personal charts.",
       "publishing_modes": [
         "Mode 1 (Snapshot): PNG/PDF/CSV download + ready-to-post copy for manual LinkedIn/Facebook/Telegram/Instagram sharing.",
         "Mode 2 (Published Research Page, strategic priority): unique shareable LabourLens URL with interactive chart, takeaways, and mandatory preserved source/date/methodology."

@@ -92,7 +92,7 @@ LabourLens сознательно обслуживает две аудитори
 ## Публичный доступ, управление и поддержка
 
 - **Без входа в аккаунт:** все публичные разделы [career.artanovskaya.com](https://career.artanovskaya.com/) открыты каждому.
-- **Опциональный вход (`Logto OIDC`):** включает синхронизацию закладок и прочитанных материалов между устройствами.
+- **Опциональный вход (`OIDC`):** включает синхронизацию закладок и прочитанных материалов между устройствами.
 - **Открытое управление и союзы:** предлагайте источники, голосуйте за приоритеты и находите единомышленников в [community.artanovskaya.com](https://community.artanovskaya.com).
 - **Быстрые поправки и поддержка:** сообщайте о багах через [`/feedback`](https://career.artanovskaya.com/feedback), следите за обновлениями в [LinkedIn](https://www.linkedin.com/in/artanovskaya/) или обращайтесь в [support.artanovskaya.com](https://support.artanovskaya.com/).
 

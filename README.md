@@ -12,8 +12,10 @@ This repository contains **only public, community-facing documentation** for pro
 
 ## Official Ecosystem
 
-- **LabourLens Platform (OLMSP Reference Implementation #1)**: [https://career.artanovskaya.com/](https://career.artanovskaya.com/)
-- **ARTANOVSKAYA (Education, Coaching & Mindset Reinvention)**: [https://www.artanovskaya.com/](https://www.artanovskaya.com/)
+- **OLMSP Open Standard Portal (Docusaurus scaffold live):** [https://olmsp.pages.dev/](https://olmsp.pages.dev/)
+- **OLMSP Open Standard Repository:** [https://github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent spec repo; `v0.1` authoring in progress)*
+- **LabourLens Platform (OLMSP Reference Implementation #1):** [https://career.artanovskaya.com/](https://career.artanovskaya.com/)
+- **ARTANOVSKAYA (Education, Coaching & Mindset Reinvention):** [https://www.artanovskaya.com/](https://www.artanovskaya.com/)
 - **ARTANOVSKAYA Community (Governance & Proposals)**: [https://community.artanovskaya.com](https://community.artanovskaya.com)
 - **Official LinkedIn Hub**: [https://www.linkedin.com/in/artanovskaya/](https://www.linkedin.com/in/artanovskaya/)
 - **Support Portal**: [https://support.artanovskaya.com/](https://support.artanovskaya.com/)

@@ -10,7 +10,7 @@ The global hiring and job-search system is broken — not on one platform, but a
 
 **OLMSP** separates the **neutral open standard** from any single commercial product or platform:
 
-1. **Open Standard — `OLMSP` (`olmsp-spec`, planned public GitHub):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts.
+1. **Open Standard — `OLMSP` ([olmsp.pages.dev](https://olmsp.pages.dev/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Repository & Docusaurus portal initialized; `v0.1` spec authoring underway.)*
 2. **Product / Reference Implementation #1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Free, evidence-backed intelligence platform built on OLMSP with a closed core and protected Source Registry.
 3. **Education & Mindset Steward — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently in the AI-agent era — shifting from legacy job-title applications to skills, ventures, projects, and strategic alliances.
 
@@ -61,28 +61,29 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
 - **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is **Reference Implementation #1** — keeping its proprietary core and protected Source Registry closed while publishing open interoperability contracts.
 - **ARTANOVSKAYA** ([www.artanovskaya.com](https://www.artanovskaya.com/)) is the educational steward helping humans retrain their thinking, build ventures, and form alliances for the new market.
 
-### Planned Open-Standard / Closed-Core GitHub Architecture
+### Open-Standard / Closed-Core GitHub Architecture
 
 ```text
-1. PUBLIC STANDARD SPEC REPO (planned at OLMSP-3: olmsp-spec, Apache-2.0 / CC-BY-4.0)
-   • OLMSP spec, JSON Schemas, OpenAPI/MCP contracts, RFC process
+1. OPEN STANDARD SPEC REPO (github.com/OLMSP/OLMSP · docs: olmsp.pages.dev)
+   • Docusaurus docs portal live; Apache-2.0 / CC-BY-4.0 v0.1 spec authoring
+   • JSON Schemas, OpenAPI/MCP contracts, conformance tests & RFC process
    • Interoperability maps: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Symmetric anti-ghost-job & anti-spam checklists (zero closed product code)
                               │
         ┌─────────────────────┴─────────────────────┐
         ▼                                           ▼
-2. PUBLIC DOCS & GOVERNANCE REPO            3. CLOSED CORE PRODUCT REPO (private)
+2. PUBLIC LABOURLENS DOCS & GOVERNANCE      3. CLOSED CORE PRODUCT REPO (private)
    (this repo: labourlens.pages.dev)           (career.artanovskaya.com)
    • Docs-First SSoT for LabourLens            • Protected Source Registry
    • AI Agent Protocol & Discourse rules       • Universal connector pipelines (CON-*)
-   • Public Roadmap & EN/RU parity             • Scoring, deduplication, Logto auth
+   • Public Roadmap & EN/RU parity             • Scoring, deduplication, OIDC auth
                               │
                               ▼ (optional Phase 2)
 4. LIGHTWEIGHT OPEN VALIDATOR / SDK REPO (MIT / Apache-2.0)
    • CLI/TS/Python OLMSP conformance checker for HR, ATS & AI agents
 ```
 
-Initially, the **`OLMSP v0.1`** draft contracts live inside `/developers/` of this documentation portal and graduate into the dedicated public `olmsp-spec` repository at track **`OLMSP-3`**.
+The independent **`OLMSP/OLMSP`** repository and **`https://olmsp.pages.dev/`** Docusaurus site are now initialized to author **`OLMSP v0.1`** specs separately from LabourLens product documentation. *(Note: ensure the GitHub repository visibility is switched to Public before the `v0.1` open-community announcement.)*
 
 ---
 
@@ -122,6 +123,7 @@ Whether you are **planning a personal pivot** or **calibrating an employer hirin
 
 ## Related Specifications & Tracks
 
-- **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`olmsp-spec` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
+- **OLMSP Official Home:** [olmsp.pages.dev](https://olmsp.pages.dev/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent spec repo & Docusaurus portal)*
+- **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`OLMSP/OLMSP` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
 - **For AI Agents & Developers:** [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) · [Public MCP Guide](/developers/mcp-guide) · [Data API](/developers/data-api) · [RSS, Markdown & Exports](/developers/exports).
 - **Methodology & Governance:** [Constitution & Governance](/guide/governance) · [How Our Data Works](/guide/how-data-works) · [Source Intake Rubric](/guide/source-rubric) · [Core Engine & Connectors](/guide/ingestion-architecture).

@@ -14,6 +14,7 @@ const AUTH_PROTECTED_PATHS = [
   "/api/data/v1/usage",
 ];
 const LIVE_HOSTS = new Set(["career.artanovskaya.com", "labourlens.pages.dev"]);
+const PENDING_PUBLIC_URLS = new Set(["https://github.com/OLMSP/OLMSP"]);
 
 function walkMarkdown(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -210,12 +211,14 @@ const hardFailures = [];
 const softWarnings = [];
 
 for (const r of results.sort((a, b) => a.url.localeCompare(b.url))) {
-  const isHardBroken = !r.ok && (r.status === 404 || r.status === 410);
+  const isPendingPublic = !r.ok && r.status === 404 && PENDING_PUBLIC_URLS.has(r.url);
+  const isHardBroken = !r.ok && !isPendingPublic && (r.status === 404 || r.status === 410);
   const tag = r.ok ? "PASS" : isHardBroken ? "FAIL" : "WARN";
-  console.log(`[${tag}] ${String(r.status || "ERR").padEnd(3)} ${String(r.ms).padStart(4)}ms  ${r.url} (${r.note})`);
+  const note = isPendingPublic ? "private-or-pending (switch repo to Public before v0.1 launch)" : r.note;
+  console.log(`[${tag}] ${String(r.status || "ERR").padEnd(3)} ${String(r.ms).padStart(4)}ms  ${r.url} (${note})`);
   if (!r.ok) {
     const refs = [...(urlToFiles.get(r.url) ?? [])].slice(0, 4).join(", ");
-    const msg = `${r.url} -> ${r.note} (referenced in: ${refs})`;
+    const msg = `${r.url} -> ${note} (referenced in: ${refs})`;
     if (isHardBroken) hardFailures.push(msg);
     else softWarnings.push(msg);
   }

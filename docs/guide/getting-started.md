@@ -71,12 +71,12 @@ Published Research Reports lock their evidence window with a SHA-256 `inputs_has
 
 ---
 
-## Step 5 — Optional Sign-In to Sync Bookmarks (`Logto OIDC`)
+## Step 5 — Optional Sign-In to Sync Bookmarks
 
 If you want to keep track of saved reports and read items across desktop and mobile:
 
 1. Click **Sign in** in the top navigation bar.
-2. Authenticate using **`Logto OIDC`**.
+2. Complete sign-in using your account (**`OIDC`**).
 3. Your saved items and read status now synchronize automatically across your signed-in devices.
 
 ---

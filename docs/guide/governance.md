@@ -101,6 +101,8 @@ LabourLens and the ARTANOVSKAYA ecosystem operate across five official public hu
 | **Official LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Global professional discussions, weekly intelligence highlights, career leadership |
 | **Support Portal** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Technical assistance, privacy/legal inquiries, and moderation appeals |
 
+*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.pages.dev/)** (`olmsp.pages.dev` — Docusaurus spec portal, `v0.1` authoring in progress) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
+
 ### Recommended Discourse Categories (`community.artanovskaya.com`)
 To keep governance structured and transparent, community workflows map to six clear workspace sections:
 
@@ -109,7 +111,7 @@ To keep governance structured and transparent, community workflows map to six cl
 3. **Roadmap & Feature Voting** — Open proposals powered by Discourse **Topic Voting** on the unified 7-level state machine (`idea-inbox → evidence-check → core-audit → voting → spec-approved → in-progress/fast-track → shipped`; terminal: `needs-evidence`, `deferred`, `declined`).
 4. **Source Nominations & Audits** — New feed nominations scored with the [Source Intake Rubric](/guide/source-rubric) plus **Source Challenges** against noisy feeds.
 5. **Methodology & Data Corrections** — Evidence-backed bug reports, entity-matching fixes, and index/citation audits.
-6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — `OLMSP` open-spec RFCs (`olmsp-spec`), `[C#]`-backed posts across any platform, research workflows, and AI-assistant integrations.
+6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — `OLMSP` open-spec RFCs ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) / [`olmsp.pages.dev`](https://olmsp.pages.dev/)), `[C#]`-backed posts across any platform, research workflows, and AI-assistant integrations.
 
 > **For Discourse MCP & Autonomous Provisioning Agents:** Exact category slugs, HEX colors, Topic Voting flags, tag taxonomy, chat channels, copy-paste templates, and idempotency rules are published in the **[AI Agent Execution Protocol & Discourse Blueprint](/guide/agent-protocol)** and machine-readable **[`/agent-manifest.json`](https://labourlens.pages.dev/agent-manifest.json)**.
 
