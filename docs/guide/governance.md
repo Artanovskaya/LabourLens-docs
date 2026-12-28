@@ -12,22 +12,22 @@ This Constitution defines **why LabourLens exists**, **how the community regulat
 
 ## Article I — Non-Negotiable Product North Star (Anti-Drift Clause)
 
-LabourLens exists to solve one defining challenge of the **AI-agent era**:
+LabourLens ([career.artanovskaya.com](https://career.artanovskaya.com/)) serves as **Reference Implementation #1** of **`OLMSP` (*Open Labour Market Signals Protocol*)** — a neutral open two-sided standard created for **people/candidates, HR/employers/ATS teams, and autonomous AI agents**.
 
-> **Traditional job search runs in the rearview mirror.** Job boards and legacy social-network matching optimize around past resumes and yesterday's titles — leaving professionals across junior, mid, senior, and executive levels applying blindly into industries and functions that are structurally contracting or being absorbed by AI agents.
+> **The global hiring system broke across every layer.** Legacy job boards (`Indeed`, `LinkedIn`, `Glassdoor`, `StepStone`, `Seek`, `Naukri`, `Bayt`), opaque ATS screens (`Workday`, `Greenhouse`, `Lever`, `Ashby`), AI auto-apply spam, and ghost jobs optimize around past resumes and unverified postings — leaving both candidates and employers operating blind.
 
-**LabourLens is not a generic news reader, job board, or passive aggregator.** Its primary purpose is to serve as an **evidence-backed Career, Profession, and Industry Navigator** that helps people see:
+**LabourLens is not a generic news reader, job board, or passive aggregator.** Its primary purpose is to realize the **OLMSP** open standard and serve as an **evidence-backed Market, Profession, and Industry Navigator** that shows:
 
 1. **Where roles and industries are contracting under automation or restructuring pressure**,
 2. **Where roles remain active but are rapidly transforming (human + AI augmentation / reskilling window)**, and
-3. **Where demand, skills, professions, and independent business opportunities are expanding next**.
+3. **Where demand, transferable skills, verified employer hiring, and independent business opportunities are expanding next**.
 
 ### The North Star Gate (Mandatory for Every Proposal & Release)
-Every new feature, data source, country/profession expansion, and engineering task — whether proposed by a community member or executed by a human or AI contributor — must pass one test:
+Every new feature, data source, country/profession expansion, open-spec RFC, and engineering task — whether proposed by a community member or executed by a human or AI contributor — must pass one test:
 
-> *"Does this make it faster, clearer, or more trustworthy for a professional, team leader, or founder to understand how industries, professions, employers, and skills are shifting in the AI-agent era — and decide where to pivot, reskill, build, or hire next?"*
+> *"Does this advance OLMSP or its reference platform LabourLens so people, HR/ATS teams, and AI agents can trust verifiable market signals, hiring integrity, and role/skill trajectories across the global labour market?"*
 
-Proposals that pull LabourLens into a generic news blog, vanity dashboard, paywalled SaaS, or clickbait aggregator are **out of scope**.
+Proposals that pull LabourLens into a generic news blog, vanity dashboard, paywalled SaaS, or single-platform companion are **out of scope**.
 
 ---
 
@@ -55,7 +55,7 @@ Participation is open to every professional worldwide (English-first global stan
 | :--- | :--- | :--- |
 | **Member** | Read, cite, share, discuss live market shifts, and vote in roadmap/coverage polls on [community.artanovskaya.com](https://community.artanovskaya.com). | Open to everyone — join the community workspace. |
 | **Contributor** | Nominate new feeds, file Source Challenges, submit evidence-backed factual corrections, and author RFC feature proposals. | Submit an accepted source nomination, verified correction, or structured RFC. |
-| **Domain Curator** | Review candidate sources and taxonomy precision for a specific country, sector, or profession family; co-audit 30-day feed quality. | Consistent high-signal contributions verified by existing Curators and Stewards (recognized publicly for portfolio/LinkedIn visibility). |
+| **Domain Curator** | Review candidate sources and taxonomy precision for a specific country, sector, or profession family; co-audit 30-day feed quality and `OLMSP` mappings. | Consistent high-signal contributions verified by existing Curators and Stewards (recognized publicly for portfolio and cross-platform credibility). |
 | **Stewards & Maintainers** | Maintain platform engineering, security boundaries, final editorial activation gate, moderation escalations, and release execution. | Designated by ARTANOVSKAYA project stewardship. |
 
 ---
@@ -109,7 +109,7 @@ To keep governance structured and transparent, community workflows map to six cl
 3. **Roadmap & Feature Voting** — Open proposals powered by Discourse **Topic Voting** on the unified 7-level state machine (`idea-inbox → evidence-check → core-audit → voting → spec-approved → in-progress/fast-track → shipped`; terminal: `needs-evidence`, `deferred`, `declined`).
 4. **Source Nominations & Audits** — New feed nominations scored with the [Source Intake Rubric](/guide/source-rubric) plus **Source Challenges** against noisy feeds.
 5. **Methodology & Data Corrections** — Evidence-backed bug reports, entity-matching fixes, and index/citation audits.
-6. **LinkedIn Creators, API & MCP** — Sharing `[C#]`-backed posts, research workflows, and AI-assistant integrations.
+6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — `OLMSP` open-spec RFCs (`olmsp-spec`), `[C#]`-backed posts across any platform, research workflows, and AI-assistant integrations.
 
 > **For Discourse MCP & Autonomous Provisioning Agents:** Exact category slugs, HEX colors, Topic Voting flags, tag taxonomy, chat channels, copy-paste templates, and idempotency rules are published in the **[AI Agent Execution Protocol & Discourse Blueprint](/guide/agent-protocol)** and machine-readable **[`/agent-manifest.json`](https://labourlens.pages.dev/agent-manifest.json)**.
 

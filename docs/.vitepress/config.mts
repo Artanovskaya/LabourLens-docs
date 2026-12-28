@@ -12,9 +12,9 @@ import {
 } from "./site-map.mjs";
 
 const EN_DEFAULT_DESC =
-  "Community-governed documentation for LabourLens — the AI-era career, profession, and industry navigator by ARTANOVSKAYA.";
+  "Community-governed docs for LabourLens — Reference Implementation #1 of the OLMSP open labour market signals protocol for people, HR/ATS, and AI agents.";
 const RU_DEFAULT_DESC =
-  "Открытая документация сообщества LabourLens — навигатора профессий и отраслей эпохи ИИ-агентов от ARTANOVSKAYA.";
+  "Открытая документация LabourLens — эталонной реализации №1 открытого протокола OLMSP для специалистов, HR/ATS и ИИ-агентов.";
 
 function resolveBuildStamp(): string {
   const cfSha = process.env.CF_PAGES_COMMIT_SHA?.trim();
@@ -78,8 +78,8 @@ export default defineConfig({
     const pageTitle = rawTitle && rawTitle !== "LabourLens Docs"
       ? `${rawTitle} | LabourLens Docs`
       : isRu
-        ? "LabourLens Docs — Навигатор профессий и отраслей эпохи ИИ-агентов"
-        : "LabourLens Docs — AI-Era Career, Profession & Industry Navigator";
+        ? "LabourLens Docs — Эталонная реализация открытого протокола OLMSP"
+        : "LabourLens Docs — Reference Implementation of the OLMSP Open Protocol";
     const pageDesc =
       pageData.frontmatter?.description?.trim() ||
       pageData.description?.trim() ||
@@ -128,8 +128,8 @@ export default defineConfig({
         {
           property: "og:image:alt",
           content: isRu
-            ? "Портал документации LabourLens — навигатор профессий и отраслей эпохи ИИ-агентов"
-            : "LabourLens Community Documentation — AI-Era Career & Industry Navigator",
+            ? "Портал документации LabourLens — открытый протокол OLMSP для людей, HR/ATS и ИИ-агентов"
+            : "LabourLens Community Documentation — OLMSP Open Protocol for People, HR/ATS & AI Agents",
         },
       ],
       ["meta", { name: "twitter:title", content: pageTitle }],
@@ -248,7 +248,7 @@ export default defineConfig({
         nav: [
           { text: "Open App", link: `${LIVE_APP_URL}/` },
           { text: "Start", link: "/guide/getting-started" },
-          { text: "LinkedIn & AI Era", link: "/guide/linkedin-career-pivot" },
+          { text: "OLMSP Standard", link: "/guide/olmsp-standard" },
           { text: "Trust & Data", link: "/guide/how-data-works" },
           {
             text: "Community",
@@ -305,7 +305,7 @@ export default defineConfig({
         nav: [
           { text: "Открыть LabourLens", link: `${LIVE_APP_URL}/` },
           { text: "Старт", link: "/ru/guide/getting-started" },
-          { text: "LinkedIn и эра ИИ", link: "/ru/guide/linkedin-career-pivot" },
+          { text: "Стандарт OLMSP", link: "/ru/guide/olmsp-standard" },
           { text: "Доверие и данные", link: "/ru/guide/how-data-works" },
           {
             text: "Сообщество",

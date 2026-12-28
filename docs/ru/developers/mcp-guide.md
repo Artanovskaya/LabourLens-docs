@@ -125,6 +125,14 @@ description: "Подключение Claude Desktop, Cursor и VS Code к ано
   > *«Вызови `labourlens_get_hot_topics`, возьми сюжет #1, затем вызови `labourlens_get_story` с его `public_id`, чтобы построить хронологию и указать первоисточники.»*
 - **Подборка отчётов:**
   > *«Получи 5 последних отчётов через `labourlens_get_research_reports` и выпиши ключевые выводы со ссылками.»*
+- **Проверка работодателя до отклика (`OLMSP` / `STD-1`):**
+  > *«Прежде чем адаптировать резюме под вакансию с Indeed, LinkedIn, Glassdoor или прямого ATS-портала, вызови `labourlens_get_company_tracker` (`days=30`) и `labourlens_search` по работодателю, чтобы проверить баланс найма/сокращений/RTO и первоисточники.»*
+- **Внешний бенчмарк для HR / ATS-команд:**
+  > *«Вызови `labourlens_get_labor_indices`, `labourlens_get_country_brief` и `labourlens_get_industry_brief`, чтобы сверить наши открытые вакансии с глобальной динамикой найма, давлением сокращений и спросом на навыки.»*
+
+::: info Запланированные расширения MCP (`OLMSP-3`)
+По мере развития открытого протокола [OLMSP](/ru/guide/olmsp-standard) (`OLMSP-3`) запланированные read-only инструменты откроют совместимые схемы `Job Entity`, `Skills Crosswalk` (`O*NET-SOC 2019 ↔ ESCO`) и `Verification Signal` в дополнение к 13 действующим инструментам.
+:::
 
 ---
 

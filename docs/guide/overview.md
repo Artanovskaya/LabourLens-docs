@@ -4,9 +4,9 @@ description: "What LabourLens by Artanovskaya is: a free, community-governed AI-
 
 # What Is LabourLens?
 
-**LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is a free, **community-governed labour-market intelligence and career navigation platform** created by **Daria Artanovskaya** and steered by the **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)).
+**LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is **Reference Implementation #1** of **`OLMSP` (*Open Labour Market Signals Protocol*)** — a free, **community-governed market intelligence and career/hiring navigation platform** created by **Daria Artanovskaya** and steered by the **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)).
 
-> *Stop navigating your career in the rearview mirror. Understand which professions and industries are contracting, transforming, or rising next.*
+> *Three distinct layers: **OLMSP** (neutral open standard) → **LabourLens** (Reference Implementation #1) → **ARTANOVSKAYA** (mindset retraining, reskilling & ventures).*
 
 It continuously gathers curated public workforce publications across 14 jurisdictions, scores and deduplicates them against transparent standards, organizes them into directional market indices and structured dossiers, and synthesizes citation-verified weekly reports.
 
@@ -24,11 +24,11 @@ Instead of applying blindly based on yesterday's resume or stitching together sc
 
 In the era of AI agents, **traditional job search operates in the rearview mirror**:
 
-- **Job boards and legacy matching reinforce the past:** LinkedIn Jobs and classic job boards match you to roles based on your *previous titles and past resume* — even when an entire industry or job function is being structurally compressed or absorbed by AI agents.
+- **Job boards and legacy ATS pipelines reinforce the past:** Major job boards (`Indeed`, `LinkedIn`, `Glassdoor`, `StepStone`, `Seek`, `Naukri`, `Bayt`) and ATS filters (`Workday`, `Greenhouse`, `Lever`, `Ashby`) match *previous titles and past resumes* — while ghost jobs and AI auto-apply floods erode trust for both candidates and employers.
 - **Official statistics lag:** Releases from agencies like BLS, Eurostat, and ILO are authoritative, but they arrive weeks or months after shifts begin on the ground.
 - **News creates hype without proof:** Headlines amplify isolated announcements without deduplicating syndicated repeats, grading source quality, or measuring baseline volume.
 
-LabourLens bridges that gap so you can see where roles are **contracting**, **transforming**, or **expanding** *before* investing months into dead-end applications — and pair that compass with continuous reskilling, coaching, venture building, and personal-brand growth at [ARTANOVSKAYA](https://www.artanovskaya.com/) and peer alliances at [ARTANOVSKAYA Community](https://community.artanovskaya.com).
+LabourLens bridges that gap on top of **`OLMSP`** so people, HR/ATS teams, and AI agents see where roles are **contracting**, **transforming**, or **expanding** *before* investing months into dead-end applications — paired with mindset retraining, coaching, venture building, and personal-brand growth at [ARTANOVSKAYA](https://www.artanovskaya.com/) and peer alliances at [ARTANOVSKAYA Community](https://community.artanovskaya.com).
 
 ---
 
@@ -36,8 +36,8 @@ LabourLens bridges that gap so you can see where roles are **contracting**, **tr
 
 Understanding the boundaries of the platform helps you use its signals responsibly:
 
-- **Not a job board** — LabourLens does not host job applications or operate as a recruiting marketplace.
-- **Not an ATS or candidate screener** — It never evaluates, scores, or ranks individual job applicants.
+- **Not a job board or ATS replacement** — LabourLens does not host job applications or replace applicant-tracking pipelines; **`OLMSP`** provides the verifiable signals layer *above* them.
+- **Not a candidate screener** — It never evaluates, scores, or ranks individual job applicants.
 - **Not worker surveillance** — It tracks public macro, company, sector, and policy signals, never private employee activity.
 - **Not legal, tax, or immigration advice** — Regulatory summaries are informational only; consult qualified counsel for employment, tax, or visa decisions.
 - **Not a guaranteed salary predictor** — Compensation signals reflect directional reporting in tracked sources, not binding pay benchmarks or offers.
@@ -65,7 +65,7 @@ LabourLens intentionally serves two audiences on top of the same verified datase
 
 | Layer | Built For | What It Emphasizes |
 | --- | --- | --- |
-| **Accessible Layer** | Specialists, job seekers, HR leaders, executives, LinkedIn community | Clear visual pulse (`IntelligenceHero`), plain-language **Editorial Briefings**, **Workforce Trend Cloud**, **Research Reports**, and 1-click **LinkedIn Share Kit**. |
+| **Accessible Layer** | Specialists, candidates, HR leaders, executives, educators, creators | Clear visual pulse (`IntelligenceHero`), plain-language **Editorial Briefings**, **Workforce Trend Cloud**, **Research Reports**, and 1-click **Universal Share Kit**. |
 | **Professional Layer** | Analysts, researchers, developers, AI builders | Rolling `0–100` index scores with `delta_7d` and `sample_size`, SHA-256 `inputs_hash` snapshots, clickable `[C#]` citations, **Data API** (`/api/data/v1/*`), public **MCP** (`/api/mcp`), and JSON/Markdown/RSS exports. |
 
 ---
@@ -83,8 +83,8 @@ All public intelligence surfaces are open without signing in:
 | `/industries` | Industry Intelligence | Sector-level hiring, layoff, and compensation signal dashboards. |
 | `/companies` | Company Tracker | Deterministic employer leaderboard tracking **Hiring**, **Layoffs**, **RTO**, and **Skills** signals. |
 | `/professions` | Profession Intelligence | Role-level signal dossiers covering AI adoption, skill shifts, and workforce demand. |
-| `/reports` | Research Reports | Grounded weekly analytical briefs with clickable `[C#]` citations, methodology, limitations, 1200×630 Open Graph cards, and the **LinkedIn Share Kit**. |
-| `/items/:id` | Item & Editorial Briefing | Individual curated source view paired with structured **Editorial Briefings** and LinkedIn sharing controls. |
+| `/reports` | Research Reports | Grounded weekly analytical briefs with clickable `[C#]` citations, methodology, limitations, 1200×630 Open Graph cards, and the **Universal Share Kit**. |
+| `/items/:id` | Item & Editorial Briefing | Individual curated source view paired with structured **Editorial Briefings** and cross-platform sharing controls. |
 | `/developers` *(under `/more → Tools`)* | Data API & Developer Portal | Documentation and access overview for JSON endpoints (`/api/data/v1/*`) with RPM sliding windows and fair-use monthly UTC quotas. |
 
 ---
@@ -97,7 +97,7 @@ All public intelligence surfaces are open without signing in:
 - **Quick corrections & support:** Report bugs via [`/feedback`](https://career.artanovskaya.com/feedback), follow updates on [LinkedIn](https://www.linkedin.com/in/artanovskaya/), or contact [support.artanovskaya.com](https://support.artanovskaya.com/).
 
 ::: tip Next steps
-- Understand why legacy job search fails in the AI era in [LabourLens + LinkedIn](/guide/linkedin-career-pivot).
+- Read the full open-standard architecture in [OLMSP Open Protocol](/guide/olmsp-standard).
 - Walk through all core views in [Getting Started in 5 Minutes](/guide/getting-started).
 - Read the [Community Constitution & Governance](/guide/governance) and [Public Roadmap](/guide/roadmap).
 :::

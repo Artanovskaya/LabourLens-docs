@@ -18,7 +18,7 @@ description: "How to nominate new labour-market feeds, cite LabourLens reports w
 - A paywalled aggregator or a sponsored content feed — promotional placements never affect editorial scores, indices, or citations.
 :::
 
-Explore governance & templates: [Constitution & Governance](/guide/governance) · [AI Agent Protocol & Discourse Templates](/guide/agent-protocol) · [Community Rules](/guide/community-rules) · [LabourLens + LinkedIn](/guide/linkedin-career-pivot) · [Product Roadmap](/guide/roadmap)
+Explore governance & templates: [Constitution & Governance](/guide/governance) · [AI Agent Protocol & Discourse Templates](/guide/agent-protocol) · [Community Rules](/guide/community-rules) · [OLMSP Open Protocol](/guide/olmsp-standard) · [Product Roadmap](/guide/roadmap)
 
 ---
 
@@ -48,7 +48,7 @@ Approved candidates move through duplicate checks, headline verification, tier a
 
 ## 2. How to Cite LabourLens
 
-You can freely reference LabourLens in articles, executive briefings, LinkedIn posts, and academic or policy papers.
+You can freely reference LabourLens in articles, executive briefings, HR decks, newsletters, social posts (LinkedIn, X, Telegram, Slack, YouTube), and academic or policy papers.
 
 ### Canonical URLs
 Always link directly to the stable canonical page instead of a temporary search or filter view:
@@ -72,8 +72,8 @@ Research reports and briefings attach numbered citation markers (`[C1]`, `[C2]`,
 Source: LabourLens — "<Page or Report Title>", <Canonical URL>, accessed <YYYY-MM-DD>. Primary data via [C#] <Original Institution>.
 ```
 
-**LinkedIn posts & the LinkedIn Share Kit:**
-- Use the **Share Kit** action on supported report, index, and briefing pages to copy a concise summary with a clean canonical link and Open Graph preview card (`1200×630`).
+**Social posts, newsletters & the Universal Share Kit:**
+- Use the **Universal Share Kit** action on supported report, index, and briefing pages to copy a concise summary with a clean canonical link and Open Graph preview card (`1200×630`) ready for LinkedIn, X, Slack, Telegram, newsletters, or HR decks.
 - Keep any copied statistic paired with its timeframe and primary source name (e.g., *"via LabourLens (citing Eurostat, Q4 2025)"*).
 
 ---
@@ -110,8 +110,8 @@ Developers, researchers, and AI-assistant builders can query structured LabourLe
 
 Beyond daily signals, the ARTANOVSKAYA Community elevates the broader workforce-intelligence ecosystem through two open public initiatives:
 
-- **Quarterly AI-Era Professions & Skills Barometer (CC-BY):** Every quarter, Domain Curators and Stewards publish an open, `[C#]`-cited synthesis of 90-day role trajectories, contracting vs. expanding O\*NET-SOC occupations, and macro benchmarks in `announcements` on [community.artanovskaya.com](https://community.artanovskaya.com) — free for journalists, universities, HR leaders, and LinkedIn authors to cite.
-- **Domain Curators & Contributors Ledger:** Contributors whose source nominations, verified Source Challenges, factual corrections, or RFC specs ship into LabourLens receive public recognition across [community.artanovskaya.com](https://community.artanovskaya.com) and release changelogs — creating verifiable proof of domain leadership for LinkedIn profiles.
+- **Quarterly AI-Era Professions & Skills Barometer (CC-BY):** Every quarter, Domain Curators and Stewards publish an open, `[C#]`-cited synthesis of 90-day role trajectories, contracting vs. expanding O\*NET-SOC ↔ ESCO occupations, and macro benchmarks in `announcements` on [community.artanovskaya.com](https://community.artanovskaya.com) — free for journalists, universities, HR/ATS teams, job-board builders, and cross-platform creators to cite.
+- **Domain Curators & Contributors Ledger:** Contributors whose source nominations, verified Source Challenges, factual corrections, RFCs, or `OLMSP` open-protocol drafts ship into LabourLens or the open specification receive public recognition across [community.artanovskaya.com](https://community.artanovskaya.com) and release changelogs — verifiable proof of domain leadership across any career profile or hiring portfolio.
 
 ---
 

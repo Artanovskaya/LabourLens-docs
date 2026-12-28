@@ -129,3 +129,7 @@ curl -i \
 ```
 
 Нужен аутентифицированный доступ с квотами к нормализованным сигналам, индексам и странам? Смотрите [Справочник Data API](/ru/developers/data-api).
+
+::: info Дорожная карта совместимости (`OLMSP-3`)
+Эти публичные RSS-, Markdown- и OpenAPI JSON-ленты служат базой синдикации для запланированных профилей обмена [`OLMSP`](/ru/guide/olmsp-standard) (*Open Labour Market Signals Protocol*) v0.1 (`OLMSP-3`), совместимых со стандартами `Schema.org JobPosting`, `JEDx`, `HR Open Standards TCP` и `OTP/OJP` (*Open Talent / Job Protocol*).
+:::

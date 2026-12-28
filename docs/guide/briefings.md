@@ -1,10 +1,10 @@
 ---
-description: "How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and LinkedIn-ready summaries."
+description: "How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and share-ready summaries."
 ---
 
 # Editorial Briefings & Workforce Trend Cloud
 
-Reading raw headlines is slow; copying facts into executive notes or LinkedIn posts takes even longer. LabourLens solves both problems with two complementary intelligence layers: **Sidecar Editorial Briefings** on every article page (`/items/:id`) and the zero-LLM **Workforce Trend Cloud** on `/hot`.
+Reading raw headlines is slow; copying facts into executive notes, newsletters, or social posts takes even longer. LabourLens solves both problems with two complementary intelligence layers: **Sidecar Editorial Briefings** on every article page (`/items/:id`) and the zero-LLM **Workforce Trend Cloud** on `/hot`.
 
 ---
 
@@ -26,7 +26,7 @@ Editorial Briefings are designed to stay trustworthy under any operating mode:
 
 - **Deterministic baseline:** Every briefing starts from structured, verified article metadata (title, summary, tags, source, timestamp) so the briefing works reliably even with LLM calls disabled.
 - **Optional grounded LLM synthesis:** When LLM enrichment is enabled, generated prose is checked for factual grounding and citation integrity so claims remain tied to the underlying article.
-- **`LinkedInShareKit`:** One-click copy formats the brief into a clean, canonical LinkedIn-ready post with a direct link back to the LabourLens item page.
+- **`Universal Share Kit`:** One-click copy formats the brief into a clean, canonical share-ready summary for newsletters, Slack, X, Telegram, LinkedIn, or HR decks with a direct link back to the LabourLens item page.
 
 ::: info Connected Intelligence via Related Dossiers
 Item pages also surface **Related Dossiers** internal links connecting each story straight to matching Country, Industry, Company, and Profession dossiers—turning one headline into a full research path.

@@ -129,3 +129,7 @@ curl -i \
 ```
 
 Need quota-metered programmatic access to normalized signals, indices, and country counts? See the [Data API Reference](/developers/data-api).
+
+::: info Interoperability Roadmap (`OLMSP-3`)
+These public RSS, Markdown, and OpenAPI JSON feeds form the syndication foundation for the planned [`OLMSP`](/guide/olmsp-standard) (*Open Labour Market Signals Protocol*) v0.1 interchange profiles (`OLMSP-3`), designed to sit cleanly alongside `Schema.org JobPosting`, `JEDx`, `HR Open Standards TCP`, and `OTP/OJP` (*Open Talent / Job Protocol*).
+:::

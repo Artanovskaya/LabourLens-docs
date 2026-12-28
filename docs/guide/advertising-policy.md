@@ -33,11 +33,12 @@ LabourLens keeps editorial intelligence strictly separated from promotional offe
 - Artanovskaya courses, discounts, and promotions
 - Career clubs and professional communities
 - Vetted HR and career diagnostics
-- Industry events, webinars, and partner tools relevant to the LinkedIn workforce audience
+- Industry events, webinars, and partner tools relevant to the global workforce, career, HR, and research audience
 
 ### Prohibited Categories
 LabourLens does **not** accept promotional placements for:
 - Unverified "guaranteed job", pyramid, MLM, or get-rich-quick schemes
+- Mass AI auto-apply spam tools, resume-stuffing bots, or ATS-bypass manipulation schemes
 - Gambling, betting, high-risk speculative crypto/token promotions, or unlicensed financial services
 - Adult content, weapons, illegal goods, or deceptive/clickbait software downloads
 - Political campaign advertising, discriminatory recruiting offers, or misleading health claims

@@ -11,7 +11,7 @@ export const EN_SECTIONS = [
     items: [
       { text: "What Is LabourLens?", link: "/guide/overview" },
       { text: "Start in 5 Minutes", link: "/guide/getting-started" },
-      { text: "LabourLens + LinkedIn (AI Era)", link: "/guide/linkedin-career-pivot" },
+      { text: "OLMSP Open Protocol", link: "/guide/olmsp-standard" },
       { text: "Why Choose LabourLens?", link: "/guide/why-labourlens" },
       { text: "Who It Helps (Playbooks)", link: "/guide/use-cases" },
     ],
@@ -60,7 +60,7 @@ export const RU_SECTIONS = [
     items: [
       { text: "Что такое LabourLens?", link: "/ru/guide/overview" },
       { text: "Старт за 5 минут", link: "/ru/guide/getting-started" },
-      { text: "LabourLens + LinkedIn (Эра ИИ)", link: "/ru/guide/linkedin-career-pivot" },
+      { text: "Открытый протокол OLMSP", link: "/ru/guide/olmsp-standard" },
       { text: "Почему выбирают LabourLens", link: "/ru/guide/why-labourlens" },
       { text: "Кому и как помогает", link: "/ru/guide/use-cases" },
     ],

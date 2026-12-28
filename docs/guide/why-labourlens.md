@@ -10,17 +10,17 @@ Below is an honest comparison of where LabourLens shines — and where another t
 
 ---
 
-## LabourLens vs LinkedIn & Job Boards Alone
+## LabourLens (`OLMSP`) vs Job Boards, Social Recruiting & ATS Alone
 
-LinkedIn and job boards help you discover open postings and connect with hiring teams. **Used alone, however, they optimize your past** — matching you by legacy titles and old resume keywords even when your former niche is shrinking under AI agents. LabourLens ([career.artanovskaya.com](https://career.artanovskaya.com/)) is the essential forward-looking companion that tells you *where demand is actually heading* first (see [LabourLens + LinkedIn](/guide/linkedin-career-pivot)).
+Job boards (`Indeed`, `LinkedIn`, `Glassdoor`, `StepStone`, `Seek`, `Naukri`, `Bayt`, national PES) and employer ATS portals (`Workday`, `Greenhouse`, `Lever`, `Ashby`) help you discover listings and submit applications. **Used alone, however, they optimize your past** — matching legacy job titles and keyword resumes amidst ghost jobs and AI auto-apply floods. **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)), Reference Implementation #1 of **[OLMSP](/guide/olmsp-standard)**, is the neutral signals layer showing *where real demand is heading* first.
 
-| Dimension | LinkedIn / Job Boards Alone | LabourLens |
+| Dimension | Job Boards, Social Recruiting & ATS Alone | LabourLens (built on `OLMSP`) |
 | --- | --- | --- |
-| **Primary job** | Match your past resume to today's open listings | Show macro trajectory across professions, sectors, AI-skills shifts, layoffs, RTO, and policy |
-| **Forward signal** | Rearview-mirror recommendations tied to legacy job titles | Early directional signals across 14 jurisdictions, 8 sectors, and 24 O\*NET-SOC roles before openings freeze |
-| **Noise & duplicates** | Reposted roles, ghost jobs, promoted listings | Deduplicated public reporting graded against a 100-point rubric |
+| **Primary job** | Match past resumes to today's open listings | Show macro trajectory across professions, sectors, AI-skills shifts, layoffs, RTO, and policy |
+| **Forward signal** | Past-title matching across individual portals | Early directional signals across 14 jurisdictions, 8 sectors, and 24 O\*NET-SOC roles before openings freeze |
+| **Noise & ghost jobs** | Reposted ads, stale listings, AI-generated spam floods | Deduplicated public reporting graded via a 100-point rubric (`OLMSP-1` freshness verification planned) |
 | **Employer context** | Self-reported company pages and reviews | Deterministic **Company Tracker** comparing Hiring, Layoffs, RTO, and Skills signals |
-| **How to use together** | Execute applications, networking, and public visibility | Check LabourLens **first** to pick growing roles/employers, reskill via [ARTANOVSKAYA](https://www.artanovskaya.com/), then execute on LinkedIn |
+| **How to use together** | Submit applications, run networking, and manage hiring pipelines | Check LabourLens **first** to pick growing roles/employers, retrain mindset via [ARTANOVSKAYA](https://www.artanovskaya.com/), then execute across direct ATS & major boards |
 
 ---
 
@@ -72,10 +72,10 @@ Official agencies are the **gold standard** for authoritative, survey-based labo
 
 ## The Bottom Line
 
-Use **LabourLens** first as your free, community-governed compass to see which roles and industries are contracting, transforming, or rising; pair it with [ARTANOVSKAYA](https://www.artanovskaya.com/) to reskill, build your personal brand, or launch a venture; and then use **LinkedIn** to execute where demand is real, **official bureaus** to confirm long-run totals, and **generic AI** connected via MCP to accelerate your thinking.
+Use **LabourLens** first as your free, community-governed compass built on **`OLMSP`** to see which roles and industries are contracting, transforming, or rising; pair it with [ARTANOVSKAYA](https://www.artanovskaya.com/) to retrain mindset, reskill, build your personal brand, or launch a venture; and then execute across **direct ATS portals and major job boards** where demand is real, **official bureaus** to confirm long-run totals, and **generic AI** connected via MCP to accelerate your thinking.
 
 ::: tip Ready to try it?
 - Open the live compass at [career.artanovskaya.com](https://career.artanovskaya.com/).
-- Read the complete AI-era workflow in [LabourLens + LinkedIn](/guide/linkedin-career-pivot).
+- Explore the neutral open standard in [OLMSP Open Protocol](/guide/olmsp-standard).
 - Join governance, source audits, and peer alliances at [community.artanovskaya.com](https://community.artanovskaya.com).
 :::

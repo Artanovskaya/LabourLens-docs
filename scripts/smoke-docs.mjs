@@ -76,6 +76,9 @@ try {
     if (/\/admin\b|\/operators\b|\/editorial\/|Portainer|ASUSTOR|ADMIN_PASSWORD|192\.168\.|127\.0\.0\.1|_bmad-output|\blavatti\/|SidebarPromoSlots\.tsx|\btest-server\b|\.docx\b/i.test(body)) {
       failures.push(`${p}: leaked internal/admin token in served output`);
     }
+    if (/linkedin-career-pivot|\bLI-[1-4]\b|echelon-c-linkedin|career_linkedin_mcp_agent|creators-api-mcp|LinkedIn\s*Share\s*Kit/i.test(body)) {
+      failures.push(`${p}: Anti-Narrowing Guard failed — legacy LinkedIn-only ID/slug found in served output`);
+    }
     if (p === "/agent-manifest.json") {
       try {
         const parsed = JSON.parse(body);
@@ -91,6 +94,9 @@ try {
         }
         if (parsed?.design_system?.preset_id !== "labour-docs") {
           failures.push(`${p}: missing design_system block`);
+        }
+        if (parsed?.open_standard_spec?.acronym !== "OLMSP") {
+          failures.push(`${p}: open_standard_spec.acronym must be 'OLMSP'`);
         }
       } catch (err) {
         failures.push(`${p}: invalid JSON (${err.message})`);

@@ -84,6 +84,26 @@ for (const file of scanFiles) {
   }
 }
 
+// 2b. Anti-Narrowing Guard: ensure legacy single-platform LinkedIn IDs/slugs never reappear
+const antiNarrowingPatterns = [
+  { label: "linkedin-career-pivot (use olmsp-standard)", regex: /linkedin-career-pivot/i },
+  { label: "LI-1..LI-4 (use STD-1..STD-4)", regex: /\bLI-[1-4]\b/ },
+  { label: "echelon-c-linkedin (use echelon-c-standard)", regex: /echelon-c-linkedin/i },
+  { label: "career_linkedin_mcp_agent (use career_hiring_standard_mcp_agent)", regex: /career_linkedin_mcp_agent/i },
+  { label: "creators-api-mcp (use standard-api-mcp)", regex: /creators-api-mcp/i },
+  { label: "LinkedInShareKit / LinkedIn Share Kit (use Universal Share Kit)", regex: /LinkedIn\s*Share\s*Kit/i },
+];
+
+for (const file of scanFiles) {
+  const rel = path.relative(root, file);
+  const txt = fs.readFileSync(file, "utf8");
+  for (const { label, regex } of antiNarrowingPatterns) {
+    if (regex.test(txt)) {
+      errors.push(`${rel}: Anti-Narrowing Guard failed — found legacy '${label}'`);
+    }
+  }
+}
+
 // 3. Guard against contradictory/stale export endpoint paths
 const exportDriftPatterns = [
   { label: "/og/reports/ (use /og/research/{slug}.png)", regex: /\/og\/reports\// },
@@ -236,6 +256,9 @@ if (!fs.existsSync(path.join(root, "docs/public/agent-manifest.json")) || readTe
     const weightSum = (parsed?.idea_scoring_weights_v1?.criteria || []).reduce((acc, c) => acc + (c?.weight || 0), 0);
     if (weightSum !== 100) {
       errors.push(`docs/public/agent-manifest.json: idea_scoring_weights_v1 criteria weights must sum to 100 (got ${weightSum})`);
+    }
+    if (parsed?.open_standard_spec?.acronym !== "OLMSP") {
+      errors.push(`docs/public/agent-manifest.json: open_standard_spec.acronym must be 'OLMSP' (got '${parsed?.open_standard_spec?.acronym}')`);
     }
   } catch (err) {
     errors.push(`docs/public/agent-manifest.json: invalid JSON (${err.message})`);

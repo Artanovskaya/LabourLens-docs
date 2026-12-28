@@ -125,6 +125,14 @@ Try these prompts once the server is connected:
   > *"Run `labourlens_get_hot_topics` to find the #1 trending story, then call `labourlens_get_story` with its `public_id` to trace the timeline and cite the original sources."*
 - **Grounded research roundup:**
   > *"Fetch the 5 latest reports with `labourlens_get_research_reports` and extract the key findings with links to the underlying reports."*
+- **Candidate pre-apply verification (`OLMSP` / `STD-1`):**
+  > *"Before I tailor my resume for a role found on Indeed, LinkedIn, Glassdoor, or a direct ATS portal, call `labourlens_get_company_tracker` (`days=30`) and `labourlens_search` for the employer to check hiring vs. layoff vs. RTO signals and primary-source links."*
+- **HR / ATS external benchmark:**
+  > *"Call `labourlens_get_labor_indices`, `labourlens_get_country_brief`, and `labourlens_get_industry_brief` to benchmark our open reqs against global hiring momentum, layoff pressure, and competing skills signals."*
+
+::: info Planned `OLMSP-3` Open-Protocol MCP Extensions
+As the [OLMSP Open Protocol](/guide/olmsp-standard) matures (`OLMSP-3`), planned read-only tools will expose interoperable `Job Entity`, `Skills Crosswalk` (`O*NET-SOC 2019 ↔ ESCO`), and `Verification Signal` schemas alongside the 13 live tools above.
+:::
 
 ---
 

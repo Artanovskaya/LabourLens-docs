@@ -6,21 +6,21 @@
 
 Public documentation portal and Docs-First Single Source of Truth for **LabourLens by Artanovskaya** (`https://labourlens.pages.dev/`), built with [VitePress](https://vitepress.dev/).
 
-LabourLens (`https://career.artanovskaya.com/`) is a free, community-governed AI-era career, profession, and industry navigator created by Daria Artanovskaya and steered by the global **ARTANOVSKAYA Community** (`https://community.artanovskaya.com`).
+LabourLens (`https://career.artanovskaya.com/`) is **Reference Implementation #1** of **`OLMSP` (*Open Labour Market Signals Protocol*)** — a neutral open two-sided standard for candidates, HR/ATS teams, and autonomous AI agents. Created by Daria Artanovskaya and steered by the global **ARTANOVSKAYA Community** (`https://community.artanovskaya.com`).
 
-This repository contains **only public, community-facing documentation** for professionals, job seekers, researchers, contributors, and API/MCP consumers.
+This repository contains **only public, community-facing documentation** for professionals, HR/ATS leaders, researchers, contributors, and API/MCP consumers.
 
 ## Official Ecosystem
 
-- **LabourLens Platform**: [https://career.artanovskaya.com/](https://career.artanovskaya.com/)
-- **ARTANOVSKAYA (Education, Coaching & Reinvention)**: [https://www.artanovskaya.com/](https://www.artanovskaya.com/)
+- **LabourLens Platform (OLMSP Reference Implementation #1)**: [https://career.artanovskaya.com/](https://career.artanovskaya.com/)
+- **ARTANOVSKAYA (Education, Coaching & Mindset Reinvention)**: [https://www.artanovskaya.com/](https://www.artanovskaya.com/)
 - **ARTANOVSKAYA Community (Governance & Proposals)**: [https://community.artanovskaya.com](https://community.artanovskaya.com)
 - **Official LinkedIn Hub**: [https://www.linkedin.com/in/artanovskaya/](https://www.linkedin.com/in/artanovskaya/)
 - **Support Portal**: [https://support.artanovskaya.com/](https://support.artanovskaya.com/)
 
 ## Audience & Sections
 
-- **User Guide & Methodology** (`/guide/`) — Overview, Why LabourLens, LinkedIn & AI-Era Career Pivot Guide, Use Cases, Market Indices, Country/Industry/Company/Profession Intelligence, Editorial Briefings, Research Reports, and Product Roadmap.
+- **User Guide & Methodology** (`/guide/`) — Overview, Start in 5 Minutes, **OLMSP Open Protocol** (`/guide/olmsp-standard`), Why LabourLens, Use Cases, Market Indices, Country/Industry/Company/Profession Intelligence, Editorial Briefings, Research Reports, and Product Roadmap.
 - **Community, Governance & AI-Agent Protocol** (`/guide/governance`, `/guide/agent-protocol`, `/guide/community-rules`, `/guide/community`, `/guide/source-rubric`, `/guide/advertising-policy`) — Community Constitution, machine-executable AI Agent Protocol & Discourse MCP Provisioning Blueprint, Code of Conduct, RFC & Voting process, Source Rubric, and editorial independence.
 - **API & MCP Consumers** (`/developers/`) — Public MCP Guide (`/api/mcp`), Public Data API Reference (`/api/data/v1/*`), and Open Exports (Markdown, RSS, JSON, OG PNG).
 - **Russian Documentation** (`/ru/`) — Localized parity for every core public section.

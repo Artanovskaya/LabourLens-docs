@@ -1,26 +1,26 @@
 ---
-description: "LabourLens documentation: free AI-era career, profession, and industry navigator governed by the ARTANOVSKAYA Community with live indices, 14 markets, MCP, and API."
+description: "LabourLens documentation: Reference Implementation #1 of the OLMSP open two-sided standard for people, HR/ATS, and AI agents — governed by ARTANOVSKAYA Community."
 layout: home
 
 hero:
   name: LabourLens Docs
-  text: Navigate Professions & Industries in the AI-Agent Era
-  tagline: "Stop searching for jobs in the rearview mirror. See which roles and sectors are contracting, transforming, or expanding — free, evidence-backed, and community-governed by ARTANOVSKAYA."
+  text: Open Labour Market Signals Protocol & Navigator
+  tagline: "Built on OLMSP (Open Labour Market Signals Protocol) — the neutral two-sided standard for people, HR/ATS, and AI agents beyond broken keyword search and ghost jobs."
   actions:
     - theme: brand
       text: Open LabourLens App
       link: https://career.artanovskaya.com/
     - theme: alt
-      text: Why LinkedIn Alone Fails
-      link: /guide/linkedin-career-pivot
+      text: Explore OLMSP Standard
+      link: /guide/olmsp-standard
     - theme: alt
       text: Join Community
       link: https://community.artanovskaya.com
 
 features:
-  - title: Stop Applying in the Rearview Mirror
-    details: "LinkedIn matches your past resume and legacy titles. LabourLens shows where roles and industries are contracting under AI agents, transforming, or rising next."
-    link: /guide/linkedin-career-pivot
+  - title: Neutral Open Standard (OLMSP)
+    details: "LabourLens is Reference Implementation #1 of OLMSP — separating verifiable market signals, hiring integrity, and task-skill graphs from any single job board or vendor."
+    link: /guide/olmsp-standard
   - title: Community-Governed Public Good
     details: "Steered by the global ARTANOVSKAYA Community: nominate or challenge sources, vote on roadmap priorities, and shape the Single Source of Truth first."
     link: /guide/governance
@@ -32,15 +32,15 @@ features:
     link: /developers/mcp-guide
 ---
 
-## Why LabourLens Exists in the Era of AI Agents
+## Why a New Open Standard Exists
 
-Traditional job boards and social networks optimize around **where you worked yesterday**. When an industry or function is rapidly compressed by AI agents, sending out hundreds of legacy resumes produces silence.
+The global hiring system broke across **every layer** — job boards (`Indeed`, `LinkedIn`, `Glassdoor`, `StepStone`, `Seek`, `Naukri`, `Bayt`), ATS screens (`Workday`, `Greenhouse`, `Lever`, `Ashby`), AI auto-apply spam, and ghost jobs. Updating yesterday's resume no longer solves a structural market shift.
 
-**LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) — created by **Daria Artanovskaya** and governed by the **ARTANOVSKAYA Community** — is your free, evidence-backed **compass** before you apply, reskill, hire, or build:
+Our architecture separates three distinct layers:
 
-1. **Navigate ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Check which industries, roles, skills, and employers are contracting, transforming, or expanding using verifiable `[C#]` primary sources and official macro anchors (`BLS`, `Eurostat`).
-2. **Transform & Build ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Turn market intelligence into action — reset career mindset, reskill into growing fields, modernize your resume, build an independent project or business, and grow a lasting personal brand in social media.
-3. **Execute & Ally ([LinkedIn](https://www.linkedin.com/in/artanovskaya/) · [Community](https://community.artanovskaya.com)):** Enter growing niches with proof, form peer alliances, regulate LabourLens sources, and vote on what the platform builds next.
+1. **Standard — `OLMSP` ([Explore OLMSP](/guide/olmsp-standard)):** Neutral **Open Labour Market Signals Protocol** uniting macro reality (`BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `WARN`), hiring-trust verification, `O*NET-SOC ↔ ESCO` task-skill crosswalks, and AI-agent contracts.
+2. **Product — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Reference Implementation #1 — a free, evidence-backed intelligence platform governed by the **ARTANOVSKAYA Community** with verifiable `[C#]` primary sources.
+3. **Mindset & Education — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently — shifting from legacy job applications to resilient skills, independent ventures, and strategic alliances ([Community](https://community.artanovskaya.com)).
 
 ---
 
@@ -50,11 +50,11 @@ Jump directly to the guides, playbooks, governance standards, and developer docs
 
 | Role | Where to Start | Deep Dives & References |
 | --- | --- | --- |
-| **Professionals Navigating Career Pivots (Junior to Executive)** | [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot) · [Start in 5 Minutes](/guide/getting-started) | [Profession Intelligence](/guide/professions) · [Industry Intelligence](/guide/industries) · [Company Tracker](/guide/companies) |
-| **HR Leaders & Recruiters** | [Role Playbooks & Use Cases](/guide/use-cases) · [Company Tracker](/guide/companies) | [Market Indices](/guide/indices) · [Country Intelligence](/guide/countries) · [Editorial Briefings](/guide/briefings) |
+| **Professionals Navigating Shifts (Junior to Executive)** | [OLMSP Open Protocol](/guide/olmsp-standard) · [Start in 5 Minutes](/guide/getting-started) | [Profession Intelligence](/guide/professions) · [Industry Intelligence](/guide/industries) · [Company Tracker](/guide/companies) |
+| **HR Leaders, Employers & ATS Teams** | [OLMSP Open Protocol](/guide/olmsp-standard) · [Role Playbooks](/guide/use-cases) | [Company Tracker](/guide/companies) · [Market Indices](/guide/indices) · [Country Intelligence](/guide/countries) |
 | **Founders & Builders** | [What Is LabourLens?](/guide/overview) · [Why Choose LabourLens?](/guide/why-labourlens) | [Industry Intelligence](/guide/industries) · [Market Indices](/guide/indices) · [Research Reports](/guide/research-reports) |
-| **Researchers & Analysts** | [How Our Data Works](/guide/how-data-works) · [Why Choose LabourLens?](/guide/why-labourlens) | [Market Indices](/guide/indices) · [Research Reports](/guide/research-reports) · [Glossary & FAQ](/guide/glossary) |
-| **LinkedIn Creators & Media Authors** | [LabourLens + LinkedIn](/guide/linkedin-career-pivot) · [Research Reports](/guide/research-reports) | [Editorial Briefings](/guide/briefings) · [How to Contribute & Cite](/guide/community) |
+| **Researchers & Analysts** | [How Our Data Works](/guide/how-data-works) · [Core Engine & Connectors](/guide/ingestion-architecture) | [Market Indices](/guide/indices) · [Research Reports](/guide/research-reports) · [Glossary & FAQ](/guide/glossary) |
+| **Cross-Platform Creators, Educators & Media** | [Research Reports](/guide/research-reports) · [Editorial Briefings](/guide/briefings) | [OLMSP Open Protocol](/guide/olmsp-standard) · [How to Contribute & Cite](/guide/community) |
 | **Community Contributors & Curators** | [Constitution & Governance](/guide/governance) · [Community Rules](/guide/community-rules) | [Source Intake Rubric](/guide/source-rubric) · [Public Roadmap](/guide/roadmap) · [Independence Policy](/guide/advertising-policy) |
 | **Autonomous AI Agents & Builders** | [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) · [Public MCP Guide](/developers/mcp-guide) | [`agent-manifest.json`](https://labourlens.pages.dev/agent-manifest.json) · [`llms.txt`](https://labourlens.pages.dev/llms.txt) · [Data API](/developers/data-api) · [Exports](/developers/exports) |
 
@@ -62,8 +62,8 @@ Jump directly to the guides, playbooks, governance standards, and developer docs
 
 ## Official ARTANOVSKAYA & LabourLens Ecosystem
 
-- **LabourLens Live Platform:** [career.artanovskaya.com](https://career.artanovskaya.com/)
-- **ARTANOVSKAYA Education, Coaching & Personal Brand:** [www.artanovskaya.com](https://www.artanovskaya.com/)
+- **LabourLens Live Platform (OLMSP Reference Impl #1):** [career.artanovskaya.com](https://career.artanovskaya.com/)
+- **ARTANOVSKAYA Education, Coaching & Mindset Reinvention:** [www.artanovskaya.com](https://www.artanovskaya.com/)
 - **ARTANOVSKAYA Community (Governance, Alliances & Voting):** [community.artanovskaya.com](https://community.artanovskaya.com)
 - **Official LinkedIn Hub:** [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/)
 - **Official Support Portal:** [support.artanovskaya.com](https://support.artanovskaya.com/)

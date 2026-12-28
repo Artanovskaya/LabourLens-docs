@@ -1,5 +1,5 @@
 ---
-description: "Step-by-step LabourLens playbooks for job seekers, HR leaders, founders, labour-market researchers, and LinkedIn authors using live signals and citations."
+description: "Step-by-step LabourLens playbooks for professionals, HR/ATS teams, founders, researchers, and cross-platform creators using OLMSP signals and citations."
 ---
 
 # Who LabourLens Helps: Practical Playbooks
@@ -22,7 +22,7 @@ LabourLens is **not** a job board, resume database, or black-box forecasting too
    - Scan the **Workforce Trend Cloud** on `/hot` to see which skill clusters are drawing multi-source coverage right now.
    - Check **AI & Skills Shift** (`ai-skills-shift`), **Hiring Momentum** (`hiring-momentum`), and **Layoff Pressure** (`layoff-pressure`) on `/indices` alongside `delta_7d` and `sample_size`.
 3. **Compare markets & screen employers (`/countries`, `/companies`):** Filter across **14 jurisdictions** and verify an employer's **Net Momentum** before investing weeks in interviews or relocation.
-4. **Act continuously — never wait for a layoff:** Turn insights into reskilling, modern positioning, independent projects, and a durable social-media presence via [ARTANOVSKAYA](https://www.artanovskaya.com/), form peer alliances in [community.artanovskaya.com](https://community.artanovskaya.com), and execute on [LinkedIn](https://www.linkedin.com/in/artanovskaya/) (see [LabourLens + LinkedIn](/guide/linkedin-career-pivot)).
+4. **Act continuously — retrain mindset, don't wait for a layoff:** Turn insights into reskilling, modern positioning, independent projects, and ventures via [ARTANOVSKAYA](https://www.artanovskaya.com/), form peer alliances in [community.artanovskaya.com](https://community.artanovskaya.com), and execute selectively across direct ATS career sites and global job boards (`Indeed`, `LinkedIn`, `Glassdoor`, `StepStone`, `Seek`, `Naukri`, `Bayt`, national PES — see [OLMSP Open Protocol](/guide/olmsp-standard)).
 
 ### Practical Output
 A grounded career compass: **which legacy niches to avoid**, **2–3 rising skill themes or adjacent roles to pivot into**, **vetted target employers**, and a continuous personal-brand habit.
@@ -37,7 +37,7 @@ A grounded career compass: **which legacy niches to avoid**, **2–3 rising skil
 1. **Open Market Indices (`/indices`):** Note the current reading, `delta_7d`, and `sample_size` for **Hiring Momentum**, **Layoff Pressure**, and **Remote & RTO Friction**. Compare fast-moving media signals against the official **BLS JOLTS** and **Eurostat Vacancy Rate** anchors.
 2. **Track RTO & policy friction (`remote-rto-friction`):** Watch shifts in return-to-office mandates, badge-tracking news, and hybrid-work negotiations to anticipate candidate objections and retention risks.
 3. **Scan competitor hiring vs. layoff radar (`/companies`):** Identify companies expanding headcount or announcing restructurings in your talent pool. Always check `totalSignals` alongside Net Momentum so thin coverage is never over-interpreted.
-4. **Review country briefings (`/countries`):** Before opening requisitions in a new market, check the relevant country page for local labour-policy updates, wage news, and macro context.
+4. **Review country briefings & publish honest skills-first roles (`/countries`):** Before opening requisitions in a new market, check local labour-policy updates, wage news, and macro context — then frame postings around verifiable **tasks & transferable skills** (never stale ghost ads).
 
 ### Practical Output
 A 3-bullet external market update for hiring managers: *macro demand temperature*, *RTO/policy pressure*, and *notable competitor talent moves*—each backed by a canonical link.
@@ -77,14 +77,14 @@ Auditable datasets and cited research notes where every figure traces cleanly ba
 
 ---
 
-## 5. LinkedIn Creators, Journalists & Media Authors
+## 5. Media Authors, Educators & Cross-Platform Creators
 
-**Goal:** Publish sharp, credible workforce commentary in minutes—with crisp visual previews and bulletproof source attribution.
+**Goal:** Publish sharp, credible workforce commentary in minutes across newsletters, LinkedIn, X, Telegram, blogs, and university briefs — with crisp visual previews and bulletproof source attribution.
 
 ### Share-Ready Publishing Workflow
 1. **Start from a verified page:** Pick a timely briefing on `/reports/:slug`, a breaking signal on `/items/:id`, or a role trend on `/professions/:slug`.
-2. **Use the LinkedIn Share Kit:** Click the built-in **Share Kit** action on `/reports/:slug`, `/items/:id`, or `/professions/:slug` to copy a concise, ready-to-edit summary paired with the page's clean canonical URL.
-3. **Embed `1200×630` Open Graph PNG cards:** Share links or attach the dynamically rendered `1200×630` preview cards (`/og/research/{slug}.png` and `/og/indices/*`) for crisp social framing in LinkedIn feeds, newsletters, and Slack channels.
+2. **Use the Universal Share Kit:** Click the built-in **Share Kit** action on `/reports/:slug`, `/items/:id`, or `/professions/:slug` to copy a concise, ready-to-edit summary paired with the page's clean canonical URL.
+3. **Embed `1200×630` Open Graph PNG cards:** Share links or attach the dynamically rendered `1200×630` preview cards (`/og/research/{slug}.png` and `/og/indices/*`) for crisp framing across social feeds, newsletters, blogs, and Slack channels.
 4. **Follow attribution rules:** Follow the [Community & Contributing](/guide/community) attribution format—keep every statistic paired with its timeframe, canonical LabourLens URL, and primary institutional source name (e.g., *"via LabourLens (citing Eurostat, Q4 2025)"*).
 
 ### Practical Output

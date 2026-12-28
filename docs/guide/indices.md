@@ -49,12 +49,12 @@ These anchors are displayed side-by-side so readers can compare fast-moving news
 
 ## Shareable Open Graph Cards
 
-Every index supports dynamically rendered **`1200×630` PNG Open Graph cards** designed for crisp social and LinkedIn previews:
+Every index supports dynamically rendered **`1200×630` PNG Open Graph cards** designed for crisp previews across newsletters, Slack, X, Telegram, LinkedIn, and HR decks:
 
 - **Overview card:** `/og/indices.png`
 - **Per-index card:** `/og/indices/:slug.png` (e.g., `/og/indices/hiring-momentum.png`)
 
-When you share an index link in LinkedIn, Slack, or newsletters, the preview reflects the live index identity and framing automatically.
+When you share an index link in Slack, newsletters, X, Telegram, LinkedIn, or internal briefings, the preview reflects the live index identity and framing automatically.
 
 ---
 

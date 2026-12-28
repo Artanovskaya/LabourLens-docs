@@ -83,6 +83,13 @@ Candidates that pass **Community Review** undergo editorial verification before 
 
 See [Core Engine & Universal Data Connectors](/guide/ingestion-architecture) for the full 12-live / 78-target connector map and phased waves (`CON-1`..`CON-4`).
 
+### Additional Quality Gate for Job Boards & ATS Sources (`OLMSP-1` / `OLMSP-3`)
+When nominating or auditing a **Job / ATS** feed (e.g., global boards like Indeed, LinkedIn, Glassdoor, StepStone, Seek, Naukri, Bayt, ATS platforms like Workday, Greenhouse, Lever, Ashby, or national PES portals), reviewers apply four extra signal-integrity checks aligned with the open [OLMSP Protocol](/guide/olmsp-standard):
+- **Direct employer vs. intermediary aggregator:** Prefer direct corporate ATS/careers feeds (`primary`) over reposting aggregators (`intermediary`) to prevent double-counting.
+- **Publish, refresh, and expiry timestamps:** Sources exposing clear `posted_at`, `updated_at`, and `closed_at` / active-status fields score higher than undated listings.
+- **Cross-board deduplication readiness:** Stable canonical job URLs or employer+location+role identifiers enable deduplicating identical roles syndicated across multiple boards.
+- **Ghost-job & spam risk transparency:** Evergreen reposts with no hire signal, missing employer identity, or undisclosed staffing-agency listings are flagged rather than treated as real net demand.
+
 ---
 
 ## 30-Day Quality Review & Community Source Challenges

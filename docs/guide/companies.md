@@ -68,8 +68,17 @@ Large global brands receive disproportionately high press coverage. One headline
 
 ---
 
+## How Company Tracker Implements `OLMSP` (`STD-1` & `OLMSP-1`)
+
+Company Tracker is one of LabourLens's earliest reference views for the open [OLMSP Protocol](/guide/olmsp-standard):
+- **Pre-apply & hiring verification (`STD-1`):** Candidates and HR benchmark teams can pair employer `netMomentum` with layoff/hiring signals before spending hours applying to or benchmarking a role.
+- **Entity & signal separation (`OLMSP-1`):** Planned open-protocol schemas formalize employer verification fields (direct careers/ATS origin, active hiring vs. restructuring flags, and primary-source provenance) separately from media sentiment.
+
+---
+
 ## Related Guides
 
+- [OLMSP Open Protocol](/guide/olmsp-standard) — open standard principles behind employer trust and signal verification
 - [Industry Intelligence](/guide/industries) — zoom out from single employers to 8 economic sectors
 - [Glossary & FAQ](/guide/glossary) — clear definitions of *Net Momentum* and *Media Signal Index*
 - [Editorial Briefings & Trend Cloud](/guide/briefings) — explore emerging skills and company mentions on `/hot`

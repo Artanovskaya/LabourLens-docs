@@ -70,8 +70,22 @@ Signal volume reflects the composition of active tracked sources. Larger English
 
 ---
 
+## Regional Job Ecosystems & Standards Alignment (`OLMSP-2` / `OLMSP-3`)
+
+Because labour markets operate through distinct regional boards, taxonomies, and public agencies, LabourLens avoids single-platform assumptions and aligns with the open [OLMSP Protocol](/guide/olmsp-standard):
+
+- **North America (`US`, `CA`):** `BLS`, `O*NET-SOC 2019`, `StatCan`, `WARN` notices, alongside boards and ATS platforms such as `Indeed`, `LinkedIn`, `Glassdoor`, `Workday`, and `Greenhouse`.
+- **European Union & UK (`EU`, `DE`, `FR`, `GB`):** `Eurostat`, `ESCO`, `Bundesagentur`, `ONS`, `EURES`, and regional hubs like `StepStone` alongside global boards.
+- **Asia-Pacific (`AU`, `IN`, `SG`, `JP`):** National statistical and PES portals alongside major regional boards including `Seek` (AU/APAC) and `Naukri` (IN).
+- **MENA (`EG`, `AE`, `SA`):** `CAPMAS`, `MOHRE`, regional vision/talent-policy trackers, and hubs such as `Bayt` alongside global boards and direct corporate ATS portals.
+
+Planned tracks `OLMSP-2` (`O*NET-SOC ↔ ESCO` crosswalk) and `OLMSP-3` (open protocol adapters) standardize cross-region signals without locking users into one platform.
+
+---
+
 ## Related Guides
 
+- [OLMSP Open Protocol](/guide/olmsp-standard) — cross-region, multi-platform standard for humans, HR, and AI agents
 - [Market Indices Methodology](/guide/indices) — how global signals pair with `BLS JOLTS` and `Eurostat` anchors
 - [Industry Intelligence](/guide/industries) — slice workforce signals by economic sector
 - [Research Reports Methodology](/guide/research-reports) — weekly briefs combining top country cohorts

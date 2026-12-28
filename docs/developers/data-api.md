@@ -338,3 +338,13 @@ Every authenticated response includes sliding-window rate-limit headers. Quota-m
 - Always read the `Retry-After` response header (in seconds) before retrying.
 - For **`rate_limit_exceeded`**, wait at least `Retry-After` seconds (up to 60s), reduce request concurrency, and cache responses on your side.
 - For **`quota_exceeded`**, check `GET /api/data/v1/usage` to inspect `usedMonth`, `monthlyQuota`, and `byEndpoint`. Your quota resets automatically at `00:00 UTC` on the first day of the next month (`monthStartUtc`).
+
+---
+
+## Planned Open-Protocol Alignment (`OLMSP-3`)
+
+The authenticated `/api/data/v1/*` contract serves as LabourLens's reference surface for the upcoming [`OLMSP`](/guide/olmsp-standard) (*Open Labour Market Signals Protocol*) v0.1 specification (`OLMSP-3`). Future additive schemas will standardize three interoperable payloads without breaking existing endpoints:
+
+- **`Job Entity`:** Normalized vacancy record (`direct employer` vs. `intermediary`, `posted_at` / `closed_at`, deduplication key, standardized occupation & geography).
+- **`Skills Crosswalk`:** Bidirectional mappings anchored to `O*NET-SOC 2019 ↔ ESCO` (with room for `Open Skills Network` / `CTDL`).
+- **`Verification Signals`:** Auditable provenance, primary-source `[C#]` links, and ghost-job / staleness risk indicators.

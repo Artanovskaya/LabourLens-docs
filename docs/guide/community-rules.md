@@ -24,7 +24,8 @@ Every participant interacting on Discourse, submitting nominations, or collabora
 Because LabourLens informs real career and hiring decisions, **gaming the source network or employer signals is strictly prohibited**:
 
 - **Mandatory COI Disclosure:** If you nominate a publication, blog, newsletter, or dataset affiliated with your employer, client, agency, or personal brand, you **must explicitly state your affiliation** in the nomination post. Undisclosed promotion results in automatic rejection.
-- **No Promotional or SEO-Farm Feeds:** Content mills, agency PR blogs, crypto/gambling promos, "guaranteed job" schemes, and syndicated rewrite sites are ineligible under the [Source Intake Rubric](/guide/source-rubric).
+- **No Promotional, Ghost-Job, or Deceptive-Course Feeds:** Content mills, agency PR blogs, crypto/gambling promos, deceptive "guaranteed job" courses/schemes, and syndicated rewrite sites are ineligible under the [Source Intake Rubric](/guide/source-rubric).
+- **No Ghost Jobs or Mass AI Auto-Apply Spam:** Promoting fake or stale "ghost job" listings to harvest resumes/market data, selling or sharing mass AI auto-apply spam tools, or pushing ATS-bypass manipulation schemes is strictly prohibited — these behaviors erode two-sided hiring trust and conflict with our open [OLMSP](/guide/olmsp-standard) signal-verification principles.
 - **No Coordinated Employer Manipulation:** Astroturfing, brigade voting to suppress legitimate reporting about an employer, or flooding channels with repetitive brand mentions violates community integrity.
 - **No Unsolicited DMs or Pitch Spam:** Do not scrape member profiles or send unsolicited commercial pitches to community members.
 

@@ -55,7 +55,7 @@ LabourLens seeds **24 standardized O\*NET-SOC 2019 profiles** spanning technolog
 
 - **`GET /api/professions` (`/professions`):** Returns all 24 tracked occupations ranked by recent signal count (`7`, `30`, or `90` day window) alongside `scannedArticles` and the latest matching headline.
 - **`GET /api/professions/:slug` (`/professions/:slug`):** Returns the occupation dossier with `socCode`, family, description, and up to 40 recent public publications matching that role.
-- **`LinkedInShareKit`:** Every occupation detail page includes built-in one-click editorial sharing with canonical URLs so HR leaders and analysts can publish role snapshots cleanly.
+- **`Universal Share Kit`:** Every occupation detail page includes built-in one-click editorial sharing with canonical URLs so HR leaders, researchers, and creators can publish role snapshots across newsletters, Slack, X, Telegram, LinkedIn, or hiring decks.
 
 ::: info Zero-LLM Matching
 Role matching runs deterministically against publication titles, summaries, and tags (zero LLM calls per article). Every article included on a profession page matched explicit role terminology.
@@ -71,16 +71,16 @@ Role matching runs deterministically against publication titles, summaries, and 
 | Relative topic momentum across Tech, Product, HR, Finance, Healthcare, Legal, Operations, and Frontline roles | Individual job-board openings or live salary bands |
 | Traceable links from occupation profiles to verified source articles | Full task-level O\*NET / ESCO competency inventories (future extension) |
 
-::: warning Future Wage & Competency Layers
-Full O\*NET / ESCO bulk competency imports and regional salary time series remain planned extensions built on top of these same 24 occupation keys.
+::: warning Future Wage & Competency Layers (`OLMSP-2`)
+Full `O*NET-SOC 2019 ↔ ESCO` skills crosswalks, bulk competency imports, and regional salary time series are planned open-protocol extensions (`OLMSP-2`) built on top of these same 24 occupation keys.
 :::
 
 ---
 
 ## Related Guides
 
-- [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot) — use profession signals with the 7-Day Career Triage Protocol
-- [Product Roadmap (`NAV-1`..`NAV-4`)](/guide/roadmap) — upcoming Role Lifecycle Signals (`Contracting / Transforming / Expanding`), AI-Agent Impact Panels, and Adjacent Pivot Pathways
+- [OLMSP Open Protocol](/guide/olmsp-standard) — use profession signals with the two-sided signal protocol and 7-Day Career Triage
+- [Product Roadmap (`NAV-1`..`NAV-4`, `OLMSP-2`)](/guide/roadmap) — Role Lifecycle Signals, `O*NET-SOC ↔ ESCO` crosswalk, AI-Agent Impact Panels, and Adjacent Pivot Pathways
 - [Industry Intelligence](/guide/industries) — compare sectors employing these roles
-- [Glossary & FAQ](/guide/glossary) — plain-language explanation of *O\*NET-SOC 2019* and *Role Lifecycle Trajectory*
+- [Glossary & FAQ](/guide/glossary) — plain-language explanation of *O\*NET-SOC 2019*, *Skills-First Crosswalk*, and *Role Lifecycle Trajectory*
 - [Editorial Briefings & Trend Cloud](/guide/briefings) — follow fast-moving role keywords on `/hot`

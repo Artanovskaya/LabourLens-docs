@@ -4,7 +4,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 # Протокол для ИИ-агентов и чертёж Discourse (MCP)
 
-> **МАШИНОЧИТАЕМАЯ СПЕЦИФИКАЦИЯ:** Этот документ является официальным протоколом исполнения для **автономных ИИ-агентов** (агентов настройки Discourse через MCP, инженерных агентов ядра, карьерных/LinkedIn-агентов и агентов документации). Для людей это одновременно прозрачный операционный чертёж работы [career.artanovskaya.com](https://career.artanovskaya.com/) и [community.artanovskaya.com](https://community.artanovskaya.com).
+> **МАШИНОЧИТАЕМАЯ СПЕЦИФИКАЦИЯ:** Этот документ является официальным протоколом исполнения для **автономных ИИ-агентов** (агентов настройки Discourse через MCP, инженерных агентов ядра, агентов карьеры/найма и OLMSP, а также агентов документации). Для людей это одновременно прозрачный операционный чертёж работы [career.artanovskaya.com](https://career.artanovskaya.com/), [community.artanovskaya.com](https://community.artanovskaya.com) и **`OLMSP`** (*Open Labour Market Signals Protocol*).
 
 **Машиночитаемый JSON-манифест:** [`https://labourlens.pages.dev/agent-manifest.json`](https://labourlens.pages.dev/agent-manifest.json)
 **Компактный загрузчик для LLM:** [`https://labourlens.pages.dev/llms.txt`](https://labourlens.pages.dev/llms.txt)
@@ -18,8 +18,8 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 | Параметр | Каноническое значение |
 | :--- | :--- |
-| **Идентичность продукта** | **LabourLens by Artanovskaya** — бесплатный, управляемый сообществом навигатор карьеры, профессий и отраслей эпохи ИИ-агентов |
-| **Главная миссия (Полярная Звезда)** | Помогать специалистам (от junior до C-level), основателям и лидерам видеть, какие роли, навыки и отрасли **сжимаются**, **трансформируются** или **растут** в эру ИИ-агентов — ломая ловушку «зеркала заднего вида» LinkedIn |
+| **Идентичность продукта** | **LabourLens by Artanovskaya** — **эталонная реализация №1** открытого протокола **`OLMSP`** (*Open Labour Market Signals Protocol*) для кандидатов, HR/ATS-команд и ИИ-агентов |
+| **Главная миссия (Полярная Звезда)** | Развивать **OLMSP** и эталонную платформу LabourLens, чтобы специалисты (от junior до C-level), работодатели/HR/ATS и ИИ-агенты отличали **сжимающиеся**, **трансформирующиеся** и **растущие** роли, навыки и отрасли и проверяли честность найма по всему рынку |
 | **Модель управления** | **Community-Governed Public Good (Stewarded by ARTANOVSKAYA)** — глобальный English-first стандарт при 100% EN/RU паритете документации |
 | **Живая платформа** | `https://career.artanovskaya.com/` |
 | **Обучение и коучинг** | `https://www.artanovskaya.com/` |
@@ -49,8 +49,8 @@ description: "Машиночитаемый протокол для ИИ-аген
 | Роль агента | Главная задача | Обязательный порядок чтения | Цель исполнения |
 | :--- | :--- | :--- | :--- |
 | **Роль A: Агент настройки Discourse (MCP)** | Развернуть категории, теги, Topic Voting, закреплённые правила и шаблоны тем на Discourse | 1. `/agent-manifest.json` <br>2. Раздел 3 ниже <br>3. [Конституция](/ru/guide/governance) и [Ядро и коннекторы](/ru/guide/ingestion-architecture) | `https://community.artanovskaya.com` (через Discourse MCP / API) |
-| **Роль B: Инженерный агент ядра** | Поставлять тонкие горизонтальные срезы по порядку: качество данных (`Q-1..Q-4`), навигатор (`NAV-1..NAV-4`), LinkedIn/Реестр/Личный кабинет (`LI-1..LI-4`, `SRC-1`, `MY-1..MY-4`) и Коннекторы (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Дорожная карта](/ru/guide/roadmap) (`Контракт исполнения`) <br>3. [Ядро и коннекторы](/ru/guide/ingestion-architecture) и [Рубрика источников](/ru/guide/source-rubric) | Кодовая база платформы `career.artanovskaya.com` |
-| **Роль C: Карьерный / LinkedIn MCP-агент** | Помогать специалистам в смене профессии, проверять компании/роли, готовить посты с `[C#]` | 1. Раздел 4 ниже <br>2. [Гид LabourLens + LinkedIn](/ru/guide/linkedin-career-pivot) <br>3. [Руководство по MCP](/ru/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
+| **Роль B: Инженерный агент ядра** | Поставлять тонкие горизонтальные срезы по порядку: качество данных (`Q-1..Q-4`), навигатор и ядро OLMSP (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), экосистема OLMSP, реестр и личный кабинет (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`) и коннекторы (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Дорожная карта](/ru/guide/roadmap) (`Контракт исполнения`) <br>3. [Ядро и коннекторы](/ru/guide/ingestion-architecture) и [Рубрика источников](/ru/guide/source-rubric) | Кодовая база платформы `career.artanovskaya.com` |
+| **Роль C: Агент карьеры, найма и OLMSP (MCP)** (`career_hiring_standard_mcp_agent`) | Консультировать специалистов по переходам, помогать HR/ATS-командам с внешними якорями спроса и навыками, проверять компании/роли и готовить `[C#]`-выводы для любых площадок | 1. Раздел 4 ниже <br>2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br>3. [Руководство по MCP](/ru/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
 | **Роль D: Агент поддержки документации** | Держать в синхронизации EN/RU страницы, `site-map.mjs`, `llms.txt`, `llms-full.txt` и `agent-manifest.json` | 1. [Конституция, Статья IV](/ru/guide/governance) <br>2. [Roadmap](/ru/guide/roadmap) (`Synced App Commit`) | Репозиторий `labourlens.pages.dev` (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
 
 ---
@@ -74,7 +74,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 ### 3.2. Каноническая схема из 6 категорий (точные slug и права)
 
-Создайте или сверьте ровно **6 корневых категорий** с точными slug, чтобы внешние ссылки из LabourLens (`LI-4` Discourse Bridge) и документации всегда работали детерминированно:
+Создайте или сверьте ровно **6 корневых категорий** с точными slug, чтобы внешние ссылки из LabourLens (`STD-4` Discourse Bridge) и документации всегда работали детерминированно:
 
 | # | Название категории | Точный Slug | HEX-цвет | Topic Voting | Права публикации | Назначение и рамки Полярной Звезды |
 | :---: | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -83,7 +83,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 | 3 | **Roadmap & Feature Voting** | `roadmap-voting` | `4F46E5` | **ВКЛ** | Создают и голосуют все | RFC на новые модули, страны, профессии O\*NET-SOC, отрасли и компании (обязателен North Star Gate) |
 | 4 | **Source Nominations & Audits** | `source-nominations` | `0369A1` | **ВКЛ** | Создают и голосуют все | Номинация новых лент по 100-балльной рубрике + подача **Source Challenge** против шумных источников |
 | 5 | **Methodology & Data Corrections** | `methodology-audits` | `B45309` | Выкл | Создают и отвечают все | Ложные совпадения компаний/профессий, аудит макро-якорей, проверка цитат `[C#]` и калибровка индексов |
-| 6 | **LinkedIn Creators, API & MCP** | `creators-api-mcp` | `7C3AED` | Выкл | Создают и отвечают все | Обмен LinkedIn-постами с `[C#]`, сценарии для MCP-агентов, скрипты Data API и открытые исследования |
+| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Выкл | Создают и отвечают все | RFC открытой спецификации `OLMSP` (`olmsp-spec`), `[C#]`-публикации на любых площадках, сценарии MCP-агентов, скрипты Data API и открытые исследования |
 
 ### 3.3. Каноническая таксономия тегов
 
@@ -91,7 +91,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 - **Статус жизненного цикла (`status` — синхронизирован с `L0→L6`):** `idea-inbox`, `evidence-check`, `core-audit`, `voting`, `spec-approved`, `fast-track`, `in-progress`, `shipped`, `needs-evidence`, `deferred`, `declined`
 - **Тип действия (`type`):** `source-nomination`, `source-challenge`, `rfc-feature`, `coverage-country`, `coverage-profession`, `data-correction`, `career-pivot`, `alliance`, `venture`, `mcp-agent`
-- **Связь с эшелоном Roadmap (`track`):** `echelon-a-quality`, `echelon-b-navigator`, `echelon-c-linkedin`, `echelon-d-coverage`, `echelon-e-vision`, `slice-fast-track`
+- **Связь с эшелоном Roadmap (`track`):** `echelon-a-quality`, `echelon-b-navigator`, `echelon-c-standard`, `echelon-d-coverage`, `echelon-e-vision`, `slice-fast-track`
 
 ### 3.4. Обязательные закреплённые темы и шаблоны (Copy-Paste Templates)
 
@@ -100,7 +100,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 #### A. Главный закреплённый пост приветствия (в `announcements`)
 - **Заголовок:** `Welcome to ARTANOVSKAYA Community — Governance Hub for LabourLens`
 - **Обязательное содержание:**
-  1. Краткая суть **Полярной Звезды** (выход из ловушки «зеркала заднего вида» LinkedIn в эру ИИ-агентов).
+  1. Краткая суть **Полярной Звезды** (открытый двусторонний стандарт `OLMSP` и `LabourLens` как эталонная реализация №1 для людей, HR/ATS и ИИ-агентов).
   2. Ссылки на все **5 официальных хабов** (`career.artanovskaya.com`, `www.artanovskaya.com`, `community.artanovskaya.com`, `linkedin.com/in/artanovskaya/`, `support.artanovskaya.com`) + [Конституция](https://labourlens.pages.dev/guide/governance) + [Правила сообщества](https://labourlens.pages.dev/guide/community-rules).
   3. Навигация по 6 категориям и чёткое указание, что приватные/технические обращения и апелляции идут в `https://support.artanovskaya.com/`.
 
@@ -151,7 +151,7 @@ description: "Машиночитаемый протокол для ИИ-аген
   2.
 - **Smallest Useful Horizontal Slice (`S1` — zero extra AI load preferred):**
 - **Estimated Core Reuse (`0–100%`, verified by Local Agent at `L2`):** Unknown (Agent to audit) | Low (<30%) | Medium (30–59%) | High (60%+)
-- **Existing Track Overlap (if extending `LI-*`, `MY-*`, `Q-*`, `NAV-*`, `CON-*`):**
+- **Existing Track Overlap (if extending `STD-*`, `OLMSP-*`, `MY-*`, `Q-*`, `NAV-*`, `CON-*`):**
 - **Suggested Definition of Done (Deterministic Acceptance Criteria):**
 - **Vote Required?:** Yes (Subjective / <60% reuse) | Auto-check (`Q-*` bug or >=70% slice inside approved track)
 - **COI Disclosure:** None / Affiliated (explain)
@@ -163,7 +163,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 - **Current Role / Industry & Seniority Level:**
 - **LabourLens Signals Reviewed (paste canonical URLs from career.artanovskaya.com):**
 - **Target Growing Role, Skill Stack, or Independent Venture:**
-- **What Kind of Alliance / Peer Support I'm Looking For:** Study Circle | Co-Founders | Portfolio/LinkedIn Review | Industry Mentorship
+- **What Kind of Alliance / Peer Support I'm Looking For:** Study Circle | Co-Founders | Portfolio / Cross-Platform Review | Industry Mentorship
 - **What I Can Contribute Back to the Group:**
 ```
 
@@ -175,18 +175,18 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 ---
 
-## 4. Алгоритм работы карьерного и LinkedIn MCP-агента
+## 4. Алгоритм работы MCP-агента карьеры, найма и OLMSP
 
-Когда ИИ-ассистент помогает пользователю разобрать карьерный переход или подготовить пост для LinkedIn через **`POST https://career.artanovskaya.com/api/mcp`**, он выполняет строгую последовательность из 5 шагов:
+Когда ИИ-ассистент помогает **кандидатам** ИЛИ **командам HR/ATS** через **`POST https://career.artanovskaya.com/api/mcp`**, он выполняет строгую последовательность из 5 шагов:
 
 1. **Макро-пульс:** вызвать `get_market_indices` (`7d`/`30d`) + `get_macro_anchors` для оценки давления найма, сокращений и ИИ-сдвига навыков.
-2. **Аудит роли и отрасли:** вызвать `get_professions` / `get_profession_dossier` и `get_industries` / `get_industry_dossier` по текущей И целевой ролям пользователя. Всегда указывать `sample_size`.
-3. **Проверка работодателя:** вызвать `get_companies` перед откликом или таргетингом конкретной компании в LinkedIn.
+2. **Аудит роли и отрасли:** вызвать `get_professions` / `get_profession_dossier` и `get_industries` / `get_industry_dossier` по текущей И целевой ролям (всегда указывая `sample_size`).
+3. **Проверка работодателя:** вызвать `get_companies` перед откликом кандидата на любой площадке/ATS **или** перед сравнением HR-командой внешних сигналов рынка.
 4. **Доказательная база:** вызвать `search_items` или `get_latest_report`, чтобы извлечь конкретные первоисточники `[C#]`.
-5. **Переход к действию без галлюцинаций:**
-   - Явно обозначать сигналы как **направленные доказательные индикаторы**, а не гарантию оффера.
-   - Проводить пользователя по **7-дневному протоколу карьерного разворота** ([Гид LabourLens + LinkedIn](/ru/guide/linkedin-career-pivot)).
-   - Предлагать проверенные следующие шаги: переобучение, новое резюме, коучинг и запуск своего проекта в **[ARTANOVSKAYA](https://www.artanovskaya.com/)**, профессиональные союзы и голосование в **[ARTANOVSKAYA Community](https://community.artanovskaya.com)**, видимость и личный бренд на **[LinkedIn](https://www.linkedin.com/in/artanovskaya/)**.
+5. **Двусторонний переход к действию без галлюцинаций:**
+   - Явно обозначать сигналы как **направленные доказательные индикаторы**, а не гарантию оффера или непрозрачный скоринг кандидата.
+   - **Для специалистов:** вести по **7-дневному протоколу проверки карьеры и найма** ([Открытый протокол OLMSP](/ru/guide/olmsp-standard)), перестройке мышления и проектам в **[ARTANOVSKAYA](https://www.artanovskaya.com/)**, а также союзам в **[ARTANOVSKAYA Community](https://community.artanovskaya.com)**.
+   - **Для HR / работодателей / ATS:** описывать роли через **задачи и переносимые навыки** (а не формальные фильтры дипломов), исключать ghost jobs (`OLMSP-1`) и фиксировать прозрачные правила ИИ-скрининга с учётом `NYC Local Law 144` / `Colorado SB 26-189` (`OLMSP-4`).
 
 ---
 
@@ -216,9 +216,9 @@ description: "Машиночитаемый протокол для ИИ-аген
 
 1. **Quarterly AI-Era Professions & Skills Barometer (открытый квартальный барометр сообщества под CC-BY):**
    - Публикуется каждый квартал в категории `announcements` на [community.artanovskaya.com](https://community.artanovskaya.com) и архивируется на LabourLens.
-   - Сводит 90-дневные траектории индексов, сжимающиеся/трансформирующиеся/растущие профессии O\*NET-SOC, официальные макро-якоря и комментарии Domain Curators с первоисточниками `[C#]` — чтобы СМИ, университеты, HR-директора и LinkedIn-авторы опирались на открытый отраслевой эталон.
+   - Сводит 90-дневные траектории индексов, сжимающиеся/трансформирующиеся/растущие профессии O\*NET-SOC, официальные макро-якоря и комментарии Domain Curators с первоисточниками `[C#]` — чтобы СМИ, университеты, HR-директора, ATS-вендоры и авторы любых платформ опирались на открытый отраслевой эталон.
 2. **Публичный реестр Domain Curators & Contributors:**
-   - Каждая принятая номинация источника, подтверждённый Source Challenge, аудит точности или участие в квартальном барометре получает публичное признание в [Комьюнити и участии](/ru/guide/community) и на `community.artanovskaya.com` — как верифицированный вклад для профиля LinkedIn.
+   - Каждая принятая номинация источника, подтверждённый Source Challenge, аудит точности или вклад в спецификацию `OLMSP` получает публичное признание в [Комьюнити и участии](/ru/guide/community) и на `community.artanovskaya.com` — как верифицированный вклад для любого профессионального профиля.
 
 ---
 

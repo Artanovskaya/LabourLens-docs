@@ -176,6 +176,13 @@ This catalog maps the complete target surface across **9 domains** so community 
 | 55 | Job Posting Bulk Feeds | High-volume structured vacancy feeds | P1 | Wave 2 (`CON-2`) |
 | 56 | Public Employment Service APIs | National public job-center vacancy APIs | **P0** | Wave 2 (`CON-2`) |
 
+*Representative global peers & interoperable open standards (non-exhaustive, no single-platform lock-in):*
+- **Global boards & regional hubs:** `Indeed`, `LinkedIn`, `Glassdoor`, `StepStone` (EU), `Seek` (APAC), `Naukri` (India), `Bayt` (MENA), and national Public Employment Services (PES).
+- **Direct employer ATS platforms:** `Workday`, `Greenhouse`, `Lever`, `Ashby`, and public corporate careers portals.
+- **Open standards alignment:** Designed to interoperate with [`OLMSP`](/guide/olmsp-standard) (*Open Labour Market Signals Protocol*), `Schema.org JobPosting`, `JEDx`, `HR Open Standards TCP`, `OTP/OJP` (*Open Talent / Job Protocol*), and `O*NET-SOC 2019 ↔ ESCO` skills crosswalks.
+
+*Terms-of-service & copyright compliance:* Automated collection applies **strictly** to official APIs, licensed/partner feeds, public open-data portals, or public pages whose Terms of Service and `robots.txt` permit indexing. LabourLens does **not** bypass paywalls, login walls, or platform scraping prohibitions.
+
 ### G. Companies & Workforce Events (`#57–64`)
 | # | Method | What It Captures | Priority | Core Status |
 | :---: | :--- | :--- | :---: | :---: |

@@ -4,7 +4,7 @@ description: "Start using LabourLens in 5 minutes: read live 0–100 market indi
 
 # Getting Started in 5 Minutes
 
-This hands-on tutorial walks you through your first five minutes on **[LabourLens](https://career.artanovskaya.com/)**. By the end, you will know how to read the live market pulse, check whether your role or sector is contracting or growing, evaluate employer signals, share a `[C#]`-cited report on LinkedIn, and optionally sync bookmarks across devices.
+This hands-on tutorial walks you through your first five minutes on **[LabourLens](https://career.artanovskaya.com/)** — Reference Implementation #1 of **`OLMSP`**. By the end, you will know how to read the live market pulse, check role and sector trajectories, evaluate employer signals, share `[C#]`-cited reports anywhere, and optionally sync bookmarks across devices.
 
 ::: info No account required
 Every public intelligence page, report, and methodology guide on [career.artanovskaya.com](https://career.artanovskaya.com/) is free to browse without signing in.
@@ -54,12 +54,16 @@ Curious what terms are accelerating right now? Open **`/hot`** to scan the deter
 
 ---
 
-## Step 4 — Read a Grounded Weekly Report & Share via LinkedIn (`/reports`)
+## Step 4 — Read a Grounded Weekly Report & Share Anywhere (`/reports`)
 
 1. Open **`/reports`** to browse published weekly analytical briefs.
 2. Notice the clickable **`[C#]`** citation markers next to key takeaways. Click any citation to jump to the exact public source behind that claim.
 3. Scroll to the **Methodology & Limitations** block to review the evidence window and sample boundaries before quoting the report.
-4. Click the **LinkedIn Share Kit** button (available on both `/reports` and `/items/:id`) to copy a ready-to-post summary paired with the canonical link and 1200×630 Open Graph preview card.
+4. Click the **Universal Share Kit** button (available on both `/reports` and `/items/:id`) to copy a ready-to-post summary paired with the canonical link and 1200×630 Open Graph preview card for any channel (newsletters, Slack, X, Telegram, LinkedIn, or HR decks).
+
+::: tip 1-Minute Quick Path for HR & Employers
+Hiring leaders can jump straight to `/indices` (macro demand & RTO friction) → `/companies` (competitor hiring vs. layoffs) → `/countries` (regional labour policy) before opening requisitions across direct ATS and job boards.
+:::
 
 ::: info Reproducible grounding
 Published Research Reports lock their evidence window with a SHA-256 `inputs_hash` and verify every `[C#]` citation against the report's citation table.
@@ -79,7 +83,7 @@ If you want to keep track of saved reports and read items across desktop and mob
 
 ## Next Steps
 
-- Pair LabourLens with LinkedIn and the **7-Day Career Triage Protocol** in [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot)
+- Explore the neutral standard and the **7-Day Career & Hiring Triage Protocol** in [OLMSP Open Protocol](/guide/olmsp-standard)
 - Learn the principles behind LabourLens in [What Is LabourLens?](/guide/overview) and the [Community Constitution](/guide/governance)
 - Dive into scoring details in [Market Indices](/guide/indices), [Research Reports](/guide/research-reports), and the [Glossary & FAQ](/guide/glossary)
 - Join peer alliances, nominate sources, or vote on priorities at **[community.artanovskaya.com](https://community.artanovskaya.com)**

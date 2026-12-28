@@ -4,7 +4,7 @@ description: "Methodology behind weekly LabourLens Research Reports: clickable [
 
 # Research Reports Methodology
 
-**Research Reports** (`/reports` and `/reports/:slug`) synthesize LabourLens Market Indices, Country Intelligence cohorts, and curated public publications into structured, LinkedIn-ready weekly intelligence briefs. Every report is engineered for **reproducibility**, **citation traceability**, and **human editorial accountability**.
+**Research Reports** (`/reports` and `/reports/:slug`) synthesize LabourLens Market Indices, Country Intelligence cohorts, and curated public publications into structured, share-ready weekly intelligence briefs for HR teams, journalists, universities, and cross-platform creators. Every report is engineered for **reproducibility**, **citation traceability**, and **human editorial accountability**.
 
 ---
 
@@ -37,10 +37,10 @@ If the validator encounters even one unsupported `[C#]` reference or an uncited 
 
 ## Open Graph Cards & Sharing
 
-Public reports include distribution assets built for communities and LinkedIn audiences:
+Public reports include distribution assets built for press, universities, HR teams, communities, and cross-platform creators:
 
 - **Dynamic `1200×630` OG PNG cards:** Each report serves a dedicated preview image at `/og/research/:slug.png`.
-- **`LinkedInShareKit`:** One-click copy gives readers a ready-to-share summary with the canonical report URL, preserving attribution back to LabourLens and its underlying citations.
+- **`Universal Share Kit`:** One-click copy gives readers a ready-to-share summary with the canonical report URL for newsletters, Slack, X, Telegram, LinkedIn, or policy decks — preserving attribution back to LabourLens and its underlying citations.
 
 ---
 
