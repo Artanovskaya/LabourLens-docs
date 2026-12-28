@@ -4,22 +4,22 @@ description: "Start using LabourLens in 5 minutes: read live 0–100 market indi
 
 # Getting Started in 5 Minutes
 
-This hands-on tutorial walks you through your first five minutes on **LabourLens**. By the end, you will know how to read the live market pulse, inspect a country or profession dossier, evaluate employer signals, share a cited weekly report, and optionally sync your reading list across devices.
+This hands-on tutorial walks you through your first five minutes on **[LabourLens](https://career.artanovskaya.com/)**. By the end, you will know how to read the live market pulse, check whether your role or sector is contracting or growing, evaluate employer signals, share a `[C#]`-cited report on LinkedIn, and optionally sync bookmarks across devices.
 
 ::: info No account required
-Every public intelligence page, report, and methodology guide on LabourLens is free to browse without signing in.
+Every public intelligence page, report, and methodology guide on [career.artanovskaya.com](https://career.artanovskaya.com/) is free to browse without signing in.
 :::
 
 ---
 
-## Step 1 — Explore the Live Market Pulse (`/`, `/indices`)
+## Step 1 — Explore the Live Market Pulse ([`/`](https://career.artanovskaya.com/), [`/indices`](https://career.artanovskaya.com/indices))
 
-1. Open the LabourLens homepage (`/`). The top **IntelligenceHero** displays a live pulse of the four directional market indices:
+1. Open the LabourLens homepage at **[career.artanovskaya.com](https://career.artanovskaya.com/)**. The top **IntelligenceHero** displays a live pulse of the four directional market indices:
    - **Hiring Momentum** (`hiring-momentum`)
    - **Layoff Pressure** (`layoff-pressure`)
    - **Remote & RTO Friction** (`remote-rto-friction`)
    - **AI & Skills Shift** (`ai-skills-shift`)
-2. Select any index card or navigate to **`/indices`** to inspect its rolling `0–100` score, `7-day delta`, and sample size.
+2. Select any index card or open **[`/indices`](https://career.artanovskaya.com/indices)** to inspect its rolling `0–100` score, `7-day delta`, and sample size.
 3. Use **`Ctrl+K`** (or click **Search** in the top header) to jump directly to a topic, company, or news item, and switch interface language (`EN / RU / 中文`) or light/dark theme at any time.
 
 ::: tip Reading directional indices
@@ -79,7 +79,8 @@ If you want to keep track of saved reports and read items across desktop and mob
 
 ## Next Steps
 
-- Learn the principles behind LabourLens in the [Overview](/guide/overview)
-- Dive into scoring details in [Market Indices](/guide/indices) and [Research Reports](/guide/research-reports)
-- Look up key terms in the [Glossary](/guide/glossary)
-- Connect an AI assistant or script via the [Public MCP Guide](/developers/mcp-guide) or [Data API Reference](/developers/data-api)
+- Pair LabourLens with LinkedIn and the **7-Day Career Triage Protocol** in [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot)
+- Learn the principles behind LabourLens in [What Is LabourLens?](/guide/overview) and the [Community Constitution](/guide/governance)
+- Dive into scoring details in [Market Indices](/guide/indices), [Research Reports](/guide/research-reports), and the [Glossary & FAQ](/guide/glossary)
+- Join peer alliances, nominate sources, or vote on priorities at **[community.artanovskaya.com](https://community.artanovskaya.com)**
+- Connect an AI assistant or autonomous agent via the [AI Agent Protocol](/guide/agent-protocol), [Public MCP Guide](/developers/mcp-guide), or [Data API Reference](/developers/data-api)

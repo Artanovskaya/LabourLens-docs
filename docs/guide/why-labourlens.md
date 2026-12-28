@@ -4,23 +4,23 @@ description: "Compare LabourLens against job boards, news aggregators, generic A
 
 # Why Choose LabourLens?
 
-LabourLens is not designed to replace every tool in your workflow. It fills a specific, underserved gap: **daily, curated, reproducible labour-market intelligence backed by verifiable public citations**.
+LabourLens is not designed to replace every tool in your workflow. It fills the single most urgent gap of the **AI-agent era**: **showing where professions, skills, and industries are contracting, transforming, or expanding — backed by verifiable public citations — before you waste months applying in the rearview mirror**.
 
 Below is an honest comparison of where LabourLens shines — and where another tool is the right choice.
 
 ---
 
-## LabourLens vs Job Boards (LinkedIn Jobs, Indeed)
+## LabourLens vs LinkedIn & Job Boards Alone
 
-Job boards help you find and fill individual open roles. LabourLens shows you the **macro context around those roles** before openings freeze or disappear.
+LinkedIn and job boards help you discover open postings and connect with hiring teams. **Used alone, however, they optimize your past** — matching you by legacy titles and old resume keywords even when your former niche is shrinking under AI agents. LabourLens ([career.artanovskaya.com](https://career.artanovskaya.com/)) is the essential forward-looking companion that tells you *where demand is actually heading* first (see [LabourLens + LinkedIn](/guide/linkedin-career-pivot)).
 
-| Dimension | Job Boards (LinkedIn Jobs, Indeed) | LabourLens |
+| Dimension | LinkedIn / Job Boards Alone | LabourLens |
 | --- | --- | --- |
-| **Primary job** | Discover and apply to specific job postings | Track macro momentum, RTO friction, layoffs, policy, and skill shifts |
-| **Forward signal** | Shows active listings today | Surfaces hiring slowdowns, reorganizations, mandates, and regulation shifts across 14 jurisdictions |
+| **Primary job** | Match your past resume to today's open listings | Show macro trajectory across professions, sectors, AI-skills shifts, layoffs, RTO, and policy |
+| **Forward signal** | Rearview-mirror recommendations tied to legacy job titles | Early directional signals across 14 jurisdictions, 8 sectors, and 24 O\*NET-SOC roles before openings freeze |
 | **Noise & duplicates** | Reposted roles, ghost jobs, promoted listings | Deduplicated public reporting graded against a 100-point rubric |
 | **Employer context** | Self-reported company pages and reviews | Deterministic **Company Tracker** comparing Hiring, Layoffs, RTO, and Skills signals |
-| **When to use it** | When you are actively applying or sourcing candidates | Before choosing target companies, negotiating offers, planning headcount, or publishing market commentary |
+| **How to use together** | Execute applications, networking, and public visibility | Check LabourLens **first** to pick growing roles/employers, reskill via [ARTANOVSKAYA](https://www.artanovskaya.com/), then execute on LinkedIn |
 
 ---
 
@@ -72,10 +72,10 @@ Official agencies are the **gold standard** for authoritative, survey-based labo
 
 ## The Bottom Line
 
-Use **job boards** to apply, **official bureaus** to confirm long-run totals, and **generic AI** to think and write — and use **LabourLens** as the free, daily, evidence-backed layer that connects live workforce signals into comparable indices, dossiers, and citable reports.
+Use **LabourLens** first as your free, community-governed compass to see which roles and industries are contracting, transforming, or rising; pair it with [ARTANOVSKAYA](https://www.artanovskaya.com/) to reskill, build your personal brand, or launch a venture; and then use **LinkedIn** to execute where demand is real, **official bureaus** to confirm long-run totals, and **generic AI** connected via MCP to accelerate your thinking.
 
 ::: tip Ready to try it?
-- Walk through all core surfaces in [Getting Started in 5 Minutes](/guide/getting-started).
-- Explore concrete workflows in [Role Playbooks & Use Cases](/guide/use-cases).
-- Learn what LabourLens is (and is not) in [What Is LabourLens?](/guide/overview).
+- Open the live compass at [career.artanovskaya.com](https://career.artanovskaya.com/).
+- Read the complete AI-era workflow in [LabourLens + LinkedIn](/guide/linkedin-career-pivot).
+- Join governance, source audits, and peer alliances at [community.artanovskaya.com](https://community.artanovskaya.com).
 :::

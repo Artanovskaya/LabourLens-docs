@@ -8,19 +8,20 @@ Trust starts with transparency. This guide explains what **LabourLens** tracks t
 
 ---
 
-## 1. Live Coverage Snapshot
+## 1. Live Coverage & Multi-Format Core Snapshot
 
-LabourLens monitors **150+ vetted RSS/Atom and institutional feeds** selected under our public [Source Intake Rubric](/guide/source-rubric) (100-point scoring scale across authority, relevance, signal-to-noise, extractability, and coverage gap).
+LabourLens monitors **150+ vetted multi-format institutional and media sources** selected under our public [Source Intake Rubric](/guide/source-rubric) (100-point scoring scale). The core engine is **not limited to RSS** — it already supports **12 live acquisition methods** (`RSS/Atom/RDF`, `HTML listings & CSS selectors`, `JSON API`, `embedded JSON`, `Markdown reader`, `X search/accounts`, `external ingestion`, `media enclosures`) and expands via **8 universal connector families** documented in [Core Engine & Universal Data Connectors](/guide/ingestion-architecture).
 
 | Coverage Dimension | Current Scope |
 | :--- | :--- |
-| **Vetted Feeds** | **150+ active RSS/Atom & institutional sources** (`T1`, `T1_5`, `T2`) |
+| **Vetted Sources** | **150+ active sources** (`T1`, `T1_5`, `T2`) stored in a **protected, non-downloadable Source Registry** |
+| **Live Ingestion Methods** | **12 implemented methods** across Feed, Web, API, Social, and External Ingestion connectors |
 | **Jurisdictions (14)** | `US`, `GB`, `EU`, `DE`, `FR`, `CA`, `AU`, `JP`, `IN`, `SG`, `EG`, `AE`, `SA`, `GLOBAL` |
 | **Industry Sectors** | **8 tracked sectors** connecting employer, policy, and hiring signals |
 | **Occupation Profiles** | **24 O\*NET-SOC 2019** role profiles for standardized career and skills tracking |
 
-::: info Two-Stage Intake Funnel
-Every candidate source passes duplicate checks, headline verification, tier assignment, and ongoing 30-day quality reviews before staying in live tracking. Readers can nominate new sources anytime via [Community & Contributing](/guide/community).
+::: info Protected Registry & Two-Stage Intake Funnel
+Every candidate source passes duplicate checks, connector/format verification, tier assignment, and ongoing 30-day quality reviews. The raw registry is hidden from bulk download to protect the community asset, while planned **`SRC-1`** adds an instant public URL check & triage queue. Readers can nominate sources anytime via [Community & Contributing](/guide/community).
 :::
 
 ---
@@ -68,6 +69,7 @@ We believe useful intelligence clearly states what it **cannot** tell you:
 
 ## Deep-Dive Guides
 
+- [Core Engine & Universal Data Connectors](/guide/ingestion-architecture) — 12 live methods, 8 connector families, 78-method catalog, 3 data classes, and protected Source Registry (`SRC-1`)
 - [Source Intake Rubric](/guide/source-rubric) — 100-point scoring rules and worked acceptance/rejection examples
 - [Market Indices Methodology](/guide/indices) — exact definitions of the four rolling `0–100` indicators
 - [Research Reports Methodology](/guide/research-reports) — `inputs_hash`, `[C#]` citations, and `deterministic` fallback

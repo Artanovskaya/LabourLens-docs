@@ -16,7 +16,7 @@ const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
   return u.pathname;
 });
 
-const textStaticPaths = ["/llms.txt", "/llms-full.txt", "/robots.txt", "/sitemap.xml"];
+const textStaticPaths = ["/llms.txt", "/llms-full.txt", "/agent-manifest.json", "/robots.txt", "/sitemap.xml"];
 const binaryAssetPaths = [
   "/og-labourlens-docs.png",
   "/favicon.ico",
@@ -76,6 +76,16 @@ try {
     if (/\/admin\b|Portainer|ASUSTOR|ADMIN_PASSWORD|_bmad-output|SidebarPromoSlots\.tsx/i.test(body)) {
       failures.push(`${p}: leaked internal/admin token in served output`);
     }
+    if (p === "/agent-manifest.json") {
+      try {
+        const parsed = JSON.parse(body);
+        if (!Array.isArray(parsed?.discourse_blueprint?.categories) || parsed.discourse_blueprint.categories.length !== 6) {
+          failures.push(`${p}: invalid discourse_blueprint.categories count`);
+        }
+      } catch (err) {
+        failures.push(`${p}: invalid JSON (${err.message})`);
+      }
+    }
     const isHtmlRoute = !textStaticPaths.includes(p);
     if (isHtmlRoute) {
       if (!body.includes('rel="canonical"')) {
@@ -87,6 +97,9 @@ try {
       if (!body.includes("application/ld+json")) {
         failures.push(`${p}: missing JSON-LD structured data`);
       }
+      if (!body.includes("/agent-manifest.json")) {
+        failures.push(`${p}: missing AI-agent manifest discovery link in <head>`);
+      }
     }
     if (p.startsWith("/ru")) {
       if (/VPNavBarMenuLink[^>]*>[^<]*English/i.test(body)) {
@@ -94,6 +107,10 @@ try {
       }
       if (/>(?:On this page|Previous page|Next page|Return to top|Appearance)</.test(body)) {
         failures.push(`${p}: untranslated English VitePress UI chrome detected on RU page`);
+      }
+      const footerHtml = body.match(/<footer[\s\S]*?<\/footer>/i)?.[0] ?? "";
+      if (footerHtml.includes("Community-governed by")) {
+        failures.push(`${p}: untranslated English footer detected on RU page`);
       }
     }
   }

@@ -23,6 +23,17 @@ Welcome to the plain-language **Glossary & FAQ** for LabourLens. Whether you are
 | **Grounded Citations `[C#]`** | Numbered inline evidence markers (`[C1]`, `[C2]`, ...) linking each takeaway in a Research Report directly to a verified public source publication. | [Research Reports](/guide/research-reports) (`/reports`) |
 | **`inputs_hash`** | A cryptographic `SHA-256` fingerprint of the exact indices, country cohorts, and up to 25 publications used to generate a Research Report—ensuring reproducibility. | `/reports/:slug` |
 | **`deterministic` vs `llm_grounded`** | **`deterministic`** outputs rely 100% on explicit rules and templates with zero LLM calls. **`llm_grounded`** uses an LLM to enrich narrative prose *only* when every `[C#]` citation passes strict validation; otherwise it rolls back to **`llm_fallback`** (the safe deterministic baseline). | `/reports`, `/items/:id` |
+| **Rearview-Mirror Trap** | Relying solely on legacy job boards or past-resume matching in the AI-agent era — sending applications into roles or industries that are structurally contracting instead of checking forward trajectories first. | [LabourLens + LinkedIn](/guide/linkedin-career-pivot) |
+| **North Star Gate** | The mandatory Article I governance filter every feature, source, category, or AI-agent task must pass: it must help people navigate shifting professions, skills, employers, and industries in the AI-agent era. | [Constitution & Governance](/guide/governance) |
+| **Source Challenge** | A public, evidence-backed community request on [community.artanovskaya.com](https://community.artanovskaya.com) to audit, demote, or pause a noisy, biased, or broken active feed. | [Source Intake Rubric](/guide/source-rubric) |
+| **Role Lifecycle Trajectory (`NAV-1`)** | Planned deterministic profession/industry indicator (`Contracting Pressure`, `Transforming / Pivot Window`, `Stable`, `Expanding / Emerging`) computed from directional signals, `ai-skills-shift`, and macro anchors with `sample_size` and `[C#]`. | [Product Roadmap](/guide/roadmap) |
+| **AI Agent Manifest (`/agent-manifest.json`)** | Auto-generated machine-readable JSON contract giving autonomous AI agents (Discourse MCP, core engineering, career MCP) instant access to the North Star, 5 official URLs, Discourse blueprint, and roadmap order. | [AI Agent Protocol](/guide/agent-protocol) |
+| **Two-Dimensional Phased Delivery** | Mandatory anti-big-bang execution rule pairing vertical echelon priority (`A → B → C → D → E`) with thin horizontal feature slices (`S1 → S2 → S3 → S4 → S5`) built on existing core data/auth with zero extra AI cost before expanding scope. | [Product Roadmap](/guide/roadmap) |
+| **Personal Intelligence Workspace (`MY-1..MY-4`)** | Planned authenticated tier reusing existing Logto sign-in so users save private deterministic filters and custom cross-country charts with zero extra LLM load, evolving the public `LI-3` comparator. | [Product Roadmap](/guide/roadmap) |
+| **Mode 1 vs. Mode 2 Publishing** | Two ways users share personal LabourLens charts: **Mode 1 (Snapshot)** exports `PNG`/`PDF`/`CSV` + ready copy for manual social sharing; **Mode 2 (Research Page)** publishes a unique LabourLens URL with interactive chart, takeaways, and preserved source/date/methodology. | [Product Roadmap](/guide/roadmap) |
+| **Idea-to-Shipped Pipeline (`L0–L6`)** | 7-stage lifecycle moving daily ideas from `L0 idea-inbox` through evidence (`L1`), local-agent core audit (`L2`), conditional voting (`L3`), Docs-First spec (`L4`), thin-slice build (`L5`), and verified release (`L6`). | [Product Roadmap](/guide/roadmap) |
+| **Core Reuse Audit (`core_reuse_pct`)** | Local-agent check at `L2` measuring what `%` (`0–100%`) of an idea already exists in the live database, API, Logto auth, UI, or MCP. Ideas at **`>= 60%`** + Score `>= 75` qualify for **`fast-track`**. | [AI Agent Protocol](/guide/agent-protocol) |
+| **Idea Rubric `v1.0`** | Versioned 100-point weighted model scoring **product ideas & RFC slices** (distinct from the 100-pt Source Rubric for feeds), recalibrated quarterly against real post-ship outcomes. | [Product Roadmap](/guide/roadmap) |
 
 ::: info Two Complementary Lenses
 Think of **Media Signal Indices** as a fast *weather radar* showing where labour-market conversations are intensifying today, and official anchors like **BLS JOLTS** or **Eurostat** as calibrated *climate records* published on slower statistical schedules.
@@ -34,11 +45,11 @@ Think of **Media Signal Indices** as a fast *weather radar* showing where labour
 
 ### Is LabourLens a job board?
 
-**No.** LabourLens does not host job applications, collect candidate resumes, or act as a recruiting agency. It is a **workforce-intelligence and news-synthesis platform** built to help HR leaders, recruiters, executives, analysts, and curious professionals understand *why* and *where* the labour market is moving.
+**No.** LabourLens does not host job applications, collect candidate resumes, or act as a recruiting agency. It is a **free, community-governed AI-era career, profession, and industry navigator** built by Daria Artanovskaya and steered by the ARTANOVSKAYA Community so professionals across all levels (junior to executive), founders, HR leaders, and researchers can see *where* demand is contracting, transforming, or expanding before deciding their next move.
 
 ### Is LabourLens free to use?
 
-**Yes.** Public feeds, Market Indices, Country/Industry/Company/Profession dossiers, Editorial Briefings, Research Reports, and this Community Documentation Portal are free to read and share.
+**Yes.** Public feeds, Market Indices, Country/Industry/Company/Profession dossiers, Editorial Briefings, Research Reports, public MCP (13 tools), and this Community Documentation Portal are free to read, query, and share.
 
 ### Why do LabourLens signal counts differ from government statistics?
 
@@ -61,6 +72,7 @@ LabourLens content is informational analysis based on tracked public sources. It
 
 ## Continue Exploring
 
+- [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot) — escape the rearview-mirror trap and run the 7-Day Career Triage Protocol
+- [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) — machine-executable specification for autonomous agents
 - [Market Indices Methodology](/guide/indices) — deep dive into the four hourly `0–100` indicators
-- [Research Reports Methodology](/guide/research-reports) — how weekly briefs are generated, hashed, and cited
-- [Community & Participation](/guide/community) — how to share feedback, report issues, and suggest sources
+- [Community & Participation](/guide/community) — nominate sources, file Source Challenges, and join peer alliances

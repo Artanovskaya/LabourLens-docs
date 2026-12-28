@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { buildLlmsFullTxt, buildLlmsTxt } from "./generate-llms.mjs";
+import { buildAgentManifest, buildLlmsFullTxt, buildLlmsTxt } from "./generate-llms.mjs";
 
 const root = process.cwd();
 const docsDir = path.join(root, "docs");
@@ -50,6 +50,8 @@ const forbiddenPatterns = [
   { label: "isSafePromoUrl", regex: /isSafePromoUrl/ },
   { label: "PM-23", regex: /\bPM-23\b/ },
   { label: ".docx internal draft", regex: /\.docx\b/i },
+  { label: "internal branch test-server", regex: /\btest-server\b/i },
+  { label: "hardcoded community size", regex: /\b10[ ,]?000\+?\s*(?:members|users|people|professionals|человек|участник)/i },
 ];
 
 const optionalExtraFiles = [
@@ -69,7 +71,8 @@ const scanFiles = [
   ...markdownFiles,
   path.join(docsDir, "public/llms.txt"),
   path.join(docsDir, "public/llms-full.txt"),
-];
+  path.join(docsDir, "public/agent-manifest.json"),
+].filter((p) => fs.existsSync(p));
 
 for (const file of scanFiles) {
   const rel = path.relative(root, file);
@@ -174,6 +177,7 @@ for (const full of markdownFiles) {
 
   for (const m of txt.matchAll(/\[[^\]]+\]\((\/(?:guide|developers|ru\/guide|ru\/developers)\/[^)#\s]+)/g)) {
     const href = m[1];
+    verifyDocLink(rel, href);
     if (isRu && !href.startsWith("/ru/")) {
       errors.push(`${rel}: cross-locale RU->EN doc link '${href}'`);
     }
@@ -188,6 +192,7 @@ const requiredAssets = [
   "docs/public/robots.txt",
   "docs/public/llms.txt",
   "docs/public/llms-full.txt",
+  "docs/public/agent-manifest.json",
   "docs/public/favicon.ico",
   "docs/public/favicon-16x16.png",
   "docs/public/favicon-32x32.png",
@@ -200,12 +205,34 @@ for (const asset of requiredAssets) {
   }
 }
 
-// 9. Verify docs/public/llms.txt and docs/public/llms-full.txt match auto-generated output
+// 9. Verify docs/public/llms.txt, llms-full.txt, and agent-manifest.json match auto-generated output
 if (readText("docs/public/llms.txt") !== buildLlmsTxt()) {
   errors.push("docs/public/llms.txt: out of sync with docs/.vitepress/site-map.mjs or page descriptions (run 'npm run docs:llms')");
 }
 if (readText("docs/public/llms-full.txt") !== buildLlmsFullTxt()) {
   errors.push("docs/public/llms-full.txt: out of sync with docs/.vitepress/site-map.mjs or EN docs content (run 'npm run docs:llms')");
+}
+if (!fs.existsSync(path.join(root, "docs/public/agent-manifest.json")) || readText("docs/public/agent-manifest.json") !== buildAgentManifest()) {
+  errors.push("docs/public/agent-manifest.json: missing or out of sync with scripts/generate-llms.mjs (run 'npm run docs:llms')");
+} else {
+  try {
+    const parsed = JSON.parse(readText("docs/public/agent-manifest.json"));
+    if (!Array.isArray(parsed?.discourse_blueprint?.categories) || parsed.discourse_blueprint.categories.length !== 6) {
+      errors.push("docs/public/agent-manifest.json: discourse_blueprint.categories must contain all 6 canonical categories");
+    }
+    if (parsed?.core_ingestion_architecture?.live_methods_count !== 12 || parsed?.core_ingestion_architecture?.universal_connector_families?.length !== 8) {
+      errors.push("docs/public/agent-manifest.json: core_ingestion_architecture must declare 12 live methods and 8 universal connector families");
+    }
+    if (!Array.isArray(parsed?.idea_lifecycle_pipeline?.stages) || parsed.idea_lifecycle_pipeline.stages.length !== 7) {
+      errors.push("docs/public/agent-manifest.json: idea_lifecycle_pipeline.stages must contain all 7 levels (L0..L6)");
+    }
+    const weightSum = (parsed?.idea_scoring_weights_v1?.criteria || []).reduce((acc, c) => acc + (c?.weight || 0), 0);
+    if (weightSum !== 100) {
+      errors.push(`docs/public/agent-manifest.json: idea_scoring_weights_v1 criteria weights must sum to 100 (got ${weightSum})`);
+    }
+  } catch (err) {
+    errors.push(`docs/public/agent-manifest.json: invalid JSON (${err.message})`);
+  }
 }
 
 if (errors.length > 0) {
@@ -214,5 +241,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `docs:check PASSED (${scanFiles.length} files verified, 100% bidirectional EN<->RU parity, ${markdownFiles.length} SEO descriptions, llms.txt & llms-full.txt in sync, zero cross-locale links, zero export drift, zero leaks).`
+  `docs:check PASSED (${scanFiles.length} files verified, 100% bidirectional EN<->RU parity, ${markdownFiles.length} SEO descriptions, llms.txt + llms-full.txt + agent-manifest.json in sync, zero broken internal links, zero cross-locale links, zero export drift, zero leaks).`
 );

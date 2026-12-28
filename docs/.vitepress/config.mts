@@ -1,11 +1,20 @@
 import { execSync } from "node:child_process";
 import { defineConfig, type HeadConfig } from "vitepress";
-import { EN_SECTIONS, LIVE_APP_URL, RU_SECTIONS, SITE_URL } from "./site-map.mjs";
+import {
+  ARTANOVSKAYA_URL,
+  COMMUNITY_URL,
+  EN_SECTIONS,
+  LINKEDIN_URL,
+  LIVE_APP_URL,
+  RU_SECTIONS,
+  SITE_URL,
+  SUPPORT_URL,
+} from "./site-map.mjs";
 
 const EN_DEFAULT_DESC =
-  "Public community documentation for LabourLens readers, researchers, contributors, and API/MCP consumers.";
+  "Community-governed documentation for LabourLens — the AI-era career, profession, and industry navigator by ARTANOVSKAYA.";
 const RU_DEFAULT_DESC =
-  "Публичная документация сообщества LabourLens для читателей, исследователей, участников комьюнити и разработчиков API и MCP.";
+  "Открытая документация сообщества LabourLens — навигатора профессий и отраслей эпохи ИИ-агентов от ARTANOVSKAYA.";
 
 function resolveBuildStamp(): string {
   const cfSha = process.env.CF_PAGES_COMMIT_SHA?.trim();
@@ -45,6 +54,8 @@ export default defineConfig({
     ["link", { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" }],
     ["link", { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" }],
     ["link", { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }],
+    ["link", { rel: "alternate", type: "application/json", title: "LabourLens AI Agent Manifest", href: `${SITE_URL}/agent-manifest.json` }],
+    ["link", { rel: "alternate", type: "text/plain", title: "LabourLens AI Agent Bootloader (llms.txt)", href: `${SITE_URL}/llms.txt` }],
     ["meta", { property: "og:site_name", content: "LabourLens Docs" }],
     ["meta", { property: "og:image", content: `${SITE_URL}/og-labourlens-docs.png` }],
     ["meta", { property: "og:image:width", content: "1200" }],
@@ -67,12 +78,19 @@ export default defineConfig({
     const pageTitle = rawTitle && rawTitle !== "LabourLens Docs"
       ? `${rawTitle} | LabourLens Docs`
       : isRu
-        ? "LabourLens Docs — Документация платформы аналитики рынка труда"
-        : "LabourLens Docs — Global Labour Market Intelligence Documentation";
+        ? "LabourLens Docs — Навигатор профессий и отраслей эпохи ИИ-агентов"
+        : "LabourLens Docs — AI-Era Career, Profession & Industry Navigator";
     const pageDesc =
       pageData.frontmatter?.description?.trim() ||
       pageData.description?.trim() ||
       (isRu ? RU_DEFAULT_DESC : EN_DEFAULT_DESC);
+
+    const publisherOrg = {
+      "@type": "Organization",
+      name: "LabourLens by Artanovskaya",
+      url: `${LIVE_APP_URL}/`,
+      sameAs: [`${ARTANOVSKAYA_URL}/`, COMMUNITY_URL, LINKEDIN_URL, `${SUPPORT_URL}/`],
+    };
 
     const jsonLd = isHome
       ? {
@@ -82,11 +100,7 @@ export default defineConfig({
           url: canonicalUrl,
           inLanguage: isRu ? "ru" : "en",
           description: pageDesc,
-          publisher: {
-            "@type": "Organization",
-            name: "LabourLens by Artanovskaya",
-            url: "https://career.artanovskaya.com/",
-          },
+          publisher: publisherOrg,
         }
       : {
           "@context": "https://schema.org",
@@ -95,11 +109,7 @@ export default defineConfig({
           description: pageDesc,
           url: canonicalUrl,
           inLanguage: isRu ? "ru" : "en",
-          publisher: {
-            "@type": "Organization",
-            name: "LabourLens by Artanovskaya",
-            url: "https://career.artanovskaya.com/",
-          },
+          publisher: publisherOrg,
         };
 
     return [
@@ -118,8 +128,8 @@ export default defineConfig({
         {
           property: "og:image:alt",
           content: isRu
-            ? "Портал документации LabourLens — аналитика рынка труда"
-            : "LabourLens Community Documentation Portal",
+            ? "Портал документации LabourLens — навигатор профессий и отраслей эпохи ИИ-агентов"
+            : "LabourLens Community Documentation — AI-Era Career & Industry Navigator",
         },
       ],
       ["meta", { name: "twitter:title", content: pageTitle }],
@@ -159,15 +169,18 @@ export default defineConfig({
         },
       },
     },
+    socialLinks: [
+      { icon: "linkedin", link: LINKEDIN_URL, ariaLabel: "ARTANOVSKAYA on LinkedIn" },
+    ],
     footer: {
-      message: "LabourLens by Artanovskaya",
+      message: `Community-governed by <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">LabourLens App</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Support</a>`,
       copyright: resolveBuildStamp(),
     },
   },
 
   vite: {
     define: {
-      __LABOURLENS_VP_CACHE_REV__: JSON.stringify("2"),
+      __LABOURLENS_VP_CACHE_REV__: JSON.stringify("3"),
     },
     plugins: [
       {
@@ -185,14 +198,32 @@ export default defineConfig({
         },
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
-            if (req.url?.startsWith("/@fs/")) {
+            const url = req.url ?? "";
+            const pathOnly = url.split("?")[0];
+            const isModuleReq =
+              url.startsWith("/@fs/") ||
+              url.startsWith("/@id/") ||
+              url.startsWith("/@vite/") ||
+              url.startsWith("/.vitepress/cache/") ||
+              /\.(?:vue|js|mjs|ts|mts)$/.test(pathOnly);
+            if (isModuleReq) {
+              // Prevent stale conditional 304 or proxy-cached partial module bodies in dev mode
+              delete req.headers["if-none-match"];
+              delete req.headers["if-modified-since"];
               const origSetHeader = res.setHeader.bind(res);
               res.setHeader = ((name: string, value: number | string | readonly string[]) => {
-                if (name.toLowerCase() === "cache-control") {
-                  return origSetHeader(name, "no-cache");
+                const lower = name.toLowerCase();
+                if (lower === "cache-control") {
+                  return origSetHeader(name, "no-store, no-cache, must-revalidate");
+                }
+                if (lower === "etag" || lower === "last-modified") {
+                  return res;
                 }
                 return origSetHeader(name, value);
               }) as typeof res.setHeader;
+              origSetHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+              origSetHeader("Pragma", "no-cache");
+              origSetHeader("Expires", "0");
             }
             next();
           });
@@ -215,12 +246,25 @@ export default defineConfig({
       description: EN_DEFAULT_DESC,
       themeConfig: {
         nav: [
-          { text: "Start", link: "/guide/getting-started" },
-          { text: "Use Cases", link: "/guide/use-cases" },
-          { text: "Trust & Data", link: "/guide/how-data-works" },
-          { text: "API & MCP", link: "/developers/mcp-guide" },
-          { text: "Community", link: "/guide/community" },
           { text: "Open App", link: `${LIVE_APP_URL}/` },
+          { text: "Start", link: "/guide/getting-started" },
+          { text: "LinkedIn & AI Era", link: "/guide/linkedin-career-pivot" },
+          { text: "Trust & Data", link: "/guide/how-data-works" },
+          {
+            text: "Community",
+            items: [
+              { text: "Constitution & Governance", link: "/guide/governance" },
+              { text: "AI Agent Protocol & Discourse", link: "/guide/agent-protocol" },
+              { text: "Community Rules", link: "/guide/community-rules" },
+              { text: "Contribute & Cite", link: "/guide/community" },
+              { text: "Public Roadmap", link: "/guide/roadmap" },
+              { text: "ARTANOVSKAYA Community ↗", link: COMMUNITY_URL },
+              { text: "ARTANOVSKAYA Education ↗", link: `${ARTANOVSKAYA_URL}/` },
+              { text: "LinkedIn Hub ↗", link: LINKEDIN_URL },
+              { text: "Support Portal ↗", link: `${SUPPORT_URL}/` },
+            ],
+          },
+          { text: "API & MCP", link: "/developers/mcp-guide" },
         ],
         sidebar: {
           "/guide/": EN_SECTIONS,
@@ -259,13 +303,30 @@ export default defineConfig({
           linkText: "Вернуться на главную",
         },
         nav: [
+          { text: "Открыть LabourLens", link: `${LIVE_APP_URL}/` },
           { text: "Старт", link: "/ru/guide/getting-started" },
-          { text: "Сценарии", link: "/ru/guide/use-cases" },
+          { text: "LinkedIn и эра ИИ", link: "/ru/guide/linkedin-career-pivot" },
           { text: "Доверие и данные", link: "/ru/guide/how-data-works" },
+          {
+            text: "Сообщество",
+            items: [
+              { text: "Конституция и управление", link: "/ru/guide/governance" },
+              { text: "Протокол ИИ-агентов и Discourse", link: "/ru/guide/agent-protocol" },
+              { text: "Правила сообщества", link: "/ru/guide/community-rules" },
+              { text: "Участие и цитирование", link: "/ru/guide/community" },
+              { text: "Публичный Roadmap", link: "/ru/guide/roadmap" },
+              { text: "ARTANOVSKAYA Community ↗", link: COMMUNITY_URL },
+              { text: "Обучение ARTANOVSKAYA ↗", link: `${ARTANOVSKAYA_URL}/` },
+              { text: "LinkedIn ↗", link: LINKEDIN_URL },
+              { text: "Поддержка ↗", link: `${SUPPORT_URL}/` },
+            ],
+          },
           { text: "API и MCP", link: "/ru/developers/mcp-guide" },
-          { text: "Комьюнити", link: "/ru/guide/community" },
-          { text: "Открыть платформу", link: `${LIVE_APP_URL}/` },
         ],
+        footer: {
+          message: `Управляется сообществом <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">ARTANOVSKAYA Community</a> · <a href="${LIVE_APP_URL}/" target="_blank" rel="noopener">Платформа LabourLens</a> · <a href="${ARTANOVSKAYA_URL}/" target="_blank" rel="noopener">ARTANOVSKAYA</a> · <a href="${SUPPORT_URL}/" target="_blank" rel="noopener">Поддержка</a>`,
+          copyright: resolveBuildStamp(),
+        },
         sidebar: {
           "/ru/": RU_SECTIONS,
         },

@@ -12,20 +12,20 @@ LabourLens is **not** a job board, resume database, or black-box forecasting too
 
 ---
 
-## 1. Specialists & Job Seekers
+## 1. Specialists & Career Pivoters (Junior to Executive)
 
-**Goal:** Understand which roles, skills, countries, and employers are gaining or losing momentum—without wading through noisy job-board reposts or hype cycles.
+**Goal:** Stop blasting legacy resumes into contracting niches — verify which roles, skills, industries, and employers are alive, transforming, or expanding, and keep adapting even while employed.
 
-### 10-Minute Weekly Career Check
-1. **Check role momentum (`/professions`):** Open your target occupation profile (mapped across **24 O\*NET-SOC 2019** roles) to see recent hiring vs. restructuring coverage, emerging skill mentions, and linked news items.
+### 10-Minute Weekly Career Navigation Check
+1. **Audit role & sector trajectory (`/professions`, `/industries`):** Open your current and adjacent target roles (mapped across **24 O\*NET-SOC 2019** occupations and **8 sectors**) to spot whether hiring signals, restructuring pressure, and AI-tool adoption are strengthening or compressing your niche.
 2. **Spot AI & skills shifts (`/hot` and `/indices`):**
-   - Scan the **Workforce Trend Cloud** on `/hot` to see which topics and clusters are drawing multi-source coverage right now.
-   - Check the **AI & Skills Shift** (`ai-skills-shift`) and **Hiring Momentum** (`hiring-momentum`) scores on `/indices` alongside their 7-day delta (`delta_7d`) and `sample_size`.
-3. **Compare target countries & sectors (`/countries`, `/industries`):** Filter across **14 jurisdictions** and **8 industry sectors** to see where demand, policy changes, or visa/labour-law news are active.
-4. **Screen employers before applying (`/companies`):** Check an employer's **Net Momentum** (hiring signals vs. layoff signals) and read the underlying stories rather than relying on rumors.
+   - Scan the **Workforce Trend Cloud** on `/hot` to see which skill clusters are drawing multi-source coverage right now.
+   - Check **AI & Skills Shift** (`ai-skills-shift`), **Hiring Momentum** (`hiring-momentum`), and **Layoff Pressure** (`layoff-pressure`) on `/indices` alongside `delta_7d` and `sample_size`.
+3. **Compare markets & screen employers (`/countries`, `/companies`):** Filter across **14 jurisdictions** and verify an employer's **Net Momentum** before investing weeks in interviews or relocation.
+4. **Act continuously — never wait for a layoff:** Turn insights into reskilling, modern positioning, independent projects, and a durable social-media presence via [ARTANOVSKAYA](https://www.artanovskaya.com/), form peer alliances in [community.artanovskaya.com](https://community.artanovskaya.com), and execute on [LinkedIn](https://www.linkedin.com/in/artanovskaya/) (see [LabourLens + LinkedIn](/guide/linkedin-career-pivot)).
 
 ### Practical Output
-A grounded shortlist of **2–3 growing skill themes**, **target sectors/regions** with positive hiring coverage, and **employer risk notes** before you invest time in interviews or relocation.
+A grounded career compass: **which legacy niches to avoid**, **2–3 rising skill themes or adjacent roles to pivot into**, **vetted target employers**, and a continuous personal-brand habit.
 
 ---
 

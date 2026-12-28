@@ -1,5 +1,9 @@
 export const SITE_URL = "https://labourlens.pages.dev";
 export const LIVE_APP_URL = "https://career.artanovskaya.com";
+export const ARTANOVSKAYA_URL = "https://www.artanovskaya.com";
+export const COMMUNITY_URL = "https://community.artanovskaya.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/artanovskaya/";
+export const SUPPORT_URL = "https://support.artanovskaya.com";
 
 export const EN_SECTIONS = [
   {
@@ -7,6 +11,7 @@ export const EN_SECTIONS = [
     items: [
       { text: "What Is LabourLens?", link: "/guide/overview" },
       { text: "Start in 5 Minutes", link: "/guide/getting-started" },
+      { text: "LabourLens + LinkedIn (AI Era)", link: "/guide/linkedin-career-pivot" },
       { text: "Why Choose LabourLens?", link: "/guide/why-labourlens" },
       { text: "Who It Helps (Playbooks)", link: "/guide/use-cases" },
     ],
@@ -15,6 +20,7 @@ export const EN_SECTIONS = [
     text: "How to Read the Data",
     items: [
       { text: "How Our Data Works", link: "/guide/how-data-works" },
+      { text: "Core Engine & Connectors (78 Methods)", link: "/guide/ingestion-architecture" },
       { text: "Market Indices (0–100)", link: "/guide/indices" },
       { text: "Countries (14 Markets)", link: "/guide/countries" },
       { text: "Industries (8 Sectors)", link: "/guide/industries" },
@@ -26,8 +32,11 @@ export const EN_SECTIONS = [
     ],
   },
   {
-    text: "Community & Standards",
+    text: "Community & Governance",
     items: [
+      { text: "Constitution & Governance", link: "/guide/governance" },
+      { text: "AI Agent Protocol & Discourse", link: "/guide/agent-protocol" },
+      { text: "Community Rules & Conduct", link: "/guide/community-rules" },
       { text: "How to Contribute & Cite", link: "/guide/community" },
       { text: "Source Intake Rubric", link: "/guide/source-rubric" },
       { text: "Independence & Promo Policy", link: "/guide/advertising-policy" },
@@ -51,6 +60,7 @@ export const RU_SECTIONS = [
     items: [
       { text: "Что такое LabourLens?", link: "/ru/guide/overview" },
       { text: "Старт за 5 минут", link: "/ru/guide/getting-started" },
+      { text: "LabourLens + LinkedIn (Эра ИИ)", link: "/ru/guide/linkedin-career-pivot" },
       { text: "Почему выбирают LabourLens", link: "/ru/guide/why-labourlens" },
       { text: "Кому и как помогает", link: "/ru/guide/use-cases" },
     ],
@@ -59,6 +69,7 @@ export const RU_SECTIONS = [
     text: "Как читать данные",
     items: [
       { text: "Как устроены данные", link: "/ru/guide/how-data-works" },
+      { text: "Ядро и коннекторы (78 методов)", link: "/ru/guide/ingestion-architecture" },
       { text: "Индексы рынка (0–100)", link: "/ru/guide/indices" },
       { text: "Страны (14 рынков)", link: "/ru/guide/countries" },
       { text: "Отрасли (8 секторов)", link: "/ru/guide/industries" },
@@ -70,8 +81,11 @@ export const RU_SECTIONS = [
     ],
   },
   {
-    text: "Комьюнити и стандарты",
+    text: "Комьюнити и управление",
     items: [
+      { text: "Конституция и управление", link: "/ru/guide/governance" },
+      { text: "Протокол ИИ-агентов и Discourse", link: "/ru/guide/agent-protocol" },
+      { text: "Правила и кодекс поведения", link: "/ru/guide/community-rules" },
       { text: "Участие и цитирование", link: "/ru/guide/community" },
       { text: "Критерии отбора источников", link: "/ru/guide/source-rubric" },
       { text: "Независимость и реклама", link: "/ru/guide/advertising-policy" },

@@ -31,6 +31,7 @@ const scanFiles = [
   path.join(docsDir, ".vitepress/site-map.mjs"),
   path.join(docsDir, "public/llms.txt"),
   path.join(docsDir, "public/llms-full.txt"),
+  path.join(docsDir, "public/agent-manifest.json"),
   path.join(docsDir, "public/robots.txt"),
   ...walkMarkdown(docsDir),
 ].filter((p) => fs.existsSync(p));
@@ -40,7 +41,7 @@ const urlToFiles = new Map();
 for (const full of scanFiles) {
   const rel = path.relative(root, full);
   const txt = fs.readFileSync(full, "utf8");
-  for (const m of txt.matchAll(/https?:\/\/[^\s)>"'`]+/g)) {
+  for (const m of txt.matchAll(/https?:\/\/[^\s)>"'`[\]]+/g)) {
     const cleaned = m[0].replace(/[.,;:]+$/, "");
     if (
       cleaned.includes("...") ||

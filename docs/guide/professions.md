@@ -79,6 +79,8 @@ Full O\*NET / ESCO bulk competency imports and regional salary time series remai
 
 ## Related Guides
 
-- [Glossary & FAQ](/guide/glossary) — plain-language explanation of *O\*NET-SOC 2019*
+- [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot) — use profession signals with the 7-Day Career Triage Protocol
+- [Product Roadmap (`NAV-1`..`NAV-4`)](/guide/roadmap) — upcoming Role Lifecycle Signals (`Contracting / Transforming / Expanding`), AI-Agent Impact Panels, and Adjacent Pivot Pathways
 - [Industry Intelligence](/guide/industries) — compare sectors employing these roles
+- [Glossary & FAQ](/guide/glossary) — plain-language explanation of *O\*NET-SOC 2019* and *Role Lifecycle Trajectory*
 - [Editorial Briefings & Trend Cloud](/guide/briefings) — follow fast-moving role keywords on `/hot`

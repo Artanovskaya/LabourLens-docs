@@ -71,6 +71,8 @@ Fast-news sectors like `tech` and `finance` typically receive denser daily media
 
 ## Related Guides
 
+- [LabourLens + LinkedIn (AI Era)](/guide/linkedin-career-pivot) — combine sector velocity with the 7-Day Career Triage Protocol
+- [Product Roadmap (`NAV-1`..`NAV-4`)](/guide/roadmap) — upcoming deterministic Industry & Role Lifecycle trajectories
 - [Company Tracker](/guide/companies) — drill down from sectors to individual employer signals
 - [Profession Intelligence](/guide/professions) — map sector changes to standardized `O*NET-SOC 2019` roles
 - [Country Intelligence](/guide/countries) — examine geographic concentration of workforce signals
