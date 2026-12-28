@@ -26,7 +26,7 @@ Explore governance & templates: [Constitution & Governance](/guide/governance) Â
 
 The community actively regulates source coverage across under-represented countries, industries, and occupations:
 
-1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Language & Extractability, and Cadence & Coverage Gap) and our [Community Rules](/guide/community-rules) (mandatory Conflict-of-Interest disclosure).
+1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Extractability & Format Fit, and Cadence & Coverage Gap) and our [Community Rules](/guide/community-rules) (mandatory Conflict-of-Interest disclosure).
 2. **Verify it has a clean feed.** Confirm that the candidate offers a working RSS/Atom feed or an official statistical release portal with public titles and summaries (no hard paywall).
 3. **Post publicly in [ARTANOVSKAYA Community](https://community.artanovskaya.com)** (category *Source Nominations & Audits*) so peers and Domain Curators can review and upvote â€” or submit quickly via [`/feedback`](https://career.artanovskaya.com/feedback):
 

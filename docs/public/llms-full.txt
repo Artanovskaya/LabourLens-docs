@@ -1644,7 +1644,7 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 - **MUST** ground every factual market claim in verifiable primary sources (`[C#]`), `sample_size`, lookback window (`7d`/`30d`/`90d`), and canonical links.
 - **MUST** treat this documentation portal (`labourlens.pages.dev`) as the **Docs-First Single Source of Truth**.
 - **MUST** deliver engineering features via **2D Phased Delivery** ([Roadmap](/guide/roadmap)): follow vertical echelons (`A → B → C → D → E`) and ship thin horizontal slices (`S1 → S2 → S3 → S4 → S5`) reusing existing core data and Logto auth with zero extra AI load before adding LLM steps, publishing, alerts, or new external integrations.
-- **MUST NOT** hardcode community member counts or unverified layoff statistics (e.g., never write fixed audience sizes like "10,000+").
+- **MUST NOT** hardcode community member counts or unverified layoff statistics (never write fixed audience sizes).
 - **MUST NOT** promise "guaranteed jobs", fabricate exact dates for when a profession will disappear, or present media signal counts as official payroll totals.
 - **MUST NOT** publish private repository paths, admin routes, internal hostnames, or unpublished credentials anywhere in public pages, Discourse posts, or outputs.
 - **MUST NOT** delete existing user discussions or overwrite community contributions when running idempotent provisioning scripts.
@@ -1835,7 +1835,8 @@ To elevate the broader career and workforce-intelligence industry (not just a si
 
 - [Community Constitution & Governance](/guide/governance) — Articles I–VI & North Star Charter
 - [Community Rules & Code of Conduct](/guide/community-rules) — Anti-PR, COI, moderation ladder & appeals
-- [Product Roadmap](/guide/roadmap) — Engineering `Agent Execution Contract`, `Q-1..Q-4`, `NAV-1..NAV-4`, `LI-1..LI-4`
+- [Product Roadmap](/guide/roadmap) — Engineering `Agent Execution Contract`, `L0–L6`, `Q-1..Q-4`, `NAV-1..NAV-4`, `MY-1..MY-4`
+- [Design System (Light / Dark)](/guide/design-system) — Canonical `Inter` typography, hex tokens, Hero gradient & card rules
 - [Public MCP Guide](/developers/mcp-guide) — 13 read-only MCP tool schemas and client configs
 
 ---
@@ -1929,7 +1930,7 @@ Explore governance & templates: [Constitution & Governance](/guide/governance) �
 
 The community actively regulates source coverage across under-represented countries, industries, and occupations:
 
-1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Language & Extractability, and Cadence & Coverage Gap) and our [Community Rules](/guide/community-rules) (mandatory Conflict-of-Interest disclosure).
+1. **Check the scoring rubric first.** Review the [Source Intake Rubric](/guide/source-rubric) (100-point scale covering Institutional Authority, Labour-Market Relevance, Signal-to-Noise Ratio, Extractability & Format Fit, and Cadence & Coverage Gap) and our [Community Rules](/guide/community-rules) (mandatory Conflict-of-Interest disclosure).
 2. **Verify it has a clean feed.** Confirm that the candidate offers a working RSS/Atom feed or an official statistical release portal with public titles and summaries (no hard paywall).
 3. **Post publicly in [ARTANOVSKAYA Community](https://community.artanovskaya.com)** (category *Source Nominations & Audits*) so peers and Domain Curators can review and upvote — or submit quickly via [`/feedback`](https://career.artanovskaya.com/feedback):
 
@@ -2188,6 +2189,109 @@ LabourLens does **not** accept promotional placements for:
 - All placement changes require authenticated editorial approval before going live.
 - Every creation, edit, or toggle across the 5 promo slots is permanently recorded in an immutable, tamper-evident editorial audit trail.
 - Optional language targeting (`all` / `en` / `ru` / `zh`) ensures readers only see offers in an appropriate locale.
+
+---
+
+<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/design-system -->
+Source URL: https://labourlens.pages.dev/guide/design-system
+
+# Design System & Brand Standard (Light / Dark)
+
+This is the single canonical visual standard shared across **LabourLens** and **LabourLens Docs** (`https://labourlens.pages.dev/`), designed so agents and sibling sites apply identical colors, typography, and gradients with zero drift.
+
+---
+
+## 1. Typography Standard
+
+- **Primary UI Font:** `Inter` (weights `400`, `500`, `600`, `700`, `800`, Latin + Cyrillic, `display=swap`).
+- **Monospace Font:** `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace`.
+- **Loading (HTML `<head>`):**
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+```
+
+- **CSS Font Stacks:**
+
+```css
+--font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+--font-sans-ru: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+```
+
+- **Key Type Rules:**
+  - Use `tabular-nums` on every metric, counter, delta, rank, and table number.
+  - Keep promotional/badge copy at **`>= 11px`** (never sub-`11px` micro text on clickable cards).
+  - Body text stays readable at `14px–15px` (`line-height: 1.5–1.6`); Hero titles use `font-bold` with `tracking-[-0.025em]` and `text-balance`.
+
+---
+
+## 2. Color Tokens (`LabourDocs` Preset)
+
+Exact tokens matching VitePress `vars.css` + `custom.css` (`preset id: "labour-docs"`):
+
+| Token | Role | Light | Dark |
+|---|---|---|---|
+| `--bg` | Page Background | `#FFFFFF` | `#1B1B1F` |
+| `--surface` | Card Surface | `#F6F6F7` | `#202127` |
+| `--sidebar` | Sidebar Background | `#F6F6F7` | `#161618` |
+| `--accent` | Primary Brand Accent | `#1D4ED8` | `#60A5FA` |
+
+Additional brand ramp (Docs / VitePress):
+
+| Variable | Light | Dark |
+|---|---|---|
+| `--vp-c-brand-1` | `#1D4ED8` | `#60A5FA` |
+| `--vp-c-brand-2` | `#2563EB` | `#3B82F6` |
+| `--vp-c-brand-3` | `#1E40AF` | `#93C5FD` |
+| `--vp-c-brand-soft` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
+
+**Mandatory Card Surface Rule:**
+- Every neutral content or summary card (including homepage callouts like `Workplace signals`) MUST use **`bg-surface` (`--surface`)** for its background so **Card Surface** theme updates apply uniformly.
+- Never replace `--surface` with low-opacity `bg-accent-softer/60` or `bg-accent-soft/25` (invisible at ~3% alpha). Reserve `--accent` for left stripes (`border-l-4 border-l-accent`), icons, active tabs, and primary CTAs.
+
+---
+
+## 3. Hero Title Gradient
+
+Applied to the primary Hero heading (`.hero-gradient-title` in app, `--vp-home-hero-name-background` in Docs):
+
+```css
+/* Light mode */
+.hero-gradient-title {
+  background-image: linear-gradient(120deg, #1e3a8a 20%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .hero-gradient-title,
+html[data-theme="dark"] .hero-gradient-title {
+  background-image: linear-gradient(120deg, #93c5fd 20%, #5eead4 100%);
+}
+```
+
+---
+
+## 4. Promotional Sidebar Card Rules
+
+- **Dimensions:** `156 × 200+ px` single prominent rotating card (Carbon/IAB sidebar standard).
+- **Rotation:** `10s` interval (`prefers-reduced-motion: reduce` respected, pause on hover and keyboard focus).
+- **Typography:** Badge `11px`, highlight callout (`-30%`, `LIVE`, `NEW`) `18px` bold `tabular-nums`, title `15px` bold (`line-clamp-3`), subtitle `13px` (`line-clamp-4`), full-width CTA `12px`.
+- **No noisy `Ad` text** inside the card; external links emit `rel="noopener noreferrer sponsored"`.
+- **7 Built-in Contrast Themes:** `indigo` (`#4F46E5`), `emerald` (`#059669`), `amber` (`#F59E0B`), `rose` (`#E11D48`), `dark` (`#171717`), `accent` (`var(--accent)`), `surface` (`--surface`), plus custom `#RRGGBB` with automatic WCAG text contrast (`luminance > 0.58`).
+
+---
+
+## 5. Accessibility & QA Checklist for Sibling Sites
+
+- Support both `Light` and `Dark` themes via `data-theme="dark"` / `.dark`.
+- Every interactive control has `focus-visible:ring-2` and semantic HTML (`<section aria-label>`, `aria-pressed`, `aria-current`).
+- Zero horizontal overflow on mobile (`375px`) and desktop (`1440px`) across `EN` and `RU` labels.
+- Test longer `RU` strings visually before shipping.
 
 ---
 

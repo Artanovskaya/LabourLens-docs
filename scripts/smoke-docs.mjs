@@ -73,7 +73,7 @@ try {
     if (body.trim().length < 20) {
       failures.push(`${p}: empty body`);
     }
-    if (/\/admin\b|Portainer|ASUSTOR|ADMIN_PASSWORD|_bmad-output|SidebarPromoSlots\.tsx/i.test(body)) {
+    if (/\/admin\b|\/operators\b|\/editorial\/|Portainer|ASUSTOR|ADMIN_PASSWORD|192\.168\.|127\.0\.0\.1|_bmad-output|\blavatti\/|SidebarPromoSlots\.tsx|\btest-server\b|\.docx\b/i.test(body)) {
       failures.push(`${p}: leaked internal/admin token in served output`);
     }
     if (p === "/agent-manifest.json") {
@@ -81,6 +81,16 @@ try {
         const parsed = JSON.parse(body);
         if (!Array.isArray(parsed?.discourse_blueprint?.categories) || parsed.discourse_blueprint.categories.length !== 6) {
           failures.push(`${p}: invalid discourse_blueprint.categories count`);
+        }
+        if (!Array.isArray(parsed?.idea_lifecycle_pipeline?.stages) || parsed.idea_lifecycle_pipeline.stages.length !== 7) {
+          failures.push(`${p}: invalid idea_lifecycle_pipeline.stages count`);
+        }
+        const weightSum = (parsed?.idea_scoring_weights_v1?.criteria || []).reduce((acc, c) => acc + (c?.weight || 0), 0);
+        if (weightSum !== 100) {
+          failures.push(`${p}: idea_scoring_weights_v1 criteria weights sum to ${weightSum}, expected 100`);
+        }
+        if (parsed?.design_system?.preset_id !== "labour-docs") {
+          failures.push(`${p}: missing design_system block`);
         }
       } catch (err) {
         failures.push(`${p}: invalid JSON (${err.message})`);

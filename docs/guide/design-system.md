@@ -1,5 +1,5 @@
 ---
-description: Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents.
+description: "Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents."
 ---
 
 # Design System & Brand Standard (Light / Dark)
@@ -56,7 +56,7 @@ Additional brand ramp (Docs / VitePress):
 | `--vp-c-brand-soft` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
 
 **Mandatory Card Surface Rule:**
-- Every neutral content or summary card (including homepage callouts like `Workplace signals`) MUST use **`bg-surface` (`--surface`)** for its background so admin **Card Surface** theme updates apply uniformly.
+- Every neutral content or summary card (including homepage callouts like `Workplace signals`) MUST use **`bg-surface` (`--surface`)** for its background so **Card Surface** theme updates apply uniformly.
 - Never replace `--surface` with low-opacity `bg-accent-softer/60` or `bg-accent-soft/25` (invisible at ~3% alpha). Reserve `--accent` for left stripes (`border-l-4 border-l-accent`), icons, active tabs, and primary CTAs.
 
 ---

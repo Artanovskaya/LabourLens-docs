@@ -56,6 +56,7 @@
 - [How to Contribute & Cite](https://labourlens.pages.dev/guide/community): How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports.
 - [Source Intake Rubric](https://labourlens.pages.dev/guide/source-rubric): Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens.
 - [Independence & Promo Policy](https://labourlens.pages.dev/guide/advertising-policy): LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling.
+- [Design System (Light / Dark)](https://labourlens.pages.dev/guide/design-system): Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents.
 - [Public Roadmap](https://labourlens.pages.dev/guide/roadmap): LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4.
 
 ## Connect & Export

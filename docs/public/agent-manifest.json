@@ -356,6 +356,36 @@
     "MY-4": "Canonical S4 alert spec extending historic Track ID D-SUB",
     "D-WAGE": "Displays official wage/vacancy layer built once in CON-2 (Slice S5)"
   },
+  "design_system": {
+    "preset_id": "labour-docs",
+    "spec_url": "https://labourlens.pages.dev/guide/design-system",
+    "font_sans": "Inter (400/500/600/700/800, Latin + Cyrillic, display=swap)",
+    "tabular_nums_required": true,
+    "min_badge_font_px": 11,
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F6F7",
+        "sidebar": "#F6F6F7",
+        "accent": "#1D4ED8",
+        "brand_2": "#2563EB",
+        "brand_3": "#1E40AF"
+      },
+      "dark": {
+        "bg": "#1B1B1F",
+        "surface": "#202127",
+        "sidebar": "#161618",
+        "accent": "#60A5FA",
+        "brand_2": "#3B82F6",
+        "brand_3": "#93C5FD"
+      }
+    },
+    "hero_gradient": {
+      "light": "linear-gradient(120deg, #1e3a8a 20%, #0f766e 100%)",
+      "dark": "linear-gradient(120deg, #93c5fd 20%, #5eead4 100%)"
+    },
+    "card_surface_rule": "All neutral/summary cards MUST use --surface, never low-opacity accent tints."
+  },
   "roadmap_execution_order": {
     "synced_app_commit": "9471f54",
     "echelon_a_data_integrity": [
@@ -520,6 +550,11 @@
           "title": "Independence & Promo Policy",
           "url": "https://labourlens.pages.dev/guide/advertising-policy",
           "description": "LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling."
+        },
+        {
+          "title": "Design System (Light / Dark)",
+          "url": "https://labourlens.pages.dev/guide/design-system",
+          "description": "Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents."
         },
         {
           "title": "Public Roadmap",

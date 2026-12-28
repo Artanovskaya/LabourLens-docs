@@ -170,7 +170,14 @@ for (const full of markdownFiles) {
 
   const fmMatch = txt.match(/^---\n([\s\S]*?)\n---/);
   const descMatch = fmMatch?.[1]?.match(/^description:\s*(.+)$/m);
-  const descValue = descMatch?.[1]?.trim().replace(/^["']|["']$/g, "") ?? "";
+  const rawDesc = descMatch?.[1]?.trim() ?? "";
+  const isQuotedDesc =
+    (rawDesc.startsWith('"') && rawDesc.endsWith('"')) ||
+    (rawDesc.startsWith("'") && rawDesc.endsWith("'"));
+  if (rawDesc && !isQuotedDesc && rawDesc.includes(": ")) {
+    errors.push(`${rel}: frontmatter 'description' contains an unquoted ': ' (wrap value in quotes for valid YAML)`);
+  }
+  const descValue = rawDesc.replace(/^["']|["']$/g, "");
   if (descValue.length < 60) {
     errors.push(`${rel}: missing or too-short frontmatter 'description' (>= 60 chars required for SEO/OG)`);
   }

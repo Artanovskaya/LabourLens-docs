@@ -35,7 +35,7 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 - **MUST** ground every factual market claim in verifiable primary sources (`[C#]`), `sample_size`, lookback window (`7d`/`30d`/`90d`), and canonical links.
 - **MUST** treat this documentation portal (`labourlens.pages.dev`) as the **Docs-First Single Source of Truth**.
 - **MUST** deliver engineering features via **2D Phased Delivery** ([Roadmap](/guide/roadmap)): follow vertical echelons (`A → B → C → D → E`) and ship thin horizontal slices (`S1 → S2 → S3 → S4 → S5`) reusing existing core data and Logto auth with zero extra AI load before adding LLM steps, publishing, alerts, or new external integrations.
-- **MUST NOT** hardcode community member counts or unverified layoff statistics (e.g., never write fixed audience sizes like "10,000+").
+- **MUST NOT** hardcode community member counts or unverified layoff statistics (never write fixed audience sizes).
 - **MUST NOT** promise "guaranteed jobs", fabricate exact dates for when a profession will disappear, or present media signal counts as official payroll totals.
 - **MUST NOT** publish private repository paths, admin routes, internal hostnames, or unpublished credentials anywhere in public pages, Discourse posts, or outputs.
 - **MUST NOT** delete existing user discussions or overwrite community contributions when running idempotent provisioning scripts.
@@ -226,5 +226,6 @@ To elevate the broader career and workforce-intelligence industry (not just a si
 
 - [Community Constitution & Governance](/guide/governance) — Articles I–VI & North Star Charter
 - [Community Rules & Code of Conduct](/guide/community-rules) — Anti-PR, COI, moderation ladder & appeals
-- [Product Roadmap](/guide/roadmap) — Engineering `Agent Execution Contract`, `Q-1..Q-4`, `NAV-1..NAV-4`, `LI-1..LI-4`
+- [Product Roadmap](/guide/roadmap) — Engineering `Agent Execution Contract`, `L0–L6`, `Q-1..Q-4`, `NAV-1..NAV-4`, `MY-1..MY-4`
+- [Design System (Light / Dark)](/guide/design-system) — Canonical `Inter` typography, hex tokens, Hero gradient & card rules
 - [Public MCP Guide](/developers/mcp-guide) — 13 read-only MCP tool schemas and client configs

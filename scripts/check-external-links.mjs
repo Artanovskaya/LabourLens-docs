@@ -61,6 +61,12 @@ for (const full of scanFiles) {
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") continue;
     if (PLACEHOLDER_HOSTS.has(parsed.hostname)) continue;
     if (parsed.hostname === "schema.org" && parsed.pathname === "/") continue;
+    if (
+      (parsed.hostname === "fonts.googleapis.com" || parsed.hostname === "fonts.gstatic.com") &&
+      parsed.pathname === "/"
+    ) {
+      continue;
+    }
     if (liveOnly && !LIVE_HOSTS.has(parsed.hostname)) continue;
     if (skipSelfPages && parsed.hostname === "labourlens.pages.dev") continue;
 
