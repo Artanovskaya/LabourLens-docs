@@ -56,6 +56,17 @@ export default defineConfig({
         ru: { label: 'Русский', lang: 'ru' },
       },
       routeMiddleware: './src/routeData.ts',
+      social: [
+        {
+          icon: 'linkedin',
+          label: 'ARTANOVSKAYA on LinkedIn',
+          href: 'https://www.linkedin.com/in/artanovskaya/',
+        },
+      ],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+      },
       sidebar: [
         {
           label: 'Why LabourLens',

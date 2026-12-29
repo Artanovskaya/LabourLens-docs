@@ -1,0 +1,231 @@
+---
+import type { NavLinkItem } from '../data/navigation';
+
+interface Props {
+  id: string;
+  label: string;
+  internalLinks: NavLinkItem[];
+  externalLinks: NavLinkItem[];
+  variant: 'desktop' | 'mobile';
+}
+
+const { id, label, internalLinks, externalLinks, variant } = Astro.props;
+---
+
+<ll-community-disclosure class={`ll-disclosure ll-disclosure--${variant}`} data-variant={variant}>
+  <button
+    type="button"
+    class="ll-disclosure-trigger"
+    aria-expanded="false"
+    aria-controls={id}
+    data-ll-community-toggle={variant}
+  >
+    <span>{label}</span>
+    <svg class="ll-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div id={id} class="ll-disclosure-panel" hidden data-ll-community-panel={variant}>
+    <ul class="ll-disclosure-list">
+      {internalLinks.map((item) => (
+        <li>
+          <a href={item.href} class="ll-disclosure-link">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <hr class="ll-community-divider" data-ll-community-divider />
+    <ul class="ll-disclosure-list">
+      {externalLinks.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="ll-disclosure-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</ll-community-disclosure>
+
+<script>
+  class LLCommunityDisclosure extends HTMLElement {
+    private button: HTMLButtonElement | null = null;
+    private panel: HTMLElement | null = null;
+    private isDesktop = false;
+
+    connectedCallback() {
+      this.button = this.querySelector<HTMLButtonElement>('button[aria-controls]');
+      this.panel = this.querySelector<HTMLElement>('.ll-disclosure-panel');
+      this.isDesktop = this.dataset.variant === 'desktop';
+      if (!this.button || !this.panel) return;
+
+      this.button.addEventListener('click', this.onToggle);
+      this.addEventListener('keydown', this.onKeyDown);
+      if (this.isDesktop) {
+        this.addEventListener('focusout', this.onFocusOut);
+        document.addEventListener('pointerdown', this.onOutsidePointerDown);
+      }
+    }
+
+    disconnectedCallback() {
+      if (this.isDesktop) {
+        document.removeEventListener('pointerdown', this.onOutsidePointerDown);
+      }
+    }
+
+    private setOpen(open: boolean) {
+      if (!this.button || !this.panel) return;
+      this.button.setAttribute('aria-expanded', String(open));
+      this.panel.hidden = !open;
+    }
+
+    private isOpen(): boolean {
+      return this.button?.getAttribute('aria-expanded') === 'true';
+    }
+
+    private onToggle = () => {
+      this.setOpen(!this.isOpen());
+    };
+
+    private onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && this.isOpen()) {
+        event.preventDefault();
+        this.setOpen(false);
+        this.button?.focus();
+      }
+    };
+
+    private onFocusOut = (event: FocusEvent) => {
+      if (!this.isOpen()) return;
+      const next = event.relatedTarget as Node | null;
+      if (next && !this.contains(next)) {
+        this.setOpen(false);
+      }
+    };
+
+    private onOutsidePointerDown = (event: PointerEvent) => {
+      if (!this.isOpen()) return;
+      const target = event.target as Node | null;
+      if (target && !this.contains(target)) {
+        this.setOpen(false);
+      }
+    };
+  }
+
+  if (!customElements.get('ll-community-disclosure')) {
+    customElements.define('ll-community-disclosure', LLCommunityDisclosure);
+  }
+</script>
+
+<style>
+  .ll-disclosure {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  .ll-disclosure--mobile {
+    display: flex;
+    width: 100%;
+  }
+
+  .ll-disclosure-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--sl-color-gray-1);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 0.35rem 0.25rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ll-disclosure--mobile .ll-disclosure-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.5rem 0.25rem;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-white);
+  }
+
+  .ll-disclosure-trigger:hover {
+    color: var(--sl-color-text-accent);
+  }
+
+  .ll-disclosure-trigger:focus-visible,
+  .ll-disclosure-link:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .ll-chevron {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  .ll-disclosure-trigger[aria-expanded='true'] .ll-chevron {
+    transform: rotate(180deg);
+  }
+
+  .ll-disclosure--desktop .ll-disclosure-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: calc(var(--sl-z-index-navbar) + 10);
+    min-width: 18rem;
+    max-width: min(22rem, calc(100vw - 2rem));
+    padding: 0.5rem;
+    border: 1px solid var(--sl-color-hairline-shade);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-bg-nav);
+    box-shadow: var(--sl-shadow-md);
+  }
+
+  .ll-disclosure--mobile .ll-disclosure-panel {
+    padding: 0.25rem 0 0.5rem 0.75rem;
+  }
+
+  .ll-disclosure-panel[hidden] {
+    display: none;
+  }
+
+  .ll-disclosure-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .ll-disclosure-link {
+    display: block;
+    padding: 0.4rem 0.625rem;
+    border-radius: 0.375rem;
+    color: var(--sl-color-gray-1);
+    text-decoration: none;
+    font-size: var(--sl-text-sm);
+    line-height: 1.35;
+  }
+
+  .ll-disclosure-link:hover {
+    background-color: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+  }
+
+  .ll-community-divider {
+    border: 0;
+    border-top: 1px solid var(--sl-color-hairline);
+    margin: 0.4rem 0.25rem;
+  }
+</style>
