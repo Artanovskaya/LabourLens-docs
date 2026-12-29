@@ -45,11 +45,21 @@ if (fs.existsSync(ruHtml)) {
   fail('dist/ru.html still exists (expected rename to dist/ru/index.html)');
 }
 
-// 3. Verify dist/sitemap-0.xml invariants
+// 3. Verify dist/sitemap-0.xml and sync byte-identical dist/sitemap.xml
 const sitemap0Path = path.join(distDir, 'sitemap-0.xml');
+const sitemapXmlPath = path.join(distDir, 'sitemap.xml');
+const sitemapIndexPath = path.join(distDir, 'sitemap-index.xml');
 if (!fs.existsSync(sitemap0Path)) {
   fail('dist/sitemap-0.xml is missing');
 }
+if (!fs.existsSync(sitemapIndexPath)) {
+  fail('dist/sitemap-index.xml is missing');
+}
+const sitemapIndex = fs.readFileSync(sitemapIndexPath, 'utf8');
+if (!sitemapIndex.includes('https://labourlens.artanovskaya.com/sitemap-0.xml')) {
+  fail('dist/sitemap-index.xml does not reference https://labourlens.artanovskaya.com/sitemap-0.xml');
+}
+
 const sitemap0 = fs.readFileSync(sitemap0Path, 'utf8');
 if (!sitemap0.includes('https://labourlens.artanovskaya.com/ru/</loc>')) {
   fail('dist/sitemap-0.xml missing https://labourlens.artanovskaya.com/ru/</loc>');
@@ -61,35 +71,87 @@ if (sitemap0.includes('.html')) {
   fail('dist/sitemap-0.xml contains .html');
 }
 
+fs.copyFileSync(sitemap0Path, sitemapXmlPath);
+const sitemap0Buf = fs.readFileSync(sitemap0Path);
+const sitemapXmlBuf = fs.readFileSync(sitemapXmlPath);
+if (!sitemap0Buf.equals(sitemapXmlBuf)) {
+  fail('dist/sitemap.xml is not byte-identical to dist/sitemap-0.xml');
+}
+if (!sitemapXmlBuf.toString('utf8').includes('<urlset')) {
+  fail('dist/sitemap.xml is not valid sitemap XML');
+}
+
 const sitemapLocs = new Set(
   Array.from(sitemap0.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1])
 );
 
-// 4. Verify canonical in all 4 built HTML files
+// 4. Verify canonical, hreflang, og:url, JSON-LD, and LanguageSelect in all 4 built HTML files
 const htmlTargets = [
-  path.join(distDir, 'index.html'),
-  path.join(distDir, 'guide', 'overview.html'),
-  path.join(distDir, 'ru', 'index.html'),
-  path.join(distDir, 'ru', 'guide', 'overview.html'),
+  { file: path.join(distDir, 'index.html'), isHome: true },
+  { file: path.join(distDir, 'guide', 'overview.html'), isHome: false },
+  { file: path.join(distDir, 'ru', 'index.html'), isHome: true },
+  { file: path.join(distDir, 'ru', 'guide', 'overview.html'), isHome: false },
 ];
 
-for (const htmlFile of htmlTargets) {
+for (const { file: htmlFile, isHome } of htmlTargets) {
   if (!fs.existsSync(htmlFile)) {
     fail(`Missing built HTML file: ${htmlFile}`);
   }
   const html = fs.readFileSync(htmlFile, 'utf8');
-  const match =
-    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ||
-    html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i);
-  if (!match) {
-    fail(`Missing <link rel="canonical"> in ${htmlFile}`);
+
+  const canonicalMatches = Array.from(
+    html.matchAll(/<link[^>]+rel=["']canonical["'][^>]*>/gi),
+    (m) => m[0]
+  );
+  if (canonicalMatches.length !== 1) {
+    fail(`Expected exactly 1 canonical tag in ${htmlFile}, got ${canonicalMatches.length}`);
   }
-  const canonical = match[1];
-  if (canonical.includes('.html')) {
-    fail(`Canonical contains .html in ${htmlFile}: ${canonical}`);
+  const canonical = (canonicalMatches[0].match(/href=["']([^"']+)["']/i) || [])[1];
+  if (!canonical || canonical.includes('.html')) {
+    fail(`Invalid canonical in ${htmlFile}: ${canonical}`);
   }
   if (!sitemapLocs.has(canonical)) {
     fail(`Canonical ${canonical} in ${htmlFile} not found in dist/sitemap-0.xml`);
+  }
+
+  for (const altMatch of html.matchAll(/<link[^>]+rel=["']alternate["'][^>]*>/gi)) {
+    const tag = altMatch[0];
+    if (tag.includes('hreflang=')) {
+      const href = (tag.match(/href=["']([^"']+)["']/i) || [])[1] || '';
+      if (href.includes('.html')) {
+        fail(`Hreflang contains .html in ${htmlFile}: ${href}`);
+      }
+    }
+  }
+
+  const ogUrlMatch =
+    html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/i) ||
+    html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:url["']/i);
+  if (!ogUrlMatch || ogUrlMatch[1].includes('.html')) {
+    fail(`Invalid og:url in ${htmlFile}: ${ogUrlMatch?.[1]}`);
+  }
+
+  const jsonLdMatches = Array.from(
+    html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
+    (m) => m[1]
+  );
+  if (jsonLdMatches.length !== 1) {
+    fail(`Expected exactly 1 JSON-LD block in ${htmlFile}, got ${jsonLdMatches.length}`);
+  }
+  const parsedLd = JSON.parse(jsonLdMatches[0]);
+  const expectedType = isHome ? 'WebSite' : 'TechArticle';
+  if (parsedLd['@type'] !== expectedType) {
+    fail(`Expected JSON-LD @type=${expectedType} in ${htmlFile}, got ${parsedLd['@type']}`);
+  }
+
+  const langSelectMatch = html.match(/<starlight-lang-select\b[^>]*>[\s\S]*?<\/starlight-lang-select>/i);
+  if (!langSelectMatch) {
+    fail(`Missing <starlight-lang-select> in ${htmlFile}`);
+  }
+  for (const optMatch of langSelectMatch[0].matchAll(/<option[^>]+value=["']([^"']+)["']/gi)) {
+    if (optMatch[1].includes('.html')) {
+      fail(`LanguageSelect option contains .html in ${htmlFile}: ${optMatch[1]}`);
+    }
   }
 }
 
@@ -113,7 +175,7 @@ if (!fs.existsSync(fragmentDir)) {
 for (const file of fs.readdirSync(fragmentDir)) {
   if (!file.endsWith('.pf_fragment')) continue;
   const buf = fs.readFileSync(path.join(fragmentDir, file));
-  let text = buf.toString('utf8');
+  const text = buf.toString('utf8');
   if (text.includes('/ru.html')) {
     fail(`Dead /ru.html reference found in Pagefind fragment ${file}`);
   }
@@ -127,4 +189,4 @@ for (const file of fs.readdirSync(fragmentDir)) {
   }
 }
 
-console.log('postbuild-option-b: all Option B invariants verified.');
+console.log('postbuild-option-b: all Option B, sitemap.xml, SEO, JSON-LD, LanguageSelect & Pagefind invariants verified.');

@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sidebar } from './src/data/sidebar';
 
 function walkHtml(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -55,6 +56,8 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         ru: { label: 'Русский', lang: 'ru' },
       },
+      lastUpdated: true,
+      customCss: ['@fontsource-variable/inter', './src/styles/labour-docs.css'],
       routeMiddleware: './src/routeData.ts',
       social: [
         {
@@ -66,14 +69,10 @@ export default defineConfig({
       components: {
         Header: './src/components/Header.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+        Footer: './src/components/Footer.astro',
+        LanguageSelect: './src/components/LanguageSelect.astro',
       },
-      sidebar: [
-        {
-          label: 'Why LabourLens',
-          translations: { ru: 'Зачем LabourLens' },
-          items: [{ slug: 'guide/overview' }],
-        },
-      ],
+      sidebar,
     }),
   ],
 });

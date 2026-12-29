@@ -1,0 +1,140 @@
+---
+import config from 'virtual:starlight/user-config';
+import { Icon } from '@astrojs/starlight/components';
+
+const locales = config.locales ?? {};
+
+function toBasePath(rawPathname: string): string {
+  let path = rawPathname || '/';
+  if (path.endsWith('.html')) {
+    path = path.slice(0, -'.html'.length);
+  }
+  if (path === '/index') {
+    path = '/';
+  } else if (path.endsWith('/index')) {
+    path = path.slice(0, -'/index'.length) || '/';
+  }
+  if (path === '/ru' || path === '/ru/') {
+    return '/';
+  }
+  if (path.startsWith('/ru/')) {
+    return path.slice('/ru'.length) || '/';
+  }
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
+function localizedHref(localeKey: string, basePath: string): string {
+  if (localeKey === 'root' || localeKey === 'en') {
+    return basePath;
+  }
+  return basePath === '/' ? `/${localeKey}/` : `/${localeKey}${basePath}`;
+}
+
+const currentLocale = Astro.locals.starlightRoute.locale ?? 'root';
+const basePath = toBasePath(Astro.url.pathname);
+const entries = Object.entries(locales);
+const showPicker = entries.length > 1;
+const accessibleLabel = Astro.locals.t('languageSelect.accessibleLabel');
+---
+
+{
+  showPicker && (
+    <starlight-lang-select>
+      <label>
+        <span class="sr-only">{accessibleLabel}</span>
+        <Icon name="translate" class="icon label-icon" />
+        <select value={localizedHref(currentLocale, basePath)} autocomplete="off">
+          {entries.map(([key, localeConfig]) => {
+            const href = localizedHref(key, basePath);
+            const selected =
+              key === currentLocale || (key === 'root' && currentLocale === 'en');
+            return (
+              <option value={href} selected={selected}>
+                {localeConfig?.label ?? key}
+              </option>
+            );
+          })}
+        </select>
+        <Icon name="down-caret" class="icon caret" />
+      </label>
+    </starlight-lang-select>
+  )
+}
+
+<script>
+  class StarlightLanguageSelect extends HTMLElement {
+    constructor() {
+      super();
+      const select = this.querySelector('select');
+      if (select) {
+        select.addEventListener('change', (e) => {
+          if (e.currentTarget instanceof HTMLSelectElement) {
+            window.location.pathname = e.currentTarget.value;
+          }
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          const selected = select.querySelector('option[selected]');
+          if (selected instanceof HTMLOptionElement) {
+            select.value = selected.value;
+          }
+        });
+      }
+    }
+  }
+  if (!customElements.get('starlight-lang-select')) {
+    customElements.define('starlight-lang-select', StarlightLanguageSelect);
+  }
+</script>
+
+<style>
+  label {
+    --sl-select-width: 7em;
+    --sl-label-icon-size: 1.25em;
+    --sl-caret-size: 1.25em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--sl-color-gray-1);
+  }
+  label:hover {
+    color: var(--sl-color-gray-2);
+  }
+  .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .label-icon {
+    font-size: var(--sl-label-icon-size);
+    inset-inline-start: 0;
+  }
+  .caret {
+    font-size: var(--sl-caret-size);
+    inset-inline-end: 0;
+  }
+  select {
+    border: 0;
+    padding-block: 0.625rem;
+    padding-inline: calc(var(--sl-label-icon-size) + 0.375rem) calc(var(--sl-caret-size) + 0.25rem);
+    width: var(--sl-select-width);
+    background-color: transparent;
+    text-overflow: ellipsis;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+  }
+  option {
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-gray-1);
+  }
+  @media (min-width: 50rem) {
+    select {
+      font-size: var(--sl-text-sm);
+    }
+  }
+</style>
