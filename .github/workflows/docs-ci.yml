@@ -47,7 +47,7 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Verify llms.txt & llms-full.txt sync
         run: npm run docs:llms:check
@@ -55,16 +55,14 @@ jobs:
       - name: Run offline static security, parity, SEO & drift checks
         run: npm run docs:check
 
-      - name: Build docs target (docs/.vitepress/dist)
+      - name: Build VitePress docs target (docs/.vitepress/dist)
         run: npm run docs:build
 
-      - name: Build Cloudflare root target (.vitepress/dist)
-        run: npm run build
+      - name: Verify custom theme in VitePress build output
+        run: grep -q "1d4ed8" docs/.vitepress/dist/assets/*.css
 
-      - name: Verify custom theme in both build outputs
-        run: |
-          grep -q "1d4ed8" docs/.vitepress/dist/assets/*.css
-          grep -q "1d4ed8" .vitepress/dist/assets/*.css
+      - name: Build Astro Starlight PoC target (dist)
+        run: npm run build
 
       - name: Run local preview HTTP 200 & zero-leak smoke test
         run: npm run docs:smoke
