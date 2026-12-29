@@ -6,7 +6,7 @@
   "description": "LabourLens documentation portal (VitePress)",
   "scripts": {
     "dev": "vitepress dev docs --force --port 3000 --host 0.0.0.0",
-    "build": "astro build",
+    "build": "astro build && node scripts/postbuild-option-b.mjs",
     "astro:dev": "astro dev",
     "astro:preview": "astro preview",
     "preview": "vitepress preview docs --port 3000 --host 0.0.0.0",
