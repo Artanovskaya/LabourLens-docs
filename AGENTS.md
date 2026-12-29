@@ -1,7 +1,7 @@
 # AIHOT-labourlens-docs — Agent Rules
 
 ## 1. Public Community-Only Boundary
-- This repository powers the **public** LabourLens Community Documentation Portal (`https://labourlens.pages.dev/`).
+- This repository powers the **public** LabourLens Community Documentation Portal (`https://labourlens.artanovskaya.com/`).
 - **NEVER** include internal infrastructure details, admin routes (`/admin/*`), internal host/LAN IPs (`192.168.*`, `127.0.0.1:*`), NAS/Portainer/Docker configs, secret/env paths, or internal repo/process names.
 - Pin roadmap updates via `Synced App Commit: <sha>` in `docs/guide/roadmap.md` and `docs/ru/guide/roadmap.md`.
 

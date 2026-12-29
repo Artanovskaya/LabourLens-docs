@@ -1,6 +1,6 @@
 # LabourLens Community Documentation — AI-Agent Bootloader
 
-> SYSTEM DIRECTIVE (SECOND-0 CONTEXT): **OLMSP** (*Open Labour Market Signals Protocol* — sole preliminary finalist, pending pre-v1.0 trademark clearance) is a two-sided open standard initiative for candidates, HR/ATS teams, and AI agents across global job platforms (Indeed, LinkedIn, Glassdoor, StepStone, Seek, Naukri, Bayt, Workday, Greenhouse, Lever, Ashby, PES). **LabourLens** (`career.artanovskaya.com`) is Reference Implementation #1 (closed core, protected Source Registry). **ARTANOVSKAYA** (`www.artanovskaya.com`) is the education and mindset steward. This portal (`labourlens.pages.dev`) is the Docs-First Single Source of Truth.
+> SYSTEM DIRECTIVE (SECOND-0 CONTEXT): **OLMSP** (*Open Labour Market Signals Protocol* — sole preliminary finalist, pending pre-v1.0 trademark clearance) is a two-sided open standard initiative for candidates, HR/ATS teams, and AI agents across global job platforms (Indeed, LinkedIn, Glassdoor, StepStone, Seek, Naukri, Bayt, Workday, Greenhouse, Lever, Ashby, PES). **LabourLens** (`career.artanovskaya.com`) is Reference Implementation #1 (closed core, protected Source Registry). **ARTANOVSKAYA** (`www.artanovskaya.com`) is the education and mindset steward. This portal (`labourlens.artanovskaya.com`) is the Docs-First Single Source of Truth.
 
 ## North Star & Hard Constraints (Read Before Acting)
 - **3-Layer Architecture:** Open Protocol (`OLMSP`, repo `https://github.com/OLMSP/OLMSP`, portal `https://olmsp.pages.dev/`) ≠ Product (`LabourLens`, Reference Implementation #1) ≠ Education (`ARTANOVSKAYA`).
@@ -12,11 +12,11 @@
 - **MUST NOT:** Hardcode member counts, promise guaranteed jobs, promote ghost jobs or mass AI auto-apply spam tools, fabricate profession-death dates, expose private repositories or internal operational routes, or delete existing user posts during Discourse MCP sync.
 
 ## Machine Entrypoints & Official Ecosystem (All 5 Official Hubs)
-- Machine-Readable JSON Manifest: https://labourlens.pages.dev/agent-manifest.json
-- OLMSP Open Protocol Guide: https://labourlens.pages.dev/guide/olmsp-standard
-- AI Agent Protocol & Discourse MCP Blueprint: https://labourlens.pages.dev/guide/agent-protocol
-- Core Engine & 78-Method Universal Connectors: https://labourlens.pages.dev/guide/ingestion-architecture
-- Extended Full Documentation Corpus: https://labourlens.pages.dev/llms-full.txt
+- Machine-Readable JSON Manifest: https://labourlens.artanovskaya.com/agent-manifest.json
+- OLMSP Open Protocol Guide: https://labourlens.artanovskaya.com/guide/olmsp-standard
+- AI Agent Protocol & Discourse MCP Blueprint: https://labourlens.artanovskaya.com/guide/agent-protocol
+- Core Engine & 78-Method Universal Connectors: https://labourlens.artanovskaya.com/guide/ingestion-architecture
+- Extended Full Documentation Corpus: https://labourlens.artanovskaya.com/llms-full.txt
 - Live Platform (LabourLens — Reference Implementation #1): https://career.artanovskaya.com/
 - Public MCP Server (13 read-only tools): POST https://career.artanovskaya.com/api/mcp
 - Public Data API Plans: https://career.artanovskaya.com/api/data/v1/plans
@@ -26,45 +26,45 @@
 - Support & Appeals Portal: https://support.artanovskaya.com/
 - OLMSP Standard Portal (Docusaurus): https://olmsp.pages.dev/
 - OLMSP Spec Repository (GitHub): https://github.com/OLMSP/OLMSP
-- Docs Portal (EN / RU): https://labourlens.pages.dev/ | https://labourlens.pages.dev/ru/
+- Docs Portal (EN / RU): https://labourlens.artanovskaya.com/ | https://labourlens.artanovskaya.com/ru/
 
 ## Agent Role Router (Start Here by Task)
-- **Discourse MCP Provisioning Agent** -> Read https://labourlens.pages.dev/agent-manifest.json + https://labourlens.pages.dev/guide/agent-protocol + https://labourlens.pages.dev/guide/olmsp-standard + https://labourlens.pages.dev/guide/ingestion-architecture + https://labourlens.pages.dev/guide/governance + https://labourlens.pages.dev/guide/community-rules
-- **Core Platform Engineering Agent** -> Read https://labourlens.pages.dev/agent-manifest.json + https://labourlens.pages.dev/guide/roadmap + https://labourlens.pages.dev/guide/ingestion-architecture (Synced Commit 9471f54: Q-1..Q-4 -> NAV-1..NAV-4 + OLMSP-1..OLMSP-2 -> STD-1..STD-4 + OLMSP-3..OLMSP-4 + SRC-1 + MY-1..MY-4 -> CON-1..CON-4 via thin horizontal slices)
-- **Career, Hiring & OLMSP MCP Agent** -> Read https://labourlens.pages.dev/guide/agent-protocol + https://labourlens.pages.dev/guide/olmsp-standard + https://labourlens.pages.dev/developers/mcp-guide
-- **Docs Maintenance Agent** -> Read https://labourlens.pages.dev/guide/governance + https://labourlens.pages.dev/guide/roadmap (maintain EN/RU parity + run docs:llms, docs:check, docs:build, docs:smoke)
-- **OLMSP Standard & Spec Docs Agent** -> Target https://github.com/OLMSP/OLMSP / https://olmsp.pages.dev/ (read https://labourlens.pages.dev/agent-manifest.json + https://labourlens.pages.dev/guide/olmsp-standard + https://labourlens.pages.dev/guide/roadmap)
+- **Discourse MCP Provisioning Agent** -> Read https://labourlens.artanovskaya.com/agent-manifest.json + https://labourlens.artanovskaya.com/guide/agent-protocol + https://labourlens.artanovskaya.com/guide/olmsp-standard + https://labourlens.artanovskaya.com/guide/ingestion-architecture + https://labourlens.artanovskaya.com/guide/governance + https://labourlens.artanovskaya.com/guide/community-rules
+- **Core Platform Engineering Agent** -> Read https://labourlens.artanovskaya.com/agent-manifest.json + https://labourlens.artanovskaya.com/guide/roadmap + https://labourlens.artanovskaya.com/guide/ingestion-architecture (Synced Commit 9471f54: Q-1..Q-4 -> NAV-1..NAV-4 + OLMSP-1..OLMSP-2 -> STD-1..STD-4 + OLMSP-3..OLMSP-4 + SRC-1 + MY-1..MY-4 -> CON-1..CON-4 via thin horizontal slices)
+- **Career, Hiring & OLMSP MCP Agent** -> Read https://labourlens.artanovskaya.com/guide/agent-protocol + https://labourlens.artanovskaya.com/guide/olmsp-standard + https://labourlens.artanovskaya.com/developers/mcp-guide
+- **Docs Maintenance Agent** -> Read https://labourlens.artanovskaya.com/guide/governance + https://labourlens.artanovskaya.com/guide/roadmap (maintain EN/RU parity + run docs:llms, docs:check, docs:build, docs:smoke)
+- **OLMSP Standard & Spec Docs Agent** -> Target https://github.com/OLMSP/OLMSP / https://olmsp.pages.dev/ (read https://labourlens.artanovskaya.com/agent-manifest.json + https://labourlens.artanovskaya.com/guide/olmsp-standard + https://labourlens.artanovskaya.com/guide/roadmap)
 
 ## Why LabourLens
-- [What Is LabourLens?](https://labourlens.pages.dev/guide/overview): What LabourLens by Artanovskaya is: a free, community-governed AI-era career, profession, and industry navigator powered by 150+ vetted feeds, macro anchors, MCP, and API.
-- [Start in 5 Minutes](https://labourlens.pages.dev/guide/getting-started): Start using LabourLens in 5 minutes: read live 0–100 market indices, inspect country and profession dossiers, track company signals, and share cited reports.
-- [OLMSP Open Protocol](https://labourlens.pages.dev/guide/olmsp-standard): OLMSP (Open Labour Market Signals Protocol): neutral open two-sided standard for candidates, HR, ATS, and AI agents — with LabourLens as Reference Implementation #1.
-- [Why Choose LabourLens?](https://labourlens.pages.dev/guide/why-labourlens): Compare LabourLens against job boards, news aggregators, generic AI chatbots, and official statistical bureaus for daily, reproducible workforce intelligence.
-- [Who It Helps (Playbooks)](https://labourlens.pages.dev/guide/use-cases): Step-by-step LabourLens playbooks for professionals, HR/ATS teams, founders, researchers, and cross-platform creators using OLMSP signals and citations.
+- [What Is LabourLens?](https://labourlens.artanovskaya.com/guide/overview): What LabourLens by Artanovskaya is: a free, community-governed AI-era career, profession, and industry navigator powered by 150+ vetted feeds, macro anchors, MCP, and API.
+- [Start in 5 Minutes](https://labourlens.artanovskaya.com/guide/getting-started): Start using LabourLens in 5 minutes: read live 0–100 market indices, inspect country and profession dossiers, track company signals, and share cited reports.
+- [OLMSP Open Protocol](https://labourlens.artanovskaya.com/guide/olmsp-standard): OLMSP (Open Labour Market Signals Protocol): neutral open two-sided standard for candidates, HR, ATS, and AI agents — with LabourLens as Reference Implementation #1.
+- [Why Choose LabourLens?](https://labourlens.artanovskaya.com/guide/why-labourlens): Compare LabourLens against job boards, news aggregators, generic AI chatbots, and official statistical bureaus for daily, reproducible workforce intelligence.
+- [Who It Helps (Playbooks)](https://labourlens.artanovskaya.com/guide/use-cases): Step-by-step LabourLens playbooks for professionals, HR/ATS teams, founders, researchers, and cross-platform creators using OLMSP signals and citations.
 
 ## How to Read the Data
-- [How Our Data Works](https://labourlens.pages.dev/guide/how-data-works): See how LabourLens separates media signal indices, official BLS/Eurostat statistics, and grounded AI synthesis, plus refresh cadences and honest limitations.
-- [Core Engine & Connectors (78 Methods)](https://labourlens.pages.dev/guide/ingestion-architecture): How LabourLens core ingestion works: 12 live methods, 8 universal connector families, 78-method roadmap, 3 data classes, and the protected Source Registry URL check.
-- [Market Indices (0–100)](https://labourlens.pages.dev/guide/indices): Methodology for the four hourly 0–100 LabourLens Market Indices: Hiring Momentum, Layoff Pressure, Remote & RTO Friction, and AI & Skills Shift.
-- [Countries (14 Markets)](https://labourlens.pages.dev/guide/countries): Country Intelligence across 14 labour-market jurisdictions including US, EU, UK, and MENA (Egypt, UAE, Saudi Arabia) with policy, hiring, and macro signals.
-- [Industries (8 Sectors)](https://labourlens.pages.dev/guide/industries): Industry Intelligence across 8 core economic sectors tracking 7-day signal velocity, hiring momentum, layoffs, compensation news, and RTO shifts.
-- [Companies (Hiring / Layoffs / RTO)](https://labourlens.pages.dev/guide/companies): Company Tracker methodology: deterministic employer leaderboard for hiring, layoffs, return-to-office mandates, net momentum, and surging workforce skills.
-- [Professions (O*NET-SOC 2019)](https://labourlens.pages.dev/guide/professions): Profession Intelligence mapped to 24 official O*NET-SOC 2019 occupations showing AI adoption, skill shifts, hiring signals, and shareable role briefings.
-- [Briefings & Trend Cloud](https://labourlens.pages.dev/guide/briefings): How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and share-ready summaries.
-- [Weekly Research Reports](https://labourlens.pages.dev/guide/research-reports): Methodology behind weekly LabourLens Research Reports: clickable [C#] primary-source citations, SHA-256 inputs_hash reproducibility, and deterministic fallback.
-- [Glossary & FAQ](https://labourlens.pages.dev/guide/glossary): Plain-language LabourLens Glossary and FAQ explaining Media Signal Indices, BLS JOLTS, Eurostat anchors, [C#] citations, inputs_hash, and attribution rules.
+- [How Our Data Works](https://labourlens.artanovskaya.com/guide/how-data-works): See how LabourLens separates media signal indices, official BLS/Eurostat statistics, and grounded AI synthesis, plus refresh cadences and honest limitations.
+- [Core Engine & Connectors (78 Methods)](https://labourlens.artanovskaya.com/guide/ingestion-architecture): How LabourLens core ingestion works: 12 live methods, 8 universal connector families, 78-method roadmap, 3 data classes, and the protected Source Registry URL check.
+- [Market Indices (0–100)](https://labourlens.artanovskaya.com/guide/indices): Methodology for the four hourly 0–100 LabourLens Market Indices: Hiring Momentum, Layoff Pressure, Remote & RTO Friction, and AI & Skills Shift.
+- [Countries (14 Markets)](https://labourlens.artanovskaya.com/guide/countries): Country Intelligence across 14 labour-market jurisdictions including US, EU, UK, and MENA (Egypt, UAE, Saudi Arabia) with policy, hiring, and macro signals.
+- [Industries (8 Sectors)](https://labourlens.artanovskaya.com/guide/industries): Industry Intelligence across 8 core economic sectors tracking 7-day signal velocity, hiring momentum, layoffs, compensation news, and RTO shifts.
+- [Companies (Hiring / Layoffs / RTO)](https://labourlens.artanovskaya.com/guide/companies): Company Tracker methodology: deterministic employer leaderboard for hiring, layoffs, return-to-office mandates, net momentum, and surging workforce skills.
+- [Professions (O*NET-SOC 2019)](https://labourlens.artanovskaya.com/guide/professions): Profession Intelligence mapped to 24 official O*NET-SOC 2019 occupations showing AI adoption, skill shifts, hiring signals, and shareable role briefings.
+- [Briefings & Trend Cloud](https://labourlens.artanovskaya.com/guide/briefings): How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and share-ready summaries.
+- [Weekly Research Reports](https://labourlens.artanovskaya.com/guide/research-reports): Methodology behind weekly LabourLens Research Reports: clickable [C#] primary-source citations, SHA-256 inputs_hash reproducibility, and deterministic fallback.
+- [Glossary & FAQ](https://labourlens.artanovskaya.com/guide/glossary): Plain-language LabourLens Glossary and FAQ explaining Media Signal Indices, BLS JOLTS, Eurostat anchors, [C#] citations, inputs_hash, and attribution rules.
 
 ## Community & Governance
-- [Constitution & Governance](https://labourlens.pages.dev/guide/governance): LabourLens Community Constitution & Governance Charter: non-negotiable AI-era North Star, Docs-First RFC lifecycle, community rights, roles, and Discourse workspace.
-- [AI Agent Protocol & Discourse](https://labourlens.pages.dev/guide/agent-protocol): Machine-executable AI Agent Protocol and Discourse MCP Provisioning Blueprint for LabourLens: second-0 routing, hard constraints, 6 categories, tags, templates, and MCP flows.
-- [Community Rules & Conduct](https://labourlens.pages.dev/guide/community-rules): ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens: evidence-first standards, anti-PR and conflict-of-interest rules, moderation, and legal boundaries.
-- [How to Contribute & Cite](https://labourlens.pages.dev/guide/community): How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports.
-- [Source Intake Rubric](https://labourlens.pages.dev/guide/source-rubric): Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens.
-- [Independence & Promo Policy](https://labourlens.pages.dev/guide/advertising-policy): LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling.
-- [Design System (Light / Dark)](https://labourlens.pages.dev/guide/design-system): Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents.
-- [Public Roadmap](https://labourlens.pages.dev/guide/roadmap): LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4.
+- [Constitution & Governance](https://labourlens.artanovskaya.com/guide/governance): LabourLens Community Constitution & Governance Charter: non-negotiable AI-era North Star, Docs-First RFC lifecycle, community rights, roles, and Discourse workspace.
+- [AI Agent Protocol & Discourse](https://labourlens.artanovskaya.com/guide/agent-protocol): Machine-executable AI Agent Protocol and Discourse MCP Provisioning Blueprint for LabourLens: second-0 routing, hard constraints, 6 categories, tags, templates, and MCP flows.
+- [Community Rules & Conduct](https://labourlens.artanovskaya.com/guide/community-rules): ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens: evidence-first standards, anti-PR and conflict-of-interest rules, moderation, and legal boundaries.
+- [How to Contribute & Cite](https://labourlens.artanovskaya.com/guide/community): How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports.
+- [Source Intake Rubric](https://labourlens.artanovskaya.com/guide/source-rubric): Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens.
+- [Independence & Promo Policy](https://labourlens.artanovskaya.com/guide/advertising-policy): LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling.
+- [Design System (Light / Dark)](https://labourlens.artanovskaya.com/guide/design-system): Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents.
+- [Public Roadmap](https://labourlens.artanovskaya.com/guide/roadmap): LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4.
 
 ## Connect & Export
-- [Connect an AI Assistant (MCP)](https://labourlens.pages.dev/developers/mcp-guide): Connect Claude Desktop, Cursor, or VS Code to the anonymous, read-only LabourLens MCP server with 13 tools for live labour-market search, indices, and dossiers.
-- [Query the Data API](https://labourlens.pages.dev/developers/data-api): Reference for the free authenticated LabourLens Data API (/api/data/v1/*): plans, signals, indices, countries, usage quotas, headers, and code examples.
-- [RSS, Markdown & Exports](https://labourlens.pages.dev/developers/exports): Anonymous public LabourLens exports: Markdown downloads, Agent Markdown API, JSON v1 REST, RSS feeds, 1200x630 Open Graph PNG cards, and llms.txt discovery.
+- [Connect an AI Assistant (MCP)](https://labourlens.artanovskaya.com/developers/mcp-guide): Connect Claude Desktop, Cursor, or VS Code to the anonymous, read-only LabourLens MCP server with 13 tools for live labour-market search, indices, and dossiers.
+- [Query the Data API](https://labourlens.artanovskaya.com/developers/data-api): Reference for the free authenticated LabourLens Data API (/api/data/v1/*): plans, signals, indices, countries, usage quotas, headers, and code examples.
+- [RSS, Markdown & Exports](https://labourlens.artanovskaya.com/developers/exports): Anonymous public LabourLens exports: Markdown downloads, Agent Markdown API, JSON v1 REST, RSS feeds, 1200x630 Open Graph PNG cards, and llms.txt discovery.

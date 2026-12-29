@@ -104,8 +104,8 @@ curl -H "Accept-Encoding: gzip, br" \
 | URL | Содержимое |
 |---|---|
 | `https://career.artanovskaya.com/llms.txt` | Индекс API, MCP и страниц живой платформы |
-| `https://labourlens.pages.dev/llms.txt` | Карта портала документации |
-| `https://labourlens.pages.dev/llms-full.txt` | Расширенная сводка документации для загрузки в контекст LLM |
+| `https://labourlens.artanovskaya.com/llms.txt` | Карта портала документации |
+| `https://labourlens.artanovskaya.com/llms-full.txt` | Расширенная сводка документации для загрузки в контекст LLM |
 
 ---
 

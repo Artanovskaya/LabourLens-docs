@@ -4,7 +4,7 @@ description: "Canonical LabourLens design system covering Inter typography, Ligh
 
 # Design System & Brand Standard (Light / Dark)
 
-This is the single canonical visual standard shared across **LabourLens** and **LabourLens Docs** (`https://labourlens.pages.dev/`), designed so agents and sibling sites apply identical colors, typography, and gradients with zero drift.
+This is the single canonical visual standard shared across **LabourLens** and **LabourLens Docs** (`https://labourlens.artanovskaya.com/`), designed so agents and sibling sites apply identical colors, typography, and gradients with zero drift.
 
 ---
 

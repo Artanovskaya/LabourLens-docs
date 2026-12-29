@@ -4,10 +4,10 @@
 > 3-Layer Architecture: OLMSP (Open Labour Market Signals Protocol — sole preliminary finalist) != LabourLens (Reference Implementation #1) != ARTANOVSKAYA (education & mindset steward).
 > North Star: Two-sided open standard and verified intelligence layer helping candidates, HR/ATS teams, and AI agents across global platforms (no single-platform lock-in).
 > Hard Constraints: Zero hardcoded member counts, zero guaranteed-job claims, zero ghost-job / mass auto-apply spam, zero private repo or admin route references, idempotent Discourse MCP execution only.
-> Machine JSON Manifest: https://labourlens.pages.dev/agent-manifest.json
-> OLMSP Open Protocol Guide: https://labourlens.pages.dev/guide/olmsp-standard
-> AI Agent Protocol & Discourse Blueprint: https://labourlens.pages.dev/guide/agent-protocol
-> Compact AI Bootloader: https://labourlens.pages.dev/llms.txt
+> Machine JSON Manifest: https://labourlens.artanovskaya.com/agent-manifest.json
+> OLMSP Open Protocol Guide: https://labourlens.artanovskaya.com/guide/olmsp-standard
+> AI Agent Protocol & Discourse Blueprint: https://labourlens.artanovskaya.com/guide/agent-protocol
+> Compact AI Bootloader: https://labourlens.artanovskaya.com/llms.txt
 > Live App (LabourLens): https://career.artanovskaya.com/
 > ARTANOVSKAYA (Education & Coaching): https://www.artanovskaya.com/
 > ARTANOVSKAYA Community (Discourse): https://community.artanovskaya.com
@@ -20,8 +20,8 @@
 
 ---
 
-<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/overview -->
-Source URL: https://labourlens.pages.dev/guide/overview
+<!-- Section: Why LabourLens | Source: https://labourlens.artanovskaya.com/guide/overview -->
+Source URL: https://labourlens.artanovskaya.com/guide/overview
 
 # What Is LabourLens?
 
@@ -125,8 +125,8 @@ All public intelligence surfaces are open without signing in:
 
 ---
 
-<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/getting-started -->
-Source URL: https://labourlens.pages.dev/guide/getting-started
+<!-- Section: Why LabourLens | Source: https://labourlens.artanovskaya.com/guide/getting-started -->
+Source URL: https://labourlens.artanovskaya.com/guide/getting-started
 
 # Getting Started in 5 Minutes
 
@@ -217,8 +217,8 @@ If you want to keep track of saved reports and read items across desktop and mob
 
 ---
 
-<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/olmsp-standard -->
-Source URL: https://labourlens.pages.dev/guide/olmsp-standard
+<!-- Section: Why LabourLens | Source: https://labourlens.artanovskaya.com/guide/olmsp-standard -->
+Source URL: https://labourlens.artanovskaya.com/guide/olmsp-standard
 
 # OLMSP — Open Labour Market Signals Protocol
 
@@ -348,8 +348,8 @@ Whether you are **planning a personal pivot** or **calibrating an employer hirin
 
 ---
 
-<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/why-labourlens -->
-Source URL: https://labourlens.pages.dev/guide/why-labourlens
+<!-- Section: Why LabourLens | Source: https://labourlens.artanovskaya.com/guide/why-labourlens -->
+Source URL: https://labourlens.artanovskaya.com/guide/why-labourlens
 
 # Why Choose LabourLens?
 
@@ -431,8 +431,8 @@ Use **LabourLens** first as your free, community-governed compass built on **`OL
 
 ---
 
-<!-- Section: Why LabourLens | Source: https://labourlens.pages.dev/guide/use-cases -->
-Source URL: https://labourlens.pages.dev/guide/use-cases
+<!-- Section: Why LabourLens | Source: https://labourlens.artanovskaya.com/guide/use-cases -->
+Source URL: https://labourlens.artanovskaya.com/guide/use-cases
 
 # Who LabourLens Helps: Practical Playbooks
 
@@ -533,8 +533,8 @@ High-trust, visually polished posts and articles that invite verification instea
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/how-data-works -->
-Source URL: https://labourlens.pages.dev/guide/how-data-works
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/how-data-works -->
+Source URL: https://labourlens.artanovskaya.com/guide/how-data-works
 
 # How Our Data & Sources Work
 
@@ -611,8 +611,8 @@ We believe useful intelligence clearly states what it **cannot** tell you:
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/ingestion-architecture -->
-Source URL: https://labourlens.pages.dev/guide/ingestion-architecture
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/ingestion-architecture -->
+Source URL: https://labourlens.artanovskaya.com/guide/ingestion-architecture
 
 # Core Engine & Universal Data Connectors
 
@@ -890,8 +890,8 @@ To avoid architectural chaos, core engineering agents MUST build universal conne
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/indices -->
-Source URL: https://labourlens.pages.dev/guide/indices
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/indices -->
+Source URL: https://labourlens.artanovskaya.com/guide/indices
 
 # Market Indices Methodology
 
@@ -972,8 +972,8 @@ LabourLens Market Indices are **directional media-signal indicators**, not offic
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/countries -->
-Source URL: https://labourlens.pages.dev/guide/countries
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/countries -->
+Source URL: https://labourlens.artanovskaya.com/guide/countries
 
 # Country Intelligence
 
@@ -1065,8 +1065,8 @@ Planned tracks `OLMSP-2` (`O*NET-SOC ↔ ESCO` crosswalk) and `OLMSP-3` (open pr
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/industries -->
-Source URL: https://labourlens.pages.dev/guide/industries
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/industries -->
+Source URL: https://labourlens.artanovskaya.com/guide/industries
 
 # Industry Intelligence
 
@@ -1145,8 +1145,8 @@ Fast-news sectors like `tech` and `finance` typically receive denser daily media
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/companies -->
-Source URL: https://labourlens.pages.dev/guide/companies
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/companies -->
+Source URL: https://labourlens.artanovskaya.com/guide/companies
 
 # Company Tracker
 
@@ -1231,8 +1231,8 @@ Company Tracker is one of LabourLens's earliest reference views for the open [OL
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/professions -->
-Source URL: https://labourlens.pages.dev/guide/professions
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/professions -->
+Source URL: https://labourlens.artanovskaya.com/guide/professions
 
 # Profession Intelligence
 
@@ -1319,8 +1319,8 @@ Full `O*NET-SOC 2019 ↔ ESCO` skills crosswalks, bulk competency imports, and r
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/briefings -->
-Source URL: https://labourlens.pages.dev/guide/briefings
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/briefings -->
+Source URL: https://labourlens.artanovskaya.com/guide/briefings
 
 # Editorial Briefings & Workforce Trend Cloud
 
@@ -1392,8 +1392,8 @@ Editorial Briefings and the Workforce Trend Cloud accelerate reading and synthes
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/research-reports -->
-Source URL: https://labourlens.pages.dev/guide/research-reports
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/research-reports -->
+Source URL: https://labourlens.artanovskaya.com/guide/research-reports
 
 # Research Reports Methodology
 
@@ -1459,8 +1459,8 @@ Research Reports are analytical briefings grounded in tracked public sources. Wh
 
 ---
 
-<!-- Section: How to Read the Data | Source: https://labourlens.pages.dev/guide/glossary -->
-Source URL: https://labourlens.pages.dev/guide/glossary
+<!-- Section: How to Read the Data | Source: https://labourlens.artanovskaya.com/guide/glossary -->
+Source URL: https://labourlens.artanovskaya.com/guide/glossary
 
 # Glossary & FAQ
 
@@ -1545,8 +1545,8 @@ LabourLens content is informational analysis based on tracked public sources. It
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/governance -->
-Source URL: https://labourlens.pages.dev/guide/governance
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/governance -->
+Source URL: https://labourlens.artanovskaya.com/guide/governance
 
 # Community Constitution & Governance
 
@@ -1670,8 +1670,8 @@ To keep governance structured and transparent, community workflows map to six cl
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/agent-protocol -->
-Source URL: https://labourlens.pages.dev/guide/agent-protocol
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/agent-protocol -->
+Source URL: https://labourlens.artanovskaya.com/guide/agent-protocol
 
 # AI Agent Execution Protocol & Discourse Blueprint
 
@@ -1906,8 +1906,8 @@ To elevate the broader career and workforce-intelligence industry (not just a si
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/community-rules -->
-Source URL: https://labourlens.pages.dev/guide/community-rules
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/community-rules -->
+Source URL: https://labourlens.artanovskaya.com/guide/community-rules
 
 # Community Rules & Code of Conduct
 
@@ -1969,8 +1969,8 @@ Stewards and community moderators enforce these rules transparently and proporti
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/community -->
-Source URL: https://labourlens.pages.dev/guide/community
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/community -->
+Source URL: https://labourlens.artanovskaya.com/guide/community
 
 # Community & Contributing
 
@@ -2093,8 +2093,8 @@ Promotional placements follow our [Advertising & Promo Slots Policy](/guide/adve
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/source-rubric -->
-Source URL: https://labourlens.pages.dev/guide/source-rubric
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/source-rubric -->
+Source URL: https://labourlens.artanovskaya.com/guide/source-rubric
 
 # Source Intake Rubric & Two-Stage Approval
 
@@ -2207,8 +2207,8 @@ High-scoring (`T1` / `T1_5`) nominations in these areas receive priority review:
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/advertising-policy -->
-Source URL: https://labourlens.pages.dev/guide/advertising-policy
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/advertising-policy -->
+Source URL: https://labourlens.artanovskaya.com/guide/advertising-policy
 
 # Advertising & Promo Slots Policy
 
@@ -2266,12 +2266,12 @@ LabourLens does **not** accept promotional placements for:
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/design-system -->
-Source URL: https://labourlens.pages.dev/guide/design-system
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/design-system -->
+Source URL: https://labourlens.artanovskaya.com/guide/design-system
 
 # Design System & Brand Standard (Light / Dark)
 
-This is the single canonical visual standard shared across **LabourLens** and **LabourLens Docs** (`https://labourlens.pages.dev/`), designed so agents and sibling sites apply identical colors, typography, and gradients with zero drift.
+This is the single canonical visual standard shared across **LabourLens** and **LabourLens Docs** (`https://labourlens.artanovskaya.com/`), designed so agents and sibling sites apply identical colors, typography, and gradients with zero drift.
 
 ---
 
@@ -2369,8 +2369,8 @@ html[data-theme="dark"] .hero-gradient-title {
 
 ---
 
-<!-- Section: Community & Governance | Source: https://labourlens.pages.dev/guide/roadmap -->
-Source URL: https://labourlens.pages.dev/guide/roadmap
+<!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/roadmap -->
+Source URL: https://labourlens.artanovskaya.com/guide/roadmap
 
 # Product Roadmap
 
@@ -2611,8 +2611,8 @@ LabourLens evolves around real community needs through our **Docs-First** workfl
 
 ---
 
-<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/mcp-guide -->
-Source URL: https://labourlens.pages.dev/developers/mcp-guide
+<!-- Section: Connect & Export | Source: https://labourlens.artanovskaya.com/developers/mcp-guide -->
+Source URL: https://labourlens.artanovskaya.com/developers/mcp-guide
 
 # Public MCP Guide
 
@@ -2759,8 +2759,8 @@ LabourLens aggregates news, press releases, surveys, and commentary from externa
 
 ---
 
-<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/data-api -->
-Source URL: https://labourlens.pages.dev/developers/data-api
+<!-- Section: Connect & Export | Source: https://labourlens.artanovskaya.com/developers/data-api -->
+Source URL: https://labourlens.artanovskaya.com/developers/data-api
 
 # Data API Reference
 
@@ -3111,8 +3111,8 @@ The authenticated `/api/data/v1/*` contract serves as LabourLens's reference sur
 
 ---
 
-<!-- Section: Connect & Export | Source: https://labourlens.pages.dev/developers/exports -->
-Source URL: https://labourlens.pages.dev/developers/exports
+<!-- Section: Connect & Export | Source: https://labourlens.artanovskaya.com/developers/exports -->
+Source URL: https://labourlens.artanovskaya.com/developers/exports
 
 # Public Exports & Feeds
 
@@ -3216,8 +3216,8 @@ Standardized plain-text entry points for LLMs, crawlers, and autonomous agents:
 | URL | Contents |
 |---|---|
 | `https://career.artanovskaya.com/llms.txt` | Live platform API, MCP, and page discovery index |
-| `https://labourlens.pages.dev/llms.txt` | Documentation portal map |
-| `https://labourlens.pages.dev/llms-full.txt` | Extended documentation summary for LLM context loading |
+| `https://labourlens.artanovskaya.com/llms.txt` | Documentation portal map |
+| `https://labourlens.artanovskaya.com/llms-full.txt` | Extended documentation summary for LLM context loading |
 
 ---
 

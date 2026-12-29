@@ -13,7 +13,7 @@ const AUTH_PROTECTED_PATHS = [
   "/api/data/v1/countries",
   "/api/data/v1/usage",
 ];
-const LIVE_HOSTS = new Set(["career.artanovskaya.com", "labourlens.pages.dev"]);
+const LIVE_HOSTS = new Set(["career.artanovskaya.com", "labourlens.artanovskaya.com", "labourlens.pages.dev"]);
 const PENDING_PUBLIC_URLS = new Set(["https://github.com/OLMSP/OLMSP"]);
 
 function walkMarkdown(dir, out = []) {

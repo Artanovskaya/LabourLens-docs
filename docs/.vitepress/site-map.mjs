@@ -1,4 +1,4 @@
-export const SITE_URL = "https://labourlens.pages.dev";
+export const SITE_URL = "https://labourlens.artanovskaya.com";
 export const LIVE_APP_URL = "https://career.artanovskaya.com";
 export const ARTANOVSKAYA_URL = "https://www.artanovskaya.com";
 export const COMMUNITY_URL = "https://community.artanovskaya.com";

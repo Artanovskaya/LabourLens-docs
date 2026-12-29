@@ -4,7 +4,7 @@ import { buildAgentManifest, buildLlmsFullTxt, buildLlmsTxt } from "./generate-l
 
 const root = process.cwd();
 const docsDir = path.join(root, "docs");
-const SITE_ORIGIN = "https://labourlens.pages.dev";
+const SITE_ORIGIN = "https://labourlens.artanovskaya.com";
 const errors = [];
 
 function readText(relPath) {

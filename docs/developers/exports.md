@@ -104,8 +104,8 @@ Standardized plain-text entry points for LLMs, crawlers, and autonomous agents:
 | URL | Contents |
 |---|---|
 | `https://career.artanovskaya.com/llms.txt` | Live platform API, MCP, and page discovery index |
-| `https://labourlens.pages.dev/llms.txt` | Documentation portal map |
-| `https://labourlens.pages.dev/llms-full.txt` | Extended documentation summary for LLM context loading |
+| `https://labourlens.artanovskaya.com/llms.txt` | Documentation portal map |
+| `https://labourlens.artanovskaya.com/llms-full.txt` | Extended documentation summary for LLM context loading |
 
 ---
 
