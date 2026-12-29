@@ -1,0 +1,630 @@
+{
+  "schema_version": "1.0.0",
+  "project": "LabourLens by Artanovskaya",
+  "docs_source_of_truth": "https://labourlens.artanovskaya.com/",
+  "governance_model": "Community-Governed Public Good (Stewarded by ARTANOVSKAYA)",
+  "primary_language": "en",
+  "docs_locales": [
+    "en",
+    "ru"
+  ],
+  "open_standard_spec": {
+    "name": "Open Labour Market Signals Protocol",
+    "acronym": "OLMSP",
+    "us_alias": "Open Labor Market Signals Protocol",
+    "status": "active_draft_v0_1",
+    "trademark_note": "Preliminary finalist (zero public collisions found in initial research); formal EU/US/UK/WIPO trademark clearance required before locking v1.0.",
+    "relationship": "LabourLens is Reference Implementation #1 (closed product core, protected Source Registry).",
+    "education_steward": "ARTANOVSKAYA (retrains humans for the AI-agent era; separate from the open protocol and product).",
+    "spec_repo": "https://github.com/OLMSP/OLMSP",
+    "spec_docs_url": "https://olmsp.pages.dev",
+    "repo_visibility_note": "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.pages.dev/.",
+    "interoperable_with": [
+      "O*NET-SOC 2019",
+      "ESCO",
+      "Open Skills Network",
+      "Credential Engine CTDL",
+      "Schema.org JobPosting",
+      "JEDx",
+      "HR Open Standards TCP",
+      "Open Talent/Job Protocol (OTP/OJP)",
+      "LERs"
+    ]
+  },
+  "north_star": {
+    "summary": "Two-sided open labour-market standard initiative (OLMSP — sole preliminary finalist) implemented first by LabourLens (Reference Implementation #1) and supported by ARTANOVSKAYA education: helping candidates, HR/ATS teams, and AI agents navigate verified professions, skills, employers, and job signals across global platforms without single-platform lock-in.",
+    "gate_question": "Does this make it faster, clearer, or more trustworthy for candidates, HR/ATS teams, employers, or AI agents to interpret verified labour-market signals across global platforms — and decide where to pivot, reskill, build, benchmark, or hire next?",
+    "not_in_scope": [
+      "Generic news aggregator or passive blog",
+      "Single-platform wrapper or LinkedIn-only plugin",
+      "Job board or candidate resume marketplace",
+      "Paywalled SaaS intelligence",
+      "Mass AI auto-apply spam or ATS-bypass manipulation tools",
+      "Unverified job guarantees or black-box career-death date predictions"
+    ]
+  },
+  "official_urls": {
+    "labourlens_app": "https://career.artanovskaya.com/",
+    "artanovskaya_education": "https://www.artanovskaya.com/",
+    "artanovskaya_community": "https://community.artanovskaya.com",
+    "linkedin_hub": "https://www.linkedin.com/in/artanovskaya/",
+    "support_portal": "https://support.artanovskaya.com/",
+    "olmsp_docs": "https://olmsp.pages.dev/",
+    "olmsp_repo": "https://github.com/OLMSP/OLMSP",
+    "docs_en": "https://labourlens.artanovskaya.com/",
+    "docs_ru": "https://labourlens.artanovskaya.com/ru/",
+    "llms_txt": "https://labourlens.artanovskaya.com/llms.txt",
+    "llms_full_txt": "https://labourlens.artanovskaya.com/llms-full.txt",
+    "agent_manifest": "https://labourlens.artanovskaya.com/agent-manifest.json",
+    "mcp_endpoint": "https://career.artanovskaya.com/api/mcp",
+    "data_api_plans": "https://career.artanovskaya.com/api/data/v1/plans"
+  },
+  "hard_constraints": [
+    "Treat labourlens.artanovskaya.com as the Docs-First Single Source of Truth.",
+    "Never hardcode community member counts or unverified layoff figures.",
+    "Never promise guaranteed employment or fabricate exact dates for profession disappearance.",
+    "Always pair market signals with [C#] primary-source citations, sample_size, and lookback windows.",
+    "Never expose private repository paths, admin routes, internal hostnames, or credentials in public docs or community posts.",
+    "Preserve 100% EN/RU documentation parity and zero cross-locale internal doc links.",
+    "Ship features via 2D Phased Delivery: vertical echelons (A->B->C->D->E) x thin horizontal slices (S1->S2->S3->S4->S5) reusing existing core data/auth with zero extra AI load before adding LLM steps, publishing, alerts, or official datasets.",
+    "Execute Discourse MCP provisioning strictly idempotently; never delete existing community user posts."
+  ],
+  "agent_roles": [
+    {
+      "id": "discourse_mcp_provisioning_agent",
+      "target": "https://community.artanovskaya.com",
+      "objective": "Idempotently provision and govern categories, tags, Topic Voting, chat channels, pinned governance topics, and templates on Discourse.",
+      "read_first": [
+        "https://labourlens.artanovskaya.com/agent-manifest.json",
+        "https://labourlens.artanovskaya.com/guide/agent-protocol",
+        "https://labourlens.artanovskaya.com/guide/governance",
+        "https://labourlens.artanovskaya.com/guide/community-rules",
+        "https://labourlens.artanovskaya.com/guide/source-rubric"
+      ]
+    },
+    {
+      "id": "core_platform_engineering_agent",
+      "target": "https://career.artanovskaya.com/",
+      "objective": "Execute approved roadmap tracks via thin horizontal slices in order: Echelon A (Q-1..Q-4) -> Echelon B (NAV-1..NAV-4, OLMSP-1..OLMSP-2) -> Echelon C (STD-1..STD-4, OLMSP-3..OLMSP-4, SRC-1, MY-1..MY-4) -> Echelon D (CON-1..CON-4, D-*).",
+      "read_first": [
+        "https://labourlens.artanovskaya.com/agent-manifest.json",
+        "https://labourlens.artanovskaya.com/guide/olmsp-standard",
+        "https://labourlens.artanovskaya.com/guide/roadmap",
+        "https://labourlens.artanovskaya.com/guide/how-data-works",
+        "https://labourlens.artanovskaya.com/guide/source-rubric"
+      ]
+    },
+    {
+      "id": "career_hiring_standard_mcp_agent",
+      "target": "https://career.artanovskaya.com/api/mcp",
+      "objective": "Query live indices, dossiers, employers, and reports via 13 read-only MCP tools for two-sided Candidate pre-apply checks, HR/ATS external benchmarking, 7-Day Career Triage, and [C#]-cited cross-platform insights.",
+      "read_first": [
+        "https://labourlens.artanovskaya.com/guide/agent-protocol",
+        "https://labourlens.artanovskaya.com/guide/olmsp-standard",
+        "https://labourlens.artanovskaya.com/developers/mcp-guide"
+      ]
+    },
+    {
+      "id": "docs_maintenance_agent",
+      "target": "https://labourlens.artanovskaya.com/",
+      "objective": "Maintain EN/RU documentation parity, Synced App Commit, site-map.mjs, and auto-generated llms.txt / llms-full.txt / agent-manifest.json.",
+      "read_first": [
+        "https://labourlens.artanovskaya.com/guide/governance",
+        "https://labourlens.artanovskaya.com/guide/roadmap"
+      ]
+    },
+    {
+      "id": "olmsp_standard_agent",
+      "target": "https://github.com/OLMSP/OLMSP",
+      "objective": "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and Docusaurus documentation site without closed LabourLens internals.",
+      "read_first": [
+        "https://labourlens.artanovskaya.com/agent-manifest.json",
+        "https://labourlens.artanovskaya.com/guide/olmsp-standard",
+        "https://labourlens.artanovskaya.com/guide/roadmap",
+        "https://olmsp.pages.dev/"
+      ]
+    }
+  ],
+  "discourse_blueprint": {
+    "site_url": "https://community.artanovskaya.com",
+    "default_locale": "en",
+    "idempotency_rules": [
+      "Inspect existing categories by slug before creating.",
+      "Enable discourse-topic-voting only on roadmap-voting and source-nominations.",
+      "Never delete or overwrite human-authored community topics or replies.",
+      "Link all 5 official ecosystem URLs in pinned welcome and navigation.",
+      "Route moderation appeals, privacy requests, and account tickets to https://support.artanovskaya.com/."
+    ],
+    "plugins_required": [
+      "discourse-topic-voting",
+      "chat"
+    ],
+    "chat_channels": [
+      "career-pivots-alliances",
+      "weekly-pulse-discussion",
+      "source-curators"
+    ],
+    "categories": [
+      {
+        "name": "Announcements & Weekly Pulse",
+        "slug": "announcements",
+        "color": "1D4ED8",
+        "topic_voting": false,
+        "permissions": "staff_create_members_reply",
+        "purpose": "Official releases, Weekly Research Reports, Quarterly Barometer, and 14-day Constitution amendment windows."
+      },
+      {
+        "name": "Career Pivots, Alliances & Ventures",
+        "slug": "career-pivots",
+        "color": "0F766E",
+        "topic_voting": false,
+        "permissions": "all_members_create_reply",
+        "purpose": "Peer career-transition threads, 7-Day Career Triage check-ins, professional alliances, and new ventures."
+      },
+      {
+        "name": "Roadmap & Feature Voting",
+        "slug": "roadmap-voting",
+        "color": "4F46E5",
+        "topic_voting": true,
+        "permissions": "all_members_create_vote",
+        "purpose": "Community RFCs for new modules, countries, O*NET-SOC professions, industries, and employers (North Star Gate mandatory)."
+      },
+      {
+        "name": "Source Nominations & Audits",
+        "slug": "source-nominations",
+        "color": "0369A1",
+        "topic_voting": true,
+        "permissions": "all_members_create_vote",
+        "purpose": "100-point rubric source nominations and Source Challenges to demote noisy or biased feeds."
+      },
+      {
+        "name": "Methodology & Data Corrections",
+        "slug": "methodology-audits",
+        "color": "B45309",
+        "topic_voting": false,
+        "permissions": "all_members_create_reply",
+        "purpose": "Evidence-backed entity-matching bug reports, macro-anchor audits, citation checks, and index calibration."
+      },
+      {
+        "name": "OLMSP, Creators, API & MCP",
+        "slug": "standard-api-mcp",
+        "color": "7C3AED",
+        "topic_voting": false,
+        "permissions": "all_members_create_reply",
+        "purpose": "OLMSP open-protocol drafts, cross-platform [C#]-cited creator workflows, MCP agent recipes, Data API scripts, and open workforce research."
+      }
+    ],
+    "tags": {
+      "status": [
+        "idea-inbox",
+        "evidence-check",
+        "core-audit",
+        "voting",
+        "spec-approved",
+        "fast-track",
+        "in-progress",
+        "shipped",
+        "needs-evidence",
+        "deferred",
+        "declined"
+      ],
+      "type": [
+        "source-nomination",
+        "source-challenge",
+        "rfc-feature",
+        "coverage-country",
+        "coverage-profession",
+        "data-correction",
+        "career-pivot",
+        "alliance",
+        "venture",
+        "mcp-agent"
+      ],
+      "track": [
+        "echelon-a-quality",
+        "echelon-b-navigator",
+        "echelon-c-standard",
+        "echelon-d-coverage",
+        "echelon-e-vision",
+        "slice-fast-track"
+      ]
+    },
+    "moderation_ladder": [
+      "1. Gentle Reminder (first minor slip)",
+      "2. Public Removal + Warning (spam, undisclosed COI, unverified claims)",
+      "3. Temporary Suspension (repeated violations)",
+      "4. Permanent Ban (severe abuse or persistent commercial spam; appealable at https://support.artanovskaya.com/)"
+    ]
+  },
+  "core_ingestion_architecture": {
+    "spec_url": "https://labourlens.artanovskaya.com/guide/ingestion-architecture",
+    "principle": "Universal Connector Families + Metadata-Driven Protected Source Registry (never one-off per-site scrapers; strict separation of Publications, Statistical Measurements, and Job Entities).",
+    "live_methods_count": 12,
+    "live_methods": [
+      "RSS 2.0",
+      "Atom",
+      "RDF / RSS 1.0",
+      "HTML Listing / Scraping",
+      "HTML with CSS Selectors",
+      "JSON API",
+      "JSON Embedded in HTML",
+      "X Search",
+      "X Account Monitoring",
+      "Markdown / Jina Reader",
+      "External Ingestion API",
+      "Media / Enclosures"
+    ],
+    "universal_connector_families": [
+      "Feed Connectors",
+      "Web Connectors",
+      "API Connectors",
+      "Statistics Connectors (SDMX priority)",
+      "Document Connectors (PDF/DOCX/XLSX/CSV)",
+      "Social Connectors (early qualitative signals only)",
+      "Job Connectors (first-class Job Entity)",
+      "File & Partner Connectors (Webhooks/SFTP/S3/DB)"
+    ],
+    "three_data_classes": [
+      "Factual Measurements (official statistics, time series, wages, employment)",
+      "Market Signals (job postings, hiring/layoffs, WARN notices, RTO, corporate events)",
+      "Context & Analysis (reports, legislation, industry press, verified community signals)"
+    ],
+    "protected_source_registry_policy": {
+      "bulk_download_allowed": false,
+      "raw_registry_public": false,
+      "planned_lookup_track": "SRC-1",
+      "lookup_flow": "Paste any candidate URL -> canonicalize & hash lookup against hidden registry -> instant response: Already Tracked | In Review Queue | Not in Registry -> Queued for Importance & 100-Point Rubric Review."
+    },
+    "connector_expansion_waves": {
+      "CON-1": "Wave 1 (Universal Core Capture): RSS/Atom/HTML/Markdown/JSON + CSV/XLSX, PDF/DOCX, Sitemap XML, HTML Tables, Webhooks, External Ingestion",
+      "CON-2": "Wave 2 (Statistics & Job Infrastructure): SDMX, Census/Official Stats APIs, Job/ATS/Public Employment APIs, Company Registries, WARN/Regulatory Filings",
+      "CON-3": "Wave 3 (Research & Social Signals): Academic/Bibliographic APIs, Reddit, YouTube metadata/captions, Podcast RSS, isolated OCR, Forum APIs",
+      "CON-4": "Wave 4 (Enterprise & Bulk Pipelines): SFTP, S3/Object Storage, read-only DB Connectors, Partner Feeds, SSE/WebSocket"
+    }
+  },
+  "delivery_methodology": {
+    "vertical_axis": "Echelon A (Q-1..Q-4) -> Echelon B (NAV-1..NAV-4, OLMSP-1..OLMSP-2) -> Echelon C (STD-1..STD-4, OLMSP-3..OLMSP-4, SRC-1, MY-1..MY-4) -> Echelon D (CON-1..CON-4, D-*) -> Echelon E (DEFERRED)",
+    "horizontal_slices_rule": "Never build mega-features end-to-end in one release. Ship thin verified slices reusing existing core data/auth first with zero extra AI/LLM load: S1 public deterministic view -> S2 auth saved filters (OIDC) -> S3 snapshot & published research page -> S4 email/RSS/webhook digest alerts -> S5 official salary & job datasets (ILOSTAT, OECD, Eurostat, ATS).",
+    "personal_workspace_two_tier": {
+      "public_tier": "Global Career Intelligence (anonymous): compare 1 profession across 2-5 countries (3/6/12/24m), demand trend signals, tracked skills.",
+      "authenticated_tier": "Personal Intelligence Workspace (OIDC sign-in, zero extra AI load): private saved deterministic filters and personal charts.",
+      "publishing_modes": [
+        "Mode 1 (Snapshot): PNG/PDF/CSV download + ready-to-post copy for manual LinkedIn/Facebook/Telegram/Instagram sharing.",
+        "Mode 2 (Published Research Page, strategic priority): unique shareable LabourLens URL with interactive chart, takeaways, and mandatory preserved source/date/methodology."
+      ]
+    },
+    "existing_vs_target_data_gap": {
+      "skills_tracker_today": "Counts mentions in tracked publications, NOT employer vacancy demand.",
+      "country_intelligence_today": "Aggregates media and policy signals, NOT full occupation salary/vacancy statistics.",
+      "salary_comparison_requirement": "Never show bare raw wage numbers across countries without median, range, currency, cost-of-living context, and observation date (delivered in Slice 5 via D-WAGE + CON-2)."
+    }
+  },
+  "idea_lifecycle_pipeline": {
+    "version": "1.0",
+    "stages": [
+      {
+        "level": "L0",
+        "tag": "idea-inbox",
+        "legacy_label": "INBOX",
+        "gate": "Daily raw idea; zero build commitment"
+      },
+      {
+        "level": "L1",
+        "tag": "evidence-check",
+        "legacy_label": "TRIAGE",
+        "gate": "North Star Gate + >=1 verifiable proof (else needs-evidence)"
+      },
+      {
+        "level": "L2",
+        "tag": "core-audit",
+        "legacy_label": "AUDITED",
+        "gate": "Local agent inspects live repo/APIs, outputs core_reuse_pct (0-100%), checks duplicates, slices into S1->S2->..."
+      },
+      {
+        "level": "L3",
+        "tag": "voting",
+        "legacy_label": "VOTING",
+        "gate": "Required for subjective priorities, new coverage, or <60% reuse; waived for Q-* bugs or >=70% reuse slices inside approved tracks"
+      },
+      {
+        "level": "L4",
+        "tag": "spec-approved",
+        "legacy_label": "PLANNED",
+        "gate": "Idea Rubric v1.0 >=60 pts + Docs-First spec on labourlens.artanovskaya.com with Track ID, Slice S1, DoD"
+      },
+      {
+        "level": "L5",
+        "tag": "in-progress",
+        "legacy_label": "IN_PROGRESS",
+        "gate": "Thin horizontal slice build; Score>=75 + core_reuse>=60% + low risk uses fast-track lane"
+      },
+      {
+        "level": "L6",
+        "tag": "shipped",
+        "legacy_label": "DONE",
+        "gate": "5-point Independent Skeptic Audit Gate + /changelog + quarterly weight calibration"
+      }
+    ],
+    "terminal_or_parked_states": [
+      "needs-evidence",
+      "deferred",
+      "declined"
+    ]
+  },
+  "idea_scoring_weights_v1": {
+    "version": "v1.0",
+    "total_points": 100,
+    "calibration_cadence": "Quarterly alongside Quarterly Barometer; changes >5 pts require 14-day community review",
+    "distinct_from": "100-Point Source Intake Rubric (which scores data feeds only, not product ideas)",
+    "criteria": [
+      {
+        "id": "north_star_career_impact",
+        "weight": 25
+      },
+      {
+        "id": "evidence_and_demand_proof",
+        "weight": 20
+      },
+      {
+        "id": "core_reuse_leverage",
+        "weight": 20
+      },
+      {
+        "id": "signal_trust_and_zero_ai_cost",
+        "weight": 15
+      },
+      {
+        "id": "sliceability_and_risk_control",
+        "weight": 10
+      },
+      {
+        "id": "ecosystem_and_attribution_loop",
+        "weight": 10
+      }
+    ],
+    "routing_thresholds": {
+      "fast_track_slice": "score >= 75 AND core_reuse_pct >= 60 AND low risk",
+      "queue_and_vote_l3": "score 60-74",
+      "reslice_or_defer": "score 45-59",
+      "decline": "score < 45",
+      "hard_override": "Never bypass Echelon A (Q-1..Q-4) when an idea amplifies uncalibrated or misleading metrics"
+    }
+  },
+  "canonical_track_overlaps_resolved": {
+    "T-3": "Folded into STD-2 Slice S1 (do not build separately)",
+    "MY-4": "Canonical S4 alert spec extending historic Track ID D-SUB",
+    "D-WAGE": "Displays official wage/vacancy layer built once in CON-2 (Slice S5)"
+  },
+  "design_system": {
+    "preset_id": "labour-docs",
+    "spec_url": "https://labourlens.artanovskaya.com/guide/design-system",
+    "font_sans": "Inter (400/500/600/700/800, Latin + Cyrillic, display=swap)",
+    "tabular_nums_required": true,
+    "min_badge_font_px": 11,
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F6F7",
+        "sidebar": "#F6F6F7",
+        "accent": "#1D4ED8",
+        "brand_2": "#2563EB",
+        "brand_3": "#1E40AF"
+      },
+      "dark": {
+        "bg": "#1B1B1F",
+        "surface": "#202127",
+        "sidebar": "#161618",
+        "accent": "#60A5FA",
+        "brand_2": "#3B82F6",
+        "brand_3": "#93C5FD"
+      }
+    },
+    "hero_gradient": {
+      "light": "linear-gradient(120deg, #1e3a8a 20%, #0f766e 100%)",
+      "dark": "linear-gradient(120deg, #93c5fd 20%, #5eead4 100%)"
+    },
+    "card_surface_rule": "All neutral/summary cards MUST use --surface, never low-opacity accent tints."
+  },
+  "roadmap_execution_order": {
+    "synced_app_commit": "9471f54",
+    "echelon_a_data_integrity": [
+      "Q-1",
+      "Q-2",
+      "Q-3",
+      "Q-4"
+    ],
+    "echelon_b_career_navigator": [
+      "NAV-1",
+      "NAV-2",
+      "NAV-3",
+      "NAV-4",
+      "OLMSP-1",
+      "OLMSP-2"
+    ],
+    "echelon_c_standard_ecosystem": [
+      "STD-1",
+      "STD-2",
+      "STD-3",
+      "STD-4",
+      "OLMSP-3",
+      "OLMSP-4",
+      "SRC-1",
+      "MY-1",
+      "MY-2",
+      "MY-3",
+      "MY-4",
+      "Platform",
+      "T-3",
+      "T-4"
+    ],
+    "echelon_d_global_coverage_and_connectors": [
+      "CON-1",
+      "CON-2",
+      "CON-3",
+      "CON-4",
+      "D-EXP",
+      "D-WAGE",
+      "D-SUB",
+      "D-ASK",
+      "D-LANG",
+      "D-LAW"
+    ],
+    "echelon_e_deferred": [
+      "D-SPACE",
+      "D-AI-MATRIX",
+      "Coverage"
+    ]
+  },
+  "docs_index": [
+    {
+      "section": "Why LabourLens",
+      "pages": [
+        {
+          "title": "What Is LabourLens?",
+          "url": "https://labourlens.artanovskaya.com/guide/overview",
+          "description": "What LabourLens by Artanovskaya is: a free, community-governed AI-era career, profession, and industry navigator powered by 150+ vetted feeds, macro anchors, MCP, and API."
+        },
+        {
+          "title": "Start in 5 Minutes",
+          "url": "https://labourlens.artanovskaya.com/guide/getting-started",
+          "description": "Start using LabourLens in 5 minutes: read live 0–100 market indices, inspect country and profession dossiers, track company signals, and share cited reports."
+        },
+        {
+          "title": "OLMSP Open Protocol",
+          "url": "https://labourlens.artanovskaya.com/guide/olmsp-standard",
+          "description": "OLMSP (Open Labour Market Signals Protocol): neutral open two-sided standard for candidates, HR, ATS, and AI agents — with LabourLens as Reference Implementation #1."
+        },
+        {
+          "title": "Why Choose LabourLens?",
+          "url": "https://labourlens.artanovskaya.com/guide/why-labourlens",
+          "description": "Compare LabourLens against job boards, news aggregators, generic AI chatbots, and official statistical bureaus for daily, reproducible workforce intelligence."
+        },
+        {
+          "title": "Who It Helps (Playbooks)",
+          "url": "https://labourlens.artanovskaya.com/guide/use-cases",
+          "description": "Step-by-step LabourLens playbooks for professionals, HR/ATS teams, founders, researchers, and cross-platform creators using OLMSP signals and citations."
+        }
+      ]
+    },
+    {
+      "section": "How to Read the Data",
+      "pages": [
+        {
+          "title": "How Our Data Works",
+          "url": "https://labourlens.artanovskaya.com/guide/how-data-works",
+          "description": "See how LabourLens separates media signal indices, official BLS/Eurostat statistics, and grounded AI synthesis, plus refresh cadences and honest limitations."
+        },
+        {
+          "title": "Core Engine & Connectors (78 Methods)",
+          "url": "https://labourlens.artanovskaya.com/guide/ingestion-architecture",
+          "description": "How LabourLens core ingestion works: 12 live methods, 8 universal connector families, 78-method roadmap, 3 data classes, and the protected Source Registry URL check."
+        },
+        {
+          "title": "Market Indices (0–100)",
+          "url": "https://labourlens.artanovskaya.com/guide/indices",
+          "description": "Methodology for the four hourly 0–100 LabourLens Market Indices: Hiring Momentum, Layoff Pressure, Remote & RTO Friction, and AI & Skills Shift."
+        },
+        {
+          "title": "Countries (14 Markets)",
+          "url": "https://labourlens.artanovskaya.com/guide/countries",
+          "description": "Country Intelligence across 14 labour-market jurisdictions including US, EU, UK, and MENA (Egypt, UAE, Saudi Arabia) with policy, hiring, and macro signals."
+        },
+        {
+          "title": "Industries (8 Sectors)",
+          "url": "https://labourlens.artanovskaya.com/guide/industries",
+          "description": "Industry Intelligence across 8 core economic sectors tracking 7-day signal velocity, hiring momentum, layoffs, compensation news, and RTO shifts."
+        },
+        {
+          "title": "Companies (Hiring / Layoffs / RTO)",
+          "url": "https://labourlens.artanovskaya.com/guide/companies",
+          "description": "Company Tracker methodology: deterministic employer leaderboard for hiring, layoffs, return-to-office mandates, net momentum, and surging workforce skills."
+        },
+        {
+          "title": "Professions (O*NET-SOC 2019)",
+          "url": "https://labourlens.artanovskaya.com/guide/professions",
+          "description": "Profession Intelligence mapped to 24 official O*NET-SOC 2019 occupations showing AI adoption, skill shifts, hiring signals, and shareable role briefings."
+        },
+        {
+          "title": "Briefings & Trend Cloud",
+          "url": "https://labourlens.artanovskaya.com/guide/briefings",
+          "description": "How LabourLens Executive Briefings and the Workforce Trend Cloud distill daily labour-market developments into structured takeaways and share-ready summaries."
+        },
+        {
+          "title": "Weekly Research Reports",
+          "url": "https://labourlens.artanovskaya.com/guide/research-reports",
+          "description": "Methodology behind weekly LabourLens Research Reports: clickable [C#] primary-source citations, SHA-256 inputs_hash reproducibility, and deterministic fallback."
+        },
+        {
+          "title": "Glossary & FAQ",
+          "url": "https://labourlens.artanovskaya.com/guide/glossary",
+          "description": "Plain-language LabourLens Glossary and FAQ explaining Media Signal Indices, BLS JOLTS, Eurostat anchors, [C#] citations, inputs_hash, and attribution rules."
+        }
+      ]
+    },
+    {
+      "section": "Community & Governance",
+      "pages": [
+        {
+          "title": "Constitution & Governance",
+          "url": "https://labourlens.artanovskaya.com/guide/governance",
+          "description": "LabourLens Community Constitution & Governance Charter: non-negotiable AI-era North Star, Docs-First RFC lifecycle, community rights, roles, and Discourse workspace."
+        },
+        {
+          "title": "AI Agent Protocol & Discourse",
+          "url": "https://labourlens.artanovskaya.com/guide/agent-protocol",
+          "description": "Machine-executable AI Agent Protocol and Discourse MCP Provisioning Blueprint for LabourLens: second-0 routing, hard constraints, 6 categories, tags, templates, and MCP flows."
+        },
+        {
+          "title": "Community Rules & Conduct",
+          "url": "https://labourlens.artanovskaya.com/guide/community-rules",
+          "description": "ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens: evidence-first standards, anti-PR and conflict-of-interest rules, moderation, and legal boundaries."
+        },
+        {
+          "title": "How to Contribute & Cite",
+          "url": "https://labourlens.artanovskaya.com/guide/community",
+          "description": "How to nominate new labour-market feeds, cite LabourLens reports with canonical URLs and [C#] sources, report factual corrections, and use public exports."
+        },
+        {
+          "title": "Source Intake Rubric",
+          "url": "https://labourlens.artanovskaya.com/guide/source-rubric",
+          "description": "Public 100-point Source Intake Rubric and two-stage verification workflow governing how institutional and media feeds enter and remain in LabourLens."
+        },
+        {
+          "title": "Independence & Promo Policy",
+          "url": "https://labourlens.artanovskaya.com/guide/advertising-policy",
+          "description": "LabourLens editorial independence and promo-slot policy: strict separation from rankings, indices, and citations with transparent sponsored labeling."
+        },
+        {
+          "title": "Design System (Light / Dark)",
+          "url": "https://labourlens.artanovskaya.com/guide/design-system",
+          "description": "Canonical LabourLens design system covering Inter typography, Light and Dark hex tokens, Hero gradient, card surface rules, and promo card standards for agents."
+        },
+        {
+          "title": "Public Roadmap",
+          "url": "https://labourlens.artanovskaya.com/guide/roadmap",
+          "description": "LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4."
+        }
+      ]
+    },
+    {
+      "section": "Connect & Export",
+      "pages": [
+        {
+          "title": "Connect an AI Assistant (MCP)",
+          "url": "https://labourlens.artanovskaya.com/developers/mcp-guide",
+          "description": "Connect Claude Desktop, Cursor, or VS Code to the anonymous, read-only LabourLens MCP server with 13 tools for live labour-market search, indices, and dossiers."
+        },
+        {
+          "title": "Query the Data API",
+          "url": "https://labourlens.artanovskaya.com/developers/data-api",
+          "description": "Reference for the free authenticated LabourLens Data API (/api/data/v1/*): plans, signals, indices, countries, usage quotas, headers, and code examples."
+        },
+        {
+          "title": "RSS, Markdown & Exports",
+          "url": "https://labourlens.artanovskaya.com/developers/exports",
+          "description": "Anonymous public LabourLens exports: Markdown downloads, Agent Markdown API, JSON v1 REST, RSS feeds, 1200x630 Open Graph PNG cards, and llms.txt discovery."
+        }
+      ]
+    }
+  ]
+}

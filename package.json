@@ -6,7 +6,9 @@
   "description": "LabourLens documentation portal (VitePress)",
   "scripts": {
     "dev": "vitepress dev docs --force --port 3000 --host 0.0.0.0",
-    "build": "vitepress build",
+    "build": "astro build",
+    "astro:dev": "astro dev",
+    "astro:preview": "astro preview",
     "preview": "vitepress preview docs --port 3000 --host 0.0.0.0",
     "docs:dev": "vitepress dev docs --host localhost",
     "docs:llms": "node scripts/generate-llms.mjs",
@@ -19,7 +21,9 @@
     "allure:gate": "node scripts/run-allure-gate.mjs"
   },
   "devDependencies": {
+    "@astrojs/starlight": "^0.43.4",
     "allure": "^3.34.1",
+    "astro": "^7.5.4",
     "vitepress": "^1.6.4"
   }
 }
