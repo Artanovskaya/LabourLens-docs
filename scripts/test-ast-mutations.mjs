@@ -325,6 +325,180 @@ fmNegResults.push(
   });
 }
 
+// ---------------------------------------------------------------------------
+// Cardinality Negative Suite (5 cases)
+// ---------------------------------------------------------------------------
+function runMultiFileMutation(name, fileSpecs, expectedDims) {
+  const backups = fileSpecs.map(({ rel }) => ({
+    abs: path.resolve(rel),
+    original: fs.readFileSync(path.resolve(rel), 'utf8'),
+  }));
+  try {
+    for (let i = 0; i < fileSpecs.length; i++) {
+      const { rel, mutator } = fileSpecs[i];
+      const mutated = mutator(backups[i].original);
+      if (mutated === backups[i].original) {
+        return { name, expectedDims, passed: false, reason: `Mutator produced identical content for ${rel}` };
+      }
+      fs.writeFileSync(backups[i].abs, mutated, 'utf8');
+    }
+    const { exitCode, parsed } = runAuditCli();
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    const allExpectedPresent = expectedDims.every((d) => dims.includes(d));
+    return {
+      name,
+      files: fileSpecs.map((f) => f.rel),
+      expectedDims,
+      exitCode,
+      detectedDims: dims,
+      passed: exitCode !== 0 && allExpectedPresent,
+    };
+  } finally {
+    for (const b of backups) {
+      fs.writeFileSync(b.abs, b.original, 'utf8');
+    }
+  }
+}
+
+const removeJoinCommunityTgt = (s) =>
+  s.replace(/    - text: Join Community\n      link: https:\/\/community\.artanovskaya\.com\n      variant: secondary\n/, '');
+const removeJoinCommunitySrc = (s) =>
+  s.replace(/    - theme: alt\n      text: Join Community\n      link: https:\/\/community\.artanovskaya\.com\n/, '');
+const removeRuCommunityTgt = (s) =>
+  s.replace(/    - text: Вступить в сообщество\n      link: https:\/\/community\.artanovskaya\.com\n      variant: secondary\n/, '');
+const removeRuCommunitySrc = (s) =>
+  s.replace(/    - theme: alt\n      text: Вступить в сообщество\n      link: https:\/\/community\.artanovskaya\.com\n/, '');
+
+const cardNegResults = [];
+
+// CARD-1. remove_one_action_target_only
+cardNegResults.push(
+  runMultiFileMutation(
+    'remove_one_action_target_only',
+    [{ rel: 'src/content/docs/index.mdx', mutator: removeJoinCommunityTgt }],
+    ['frontmatter', 'frontmatterInventory']
+  )
+);
+
+// CARD-2. remove_same_action_source_and_target_simultaneously
+{
+  const cliCard2 = runMultiFileMutation(
+    'remove_same_action_source_and_target_simultaneously',
+    [
+      { rel: 'docs/index.md', mutator: removeJoinCommunitySrc },
+      { rel: 'src/content/docs/index.mdx', mutator: removeJoinCommunityTgt },
+    ],
+    ['frontmatter', 'frontmatterInventory']
+  );
+  const memCmp = compareDocumentPair(removeJoinCommunitySrc(baseIndexSrc), removeJoinCommunityTgt(baseIndexTgt), {
+    rel: 'index.md',
+    isSplash: true,
+    hasDiscoverability: false,
+  });
+  const memFailed = memCmp.diffs.some((d) => d.dim === 'frontmatter' && (d.failedChecks || []).includes('heroActionsValid'));
+  cardNegResults.push({
+    ...cliCard2,
+    inMemoryHeroActionsFailed: memCmp.counts.frontmatterValid === false && memFailed,
+    passed: cliCard2.passed && memCmp.counts.frontmatterValid === false && memFailed,
+  });
+}
+
+// CARD-3. remove_one_action_from_both_splash_pages
+cardNegResults.push(
+  runMultiFileMutation(
+    'remove_one_action_from_both_splash_pages',
+    [
+      { rel: 'docs/index.md', mutator: removeJoinCommunitySrc },
+      { rel: 'src/content/docs/index.mdx', mutator: removeJoinCommunityTgt },
+      { rel: 'docs/ru/index.md', mutator: removeRuCommunitySrc },
+      { rel: 'src/content/docs/ru/index.mdx', mutator: removeRuCommunityTgt },
+    ],
+    ['frontmatter', 'frontmatterInventory']
+  )
+);
+
+// CARD-4. change_action_count_preserving_uniform_keys
+{
+  const uniformBadSource = {
+    totalPages: 54,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 4,
+    splashActionsPerPage: { '/': 2, '/ru/': 2 },
+    splashFeatureTotal: 8,
+    splashFeaturesPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52 },
+    splashKeyCounts: { description: 2, features: 2, hero: 2, layout: 2 },
+    splashHeroKeyCounts: { actions: 2, name: 2, tagline: 2, text: 2 },
+    splashActionKeyCounts: { link: 4, text: 4, theme: 4 },
+    splashFeatureKeyCounts: { details: 8, link: 8, title: 8 },
+  };
+  const uniformBadTarget = {
+    totalPages: 54,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 4,
+    splashActionsPerPage: { '/': 2, '/ru/': 2 },
+    splashCardGridTotal: 8,
+    splashCardGridPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52, title: 52 },
+    splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashActionKeyCounts: { link: 4, text: 4, variant: 4 },
+  };
+  const invRes = validateFrontmatterInventory(uniformBadSource, uniformBadTarget, FRONTMATTER_SEMANTIC_MAPPING);
+  const hasSrcErr = invRes.errors.some((e) => e.startsWith('observedSource.'));
+  const hasTgtErr = invRes.errors.some((e) => e.startsWith('observedTarget.'));
+  cardNegResults.push({
+    name: 'change_action_count_preserving_uniform_keys',
+    mode: 'direct-inventory-call',
+    passed: invRes.passed === false && hasSrcErr && hasTgtErr,
+    errorCount: invRes.errors.length,
+    errors: invRes.errors,
+  });
+}
+
+// CARD-5. change_total_pages_without_changing_distribution
+{
+  const badTotalSource = {
+    totalPages: 53,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 6,
+    splashActionsPerPage: { '/': 3, '/ru/': 3 },
+    splashFeatureTotal: 8,
+    splashFeaturesPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52 },
+    splashKeyCounts: { description: 2, features: 2, hero: 2, layout: 2 },
+    splashHeroKeyCounts: { actions: 2, name: 2, tagline: 2, text: 2 },
+    splashActionKeyCounts: { link: 6, text: 6, theme: 6 },
+    splashFeatureKeyCounts: { details: 8, link: 8, title: 8 },
+  };
+  const badTotalTarget = {
+    totalPages: 55,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 6,
+    splashActionsPerPage: { '/': 3, '/ru/': 3 },
+    splashCardGridTotal: 8,
+    splashCardGridPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52, title: 52 },
+    splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
+  };
+  const invRes = validateFrontmatterInventory(badTotalSource, badTotalTarget, FRONTMATTER_SEMANTIC_MAPPING);
+  const hasSrcTotalErr = invRes.errors.some((e) => e.includes('observedSource.totalPages'));
+  const hasTgtTotalErr = invRes.errors.some((e) => e.includes('observedTarget.totalPages'));
+  cardNegResults.push({
+    name: 'change_total_pages_without_changing_distribution',
+    mode: 'direct-inventory-call',
+    passed: invRes.passed === false && hasSrcTotalErr && hasTgtTotalErr,
+    errorCount: invRes.errors.length,
+    errors: invRes.errors,
+  });
+}
+
 // Verify zero leftover modifications in docs/ and src/content/docs/
 execFileSync('git', ['diff', '--quiet', 'docs/', 'src/content/docs/']);
 const cleanStatusOut = execFileSync(
@@ -338,6 +512,7 @@ if (cleanStatusOut.trim().length > 0) {
 
 const all8Passed = results.length === 8 && results.every((r) => r.passed);
 const all11FmPassed = fmNegResults.length === 11 && fmNegResults.every((r) => r.passed);
+const all5CardPassed = cardNegResults.length === 5 && cardNegResults.every((r) => r.passed);
 const output = {
   totalCases: results.length,
   all8Passed,
@@ -346,6 +521,11 @@ const output = {
     totalCases: fmNegResults.length,
     allPassed: all11FmPassed,
     results: fmNegResults,
+  },
+  cardinalityNegativeSuite: {
+    totalCases: cardNegResults.length,
+    allPassed: all5CardPassed,
+    results: cardNegResults,
   },
   cleanTreeVerified: true,
   governance: {
@@ -362,4 +542,4 @@ if (outPath) {
 }
 
 console.log(JSON.stringify(output, null, 2));
-if (!all8Passed || !all11FmPassed) process.exit(1);
+if (!all8Passed || !all11FmPassed || !all5CardPassed) process.exit(1);

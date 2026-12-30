@@ -29,17 +29,27 @@ function isPlainObject(v) {
 
 export const FRONTMATTER_SEMANTIC_MAPPING = {
   sourceInventory: {
+    totalPages: 54,
     contentPages: { count: 52, exactKeys: ['description'] },
     splashPages: { count: 2, exactKeys: ['description', 'features', 'hero', 'layout'] },
     splashHeroExactKeys: ['actions', 'name', 'tagline', 'text'],
     splashActionExactKeys: ['link', 'text', 'theme'],
+    splashActionsPerPage: 3,
+    splashActionsTotal: 6,
     splashFeatureExactKeys: ['details', 'link', 'title'],
+    splashFeaturesPerPage: 4,
+    splashFeaturesTotal: 8,
   },
   targetInventory: {
+    totalPages: 54,
     contentPages: { count: 52, exactKeys: ['description', 'title'] },
     splashPages: { count: 2, exactKeys: ['description', 'hero', 'template', 'title'] },
     splashHeroExactKeys: ['actions', 'tagline', 'title'],
     splashActionExactKeys: ['link', 'text', 'variant'],
+    splashActionsPerPage: 3,
+    splashActionsTotal: 6,
+    splashCardGridPerPage: 4,
+    splashCardGridTotal: 8,
   },
   fieldRules: {
     description: 'Exact match across 54/54 pages, non-empty string >= 60 chars',
@@ -48,14 +58,26 @@ export const FRONTMATTER_SEMANTIC_MAPPING = {
     splashTemplate: 'layout: "home" (2/2) -> template: "splash" (layout intentionally omitted)',
     heroTitle: 'hero.name + " — " + hero.text (2/2) -> hero.title',
     heroTagline: 'hero.tagline (2/2) -> hero.tagline (exact match)',
-    heroActions: 'hero.actions[] (theme: brand|alt) -> hero.actions[] (variant: primary|secondary)',
-    features: 'features[] (2/2) intentionally omitted from Starlight frontmatter and converted 8/8 to <CardGrid><LinkCard ... /></CardGrid>',
+    heroActions: 'hero.actions[] (3 per splash, 6 total; theme: brand|alt) -> hero.actions[] (3 per splash, 6 total; variant: primary|secondary)',
+    features: 'features[] (4 per splash, 8 total) intentionally omitted from Starlight frontmatter and converted 8/8 to <CardGrid><LinkCard ... /></CardGrid>',
     localeMetadata: 'No lang key in any of 54 source/target files; locale is route-driven (/ -> en, /ru/ -> ru) in astro.config.mjs',
   },
 };
 
 export function validateFrontmatterInventory(observedSource, observedTarget, mapping = FRONTMATTER_SEMANTIC_MAPPING) {
   const errors = [];
+  if (observedSource.totalPages !== mapping.sourceInventory.totalPages) {
+    errors.push(`observedSource.totalPages expected ${mapping.sourceInventory.totalPages}, got ${observedSource.totalPages}`);
+  }
+  if (observedSource.totalPages !== observedSource.contentPages + observedSource.splashPages) {
+    errors.push(`observedSource.totalPages (${observedSource.totalPages}) !== contentPages + splashPages (${observedSource.contentPages + observedSource.splashPages})`);
+  }
+  if (observedTarget.totalPages !== mapping.targetInventory.totalPages) {
+    errors.push(`observedTarget.totalPages expected ${mapping.targetInventory.totalPages}, got ${observedTarget.totalPages}`);
+  }
+  if (observedTarget.totalPages !== observedTarget.contentPages + observedTarget.splashPages) {
+    errors.push(`observedTarget.totalPages (${observedTarget.totalPages}) !== contentPages + splashPages (${observedTarget.contentPages + observedTarget.splashPages})`);
+  }
   if (observedSource.contentPages !== mapping.sourceInventory.contentPages.count) {
     errors.push(`observedSource.contentPages expected ${mapping.sourceInventory.contentPages.count}, got ${observedSource.contentPages}`);
   }
@@ -69,6 +91,36 @@ export function validateFrontmatterInventory(observedSource, observedTarget, map
     errors.push(`observedTarget.splashPages expected ${mapping.targetInventory.splashPages.count}, got ${observedTarget.splashPages}`);
   }
 
+  if (observedSource.splashActionTotal !== mapping.sourceInventory.splashActionsTotal) {
+    errors.push(`observedSource.splashActionTotal expected ${mapping.sourceInventory.splashActionsTotal}, got ${observedSource.splashActionTotal}`);
+  }
+  if (observedTarget.splashActionTotal !== mapping.targetInventory.splashActionsTotal) {
+    errors.push(`observedTarget.splashActionTotal expected ${mapping.targetInventory.splashActionsTotal}, got ${observedTarget.splashActionTotal}`);
+  }
+  if (observedSource.splashFeatureTotal !== mapping.sourceInventory.splashFeaturesTotal) {
+    errors.push(`observedSource.splashFeatureTotal expected ${mapping.sourceInventory.splashFeaturesTotal}, got ${observedSource.splashFeatureTotal}`);
+  }
+  if (observedTarget.splashCardGridTotal !== mapping.targetInventory.splashCardGridTotal) {
+    errors.push(`observedTarget.splashCardGridTotal expected ${mapping.targetInventory.splashCardGridTotal}, got ${observedTarget.splashCardGridTotal}`);
+  }
+
+  const checkPerPageMap = (label, perPageMap, expectedSplashCount, expectedPerPage) => {
+    const entries = Object.entries(perPageMap || {});
+    if (entries.length !== expectedSplashCount) {
+      errors.push(`${label}: expected ${expectedSplashCount} splash routes, got ${entries.length}`);
+    }
+    for (const [route, cnt] of entries) {
+      if (cnt !== expectedPerPage) {
+        errors.push(`${label}[${route}]: expected ${expectedPerPage}, got ${cnt}`);
+      }
+    }
+  };
+
+  checkPerPageMap('observedSource.splashActionsPerPage', observedSource.splashActionsPerPage, mapping.sourceInventory.splashPages.count, mapping.sourceInventory.splashActionsPerPage);
+  checkPerPageMap('observedTarget.splashActionsPerPage', observedTarget.splashActionsPerPage, mapping.targetInventory.splashPages.count, mapping.targetInventory.splashActionsPerPage);
+  checkPerPageMap('observedSource.splashFeaturesPerPage', observedSource.splashFeaturesPerPage, mapping.sourceInventory.splashPages.count, mapping.sourceInventory.splashFeaturesPerPage);
+  checkPerPageMap('observedTarget.splashCardGridPerPage', observedTarget.splashCardGridPerPage, mapping.targetInventory.splashPages.count, mapping.targetInventory.splashCardGridPerPage);
+
   const checkKeyMap = (label, actualMap, expectedKeys, expectedCount) => {
     const actualKeys = Object.keys(actualMap || {}).sort();
     const expSorted = [...expectedKeys].sort();
@@ -76,8 +128,8 @@ export function validateFrontmatterInventory(observedSource, observedTarget, map
       errors.push(`${label}: key set mismatch (actual=${JSON.stringify(actualKeys)}, expected=${JSON.stringify(expSorted)})`);
     }
     for (const k of expSorted) {
-      if (actualMap[k] !== expectedCount) {
-        errors.push(`${label}.${k}: expected count ${expectedCount}, got ${actualMap[k]}`);
+      if (actualMap?.[k] !== expectedCount) {
+        errors.push(`${label}.${k}: expected count ${expectedCount}, got ${actualMap?.[k]}`);
       }
     }
   };
@@ -85,33 +137,13 @@ export function validateFrontmatterInventory(observedSource, observedTarget, map
   checkKeyMap('observedSource.contentKeyCounts', observedSource.contentKeyCounts, mapping.sourceInventory.contentPages.exactKeys, mapping.sourceInventory.contentPages.count);
   checkKeyMap('observedSource.splashKeyCounts', observedSource.splashKeyCounts, mapping.sourceInventory.splashPages.exactKeys, mapping.sourceInventory.splashPages.count);
   checkKeyMap('observedSource.splashHeroKeyCounts', observedSource.splashHeroKeyCounts, mapping.sourceInventory.splashHeroExactKeys, mapping.sourceInventory.splashPages.count);
+  checkKeyMap('observedSource.splashActionKeyCounts', observedSource.splashActionKeyCounts, mapping.sourceInventory.splashActionExactKeys, mapping.sourceInventory.splashActionsTotal);
+  checkKeyMap('observedSource.splashFeatureKeyCounts', observedSource.splashFeatureKeyCounts, mapping.sourceInventory.splashFeatureExactKeys, mapping.sourceInventory.splashFeaturesTotal);
 
   checkKeyMap('observedTarget.contentKeyCounts', observedTarget.contentKeyCounts, mapping.targetInventory.contentPages.exactKeys, mapping.targetInventory.contentPages.count);
   checkKeyMap('observedTarget.splashKeyCounts', observedTarget.splashKeyCounts, mapping.targetInventory.splashPages.exactKeys, mapping.targetInventory.splashPages.count);
   checkKeyMap('observedTarget.splashHeroKeyCounts', observedTarget.splashHeroKeyCounts, mapping.targetInventory.splashHeroExactKeys, mapping.targetInventory.splashPages.count);
-
-  // Action & feature nested key inventories (count must match across all items with 0 extraneous keys)
-  const checkUniformKeyCounts = (label, map, expectedKeys) => {
-    const actualKeys = Object.keys(map || {}).sort();
-    const expSorted = [...expectedKeys].sort();
-    if (JSON.stringify(actualKeys) !== JSON.stringify(expSorted)) {
-      errors.push(`${label}: key set mismatch (actual=${JSON.stringify(actualKeys)}, expected=${JSON.stringify(expSorted)})`);
-    } else if (expSorted.length > 0) {
-      const firstCount = map[expSorted[0]];
-      if (typeof firstCount !== 'number' || firstCount <= 0) {
-        errors.push(`${label}: expected positive count, got ${firstCount}`);
-      }
-      for (const k of expSorted) {
-        if (map[k] !== firstCount) {
-          errors.push(`${label}.${k}: count ${map[k]} !== ${firstCount}`);
-        }
-      }
-    }
-  };
-
-  checkUniformKeyCounts('observedSource.splashActionKeyCounts', observedSource.splashActionKeyCounts, mapping.sourceInventory.splashActionExactKeys);
-  checkUniformKeyCounts('observedSource.splashFeatureKeyCounts', observedSource.splashFeatureKeyCounts, mapping.sourceInventory.splashFeatureExactKeys);
-  checkUniformKeyCounts('observedTarget.splashActionKeyCounts', observedTarget.splashActionKeyCounts, mapping.targetInventory.splashActionExactKeys);
+  checkKeyMap('observedTarget.splashActionKeyCounts', observedTarget.splashActionKeyCounts, mapping.targetInventory.splashActionExactKeys, mapping.targetInventory.splashActionsTotal);
 
   return { passed: errors.length === 0, errors };
 }
@@ -717,8 +749,9 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
 
   const heroActionsValid = isSplash
     ? Array.isArray(srcFm.hero?.actions) &&
-      srcFm.hero.actions.length > 0 &&
+      srcFm.hero.actions.length === FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashActionsPerPage &&
       Array.isArray(tgtFm.hero?.actions) &&
+      tgtFm.hero.actions.length === FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashActionsPerPage &&
       tgtFm.hero.actions.length === srcFm.hero.actions.length &&
       srcFm.hero.actions.every((sa, i) => {
         const ta = tgtFm.hero.actions[i];
@@ -734,7 +767,7 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
 
   const featuresTransformedValid = isSplash
     ? Array.isArray(srcFm.features) &&
-      srcFm.features.length > 0 &&
+      srcFm.features.length === FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashFeaturesPerPage &&
       srcFm.features.every(
         (f) =>
           isPlainObject(f) &&
@@ -747,6 +780,7 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
           f.link.trim().length > 0
       ) &&
       tgtFm.features === undefined &&
+      tgtCardsAll.length === FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashCardGridPerPage &&
       tgtCardsAll.length === srcFm.features.length &&
       cardGridComparison.length === srcFm.features.length &&
       cardGridComparison.every((c) => c.matched)
@@ -804,6 +838,11 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     featuresTransformedValid,
   };
 
+  const sourceActionCount = isSplash && Array.isArray(srcFm.hero?.actions) ? srcFm.hero.actions.length : 0;
+  const targetActionCount = isSplash && Array.isArray(tgtFm.hero?.actions) ? tgtFm.hero.actions.length : 0;
+  const sourceFeatureCount = isSplash && Array.isArray(srcFm.features) ? srcFm.features.length : 0;
+  const targetCardGridCount = isSplash ? cardGridComparison.filter((c) => c.target !== null).length : 0;
+
   const frontmatterValidation = {
     locale,
     pageType,
@@ -820,6 +859,10 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     sourceActionKeyLists,
     targetActionKeyLists,
     sourceFeatureKeyLists,
+    sourceActionCount,
+    targetActionCount,
+    sourceFeatureCount,
+    targetCardGridCount,
     checks: fmChecks,
     valid: Object.values(fmChecks).every(Boolean),
   };
@@ -1177,6 +1220,10 @@ export function runFullAstAudit(outPath = null) {
     totalPages: perPageResults.length,
     contentPages: 0,
     splashPages: 0,
+    splashActionTotal: 0,
+    splashActionsPerPage: {},
+    splashFeatureTotal: 0,
+    splashFeaturesPerPage: {},
     contentKeyCounts: {},
     splashKeyCounts: {},
     splashHeroKeyCounts: {},
@@ -1187,6 +1234,10 @@ export function runFullAstAudit(outPath = null) {
     totalPages: perPageResults.length,
     contentPages: 0,
     splashPages: 0,
+    splashActionTotal: 0,
+    splashActionsPerPage: {},
+    splashCardGridTotal: 0,
+    splashCardGridPerPage: {},
     contentKeyCounts: {},
     splashKeyCounts: {},
     splashHeroKeyCounts: {},
@@ -1198,6 +1249,10 @@ export function runFullAstAudit(outPath = null) {
     if (!fv) continue;
     if (fv.observedSourcePageType === 'splash') {
       observedSource.splashPages++;
+      observedSource.splashActionTotal += fv.sourceActionCount;
+      observedSource.splashActionsPerPage[p.route] = fv.sourceActionCount;
+      observedSource.splashFeatureTotal += fv.sourceFeatureCount;
+      observedSource.splashFeaturesPerPage[p.route] = fv.sourceFeatureCount;
       incCounts(observedSource.splashKeyCounts, fv.sourceKeys);
       incCounts(observedSource.splashHeroKeyCounts, fv.sourceHeroKeys);
       for (const kl of fv.sourceActionKeyLists) incCounts(observedSource.splashActionKeyCounts, kl);
@@ -1209,6 +1264,10 @@ export function runFullAstAudit(outPath = null) {
 
     if (fv.observedTargetPageType === 'splash') {
       observedTarget.splashPages++;
+      observedTarget.splashActionTotal += fv.targetActionCount;
+      observedTarget.splashActionsPerPage[p.route] = fv.targetActionCount;
+      observedTarget.splashCardGridTotal += fv.targetCardGridCount;
+      observedTarget.splashCardGridPerPage[p.route] = fv.targetCardGridCount;
       incCounts(observedTarget.splashKeyCounts, fv.targetKeys);
       incCounts(observedTarget.splashHeroKeyCounts, fv.targetHeroKeys);
       for (const kl of fv.targetActionKeyLists) incCounts(observedTarget.splashActionKeyCounts, kl);
