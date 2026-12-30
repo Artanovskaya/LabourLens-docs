@@ -8,14 +8,14 @@ hero:
   tagline: "Built on OLMSP (Open Labour Market Signals Protocol) — the neutral two-sided standard for people, HR/ATS, and AI agents beyond broken keyword search and ghost jobs."
   actions:
     - theme: brand
-      text: Start in 5 Minutes
-      link: /guide/getting-started
+      text: What Is LabourLens?
+      link: /guide/overview
     - theme: alt
-      text: Explore OLMSP Standard
-      link: /guide/olmsp-standard
+      text: How Data Works
+      link: /guide/how-data-works
     - theme: alt
-      text: API & MCP Guide
-      link: /developers/mcp-guide
+      text: Open LabourLens App
+      link: https://career.artanovskaya.com/
 
 features:
   - title: Neutral Open Standard (OLMSP)

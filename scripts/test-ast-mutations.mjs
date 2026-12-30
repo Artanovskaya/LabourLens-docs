@@ -198,7 +198,7 @@ fmNegResults.push(
 // FM-5. missing_splash_hero_action (CLI file mutation + in-memory empty actions)
 {
   const cliAction = runFileMutation('missing_splash_hero_action', 'src/content/docs/index.mdx', 'frontmatter', (s) =>
-    s.replace(/    - text: API & MCP Guide\n      link: \/developers\/mcp-guide\n      variant: secondary\n/, '')
+    s.replace(/    - text: Open LabourLens App\n      link: https:\/\/career\.artanovskaya\.com\/\n      variant: secondary\n/, '')
   );
   const mutSrcEmpty = baseIndexSrc.replace(/  actions:[\s\S]*?(?=\nfeatures:)/, '  actions: []\n');
   const mutTgtEmpty = baseIndexTgt.replace(/  actions:[\s\S]*?(?=\n---)/, '  actions: []');
@@ -361,13 +361,13 @@ function runMultiFileMutation(name, fileSpecs, expectedDims) {
 }
 
 const removeJoinCommunityTgt = (s) =>
-  s.replace(/    - text: API & MCP Guide\n      link: \/developers\/mcp-guide\n      variant: secondary\n/, '');
+  s.replace(/    - text: Open LabourLens App\n      link: https:\/\/career\.artanovskaya\.com\/\n      variant: secondary\n/, '');
 const removeJoinCommunitySrc = (s) =>
-  s.replace(/    - theme: alt\n      text: API & MCP Guide\n      link: \/developers\/mcp-guide\n/, '');
+  s.replace(/    - theme: alt\n      text: Open LabourLens App\n      link: https:\/\/career\.artanovskaya\.com\/\n/, '');
 const removeRuCommunityTgt = (s) =>
-  s.replace(/    - text: API и MCP\n      link: \/ru\/developers\/mcp-guide\n      variant: secondary\n/, '');
+  s.replace(/    - text: Открыть LabourLens\n      link: https:\/\/career\.artanovskaya\.com\/\n      variant: secondary\n/, '');
 const removeRuCommunitySrc = (s) =>
-  s.replace(/    - theme: alt\n      text: API и MCP\n      link: \/ru\/developers\/mcp-guide\n/, '');
+  s.replace(/    - theme: alt\n      text: Открыть LabourLens\n      link: https:\/\/career\.artanovskaya\.com\/\n/, '');
 
 const cardNegResults = [];
 
