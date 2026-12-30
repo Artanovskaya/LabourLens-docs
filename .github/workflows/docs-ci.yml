@@ -4,20 +4,28 @@ on:
   push:
     branches: [main]
     paths:
+      - "src/**"
+      - "public/**"
+      - "astro.config.mjs"
       - "docs/**"
-      - ".vitepress/**"
       - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - "README.md"
+      - "allurerc.mjs"
       - ".github/workflows/docs-ci.yml"
   pull_request:
     branches: [main]
     paths:
+      - "src/**"
+      - "public/**"
+      - "astro.config.mjs"
       - "docs/**"
-      - ".vitepress/**"
       - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - "README.md"
+      - "allurerc.mjs"
       - ".github/workflows/docs-ci.yml"
   schedule:
     # Weekly non-blocking live-link health check (Mondays 06:00 UTC)
@@ -33,7 +41,7 @@ concurrency:
 
 jobs:
   quality-gate:
-    name: Offline Parity, llms Sync, Build & Smoke
+    name: Astro Starlight Parity, AST Audit, Build & Allure Gate
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -49,23 +57,29 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Verify llms.txt & llms-full.txt sync
+      - name: Verify llms.txt, llms-full.txt & agent-manifest.json sync
         run: npm run docs:llms:check
 
       - name: Run offline static security, parity, SEO & drift checks
         run: npm run docs:check
 
-      - name: Build VitePress docs target (docs/.vitepress/dist)
-        run: npm run docs:build
+      - name: Run 54-page semantic AST & frontmatter inventory audit
+        run: node scripts/audit-markdown-ast.mjs
 
-      - name: Verify custom theme in VitePress build output
-        run: grep -q "1d4ed8" docs/.vitepress/dist/assets/*.css
+      - name: Run 29-case AST & inventory mutation suite
+        run: node scripts/test-ast-mutations.mjs
 
-      - name: Build Astro Starlight PoC target (dist)
+      - name: Build Astro Starlight docs target (dist)
         run: npm run build
 
-      - name: Run local preview HTTP 200 & zero-leak smoke test
+      - name: Verify custom theme in Astro build output
+        run: grep -q "1d4ed8" dist/_astro/*.css
+
+      - name: Run local preview HTTP 200, Pagefind & zero-leak smoke test
         run: npm run docs:smoke
+
+      - name: Run Allure 3 quality gate (6/6 suites)
+        run: npm run allure:gate
 
   external-links:
     name: Weekly Live External Link Health (Non-Blocking)

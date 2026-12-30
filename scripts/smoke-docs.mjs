@@ -1,12 +1,13 @@
-import { spawn } from "node:child_process";
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 
-const distDir = path.join(process.cwd(), "docs/.vitepress/dist");
-const sitemapPath = path.join(distDir, "sitemap.xml");
+const distDir = path.join(process.cwd(), "dist");
+const sitemap0Path = path.join(distDir, "sitemap-0.xml");
+const sitemapPath = fs.existsSync(sitemap0Path) ? sitemap0Path : path.join(distDir, "sitemap.xml");
 
 if (!fs.existsSync(sitemapPath)) {
-  console.error("docs:smoke FAILED: docs/.vitepress/dist/sitemap.xml not found. Run 'npm run docs:build' first.");
+  console.error("docs:smoke FAILED: dist/sitemap-0.xml or dist/sitemap.xml not found. Run 'npm run build' first.");
   process.exit(1);
 }
 
@@ -16,51 +17,86 @@ const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
   return u.pathname;
 });
 
-const textStaticPaths = ["/llms.txt", "/llms-full.txt", "/agent-manifest.json", "/robots.txt", "/sitemap.xml"];
+const textStaticPaths = [
+  "/llms.txt",
+  "/llms-full.txt",
+  "/agent-manifest.json",
+  "/robots.txt",
+  ...(fs.existsSync(path.join(distDir, "sitemap-index.xml")) ? ["/sitemap-index.xml"] : []),
+  ...(fs.existsSync(path.join(distDir, "sitemap-0.xml")) ? ["/sitemap-0.xml"] : []),
+  ...(fs.existsSync(path.join(distDir, "sitemap.xml")) ? ["/sitemap.xml"] : []),
+  "/pagefind/pagefind-entry.json",
+];
 const binaryAssetPaths = [
   "/og-labourlens-docs.png",
   "/favicon.ico",
+  "/favicon-16x16.png",
   "/favicon-32x32.png",
   "/apple-touch-icon.png",
 ];
 const allPaths = [...new Set([...locMatches, ...textStaticPaths])];
 
-const port = 4179;
-const baseUrl = `http://127.0.0.1:${port}`;
-const vitepressBin = path.join(process.cwd(), "node_modules/vitepress/bin/vitepress.js");
-const server = spawn(process.execPath, [vitepressBin, "preview", "docs", "--port", String(port), "--host", "127.0.0.1"], {
-  stdio: "ignore",
-  detached: false,
-});
-
-async function waitForServer(timeoutMs = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const res = await fetch(`${baseUrl}/`);
-      if (res.ok) return;
-    } catch {
-      // retry
-    }
-    await new Promise((r) => setTimeout(r, 250));
+function resolveDistFile(reqPath) {
+  const clean = decodeURIComponent(reqPath.split("?")[0]).replace(/^\/+/, "");
+  const candidates = [];
+  if (!clean) {
+    candidates.push(path.join(distDir, "index.html"));
+  } else if (reqPath.endsWith("/")) {
+    candidates.push(path.join(distDir, clean, "index.html"));
+  } else {
+    candidates.push(path.join(distDir, clean));
+    candidates.push(path.join(distDir, `${clean}.html`));
+    candidates.push(path.join(distDir, clean, "index.html"));
   }
-  throw new Error("Timed out waiting for vitepress preview");
+  for (const candidate of candidates) {
+    const resolved = path.resolve(candidate);
+    if (!resolved.startsWith(distDir)) continue;
+    if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      return resolved;
+    }
+  }
+  return null;
 }
 
+const server = http.createServer((req, res) => {
+  const filePath = resolveDistFile(req.url || "/");
+  if (!filePath) {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("Not Found");
+    return;
+  }
+  const ext = path.extname(filePath).toLowerCase();
+  const mime =
+    ext === ".html" ? "text/html; charset=utf-8" :
+    ext === ".json" ? "application/json; charset=utf-8" :
+    ext === ".xml" ? "application/xml; charset=utf-8" :
+    ext === ".txt" ? "text/plain; charset=utf-8" :
+    ext === ".css" ? "text/css; charset=utf-8" :
+    ext === ".js" ? "application/javascript; charset=utf-8" :
+    ext === ".png" ? "image/png" :
+    ext === ".ico" ? "image/x-icon" :
+    "application/octet-stream";
+  res.writeHead(200, { "content-type": mime });
+  fs.createReadStream(filePath).pipe(res);
+});
+
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const address = server.address();
+const baseUrl = `http://127.0.0.1:${address.port}`;
+
 try {
-  await waitForServer();
   const failures = [];
 
-  // Verify custom brand theme CSS is bundled into dist/assets
-  const assetsDir = path.join(distDir, "assets");
-  const cssFiles = fs.existsSync(assetsDir)
-    ? fs.readdirSync(assetsDir).filter((f) => f.endsWith(".css"))
+  // Verify custom brand theme CSS is bundled into dist/_astro
+  const astroAssetsDir = path.join(distDir, "_astro");
+  const cssFiles = fs.existsSync(astroAssetsDir)
+    ? fs.readdirSync(astroAssetsDir).filter((f) => f.endsWith(".css"))
     : [];
   const hasBrandTheme = cssFiles.some((f) =>
-    fs.readFileSync(path.join(assetsDir, f), "utf8").includes("1d4ed8")
+    fs.readFileSync(path.join(astroAssetsDir, f), "utf8").includes("1d4ed8")
   );
   if (!hasBrandTheme) {
-    failures.push("docs/.vitepress/dist/assets/*.css: custom brand theme tokens (#1d4ed8) not found");
+    failures.push("dist/_astro/*.css: custom brand theme tokens (#1d4ed8) not found");
   }
 
   for (const p of allPaths) {
@@ -78,6 +114,19 @@ try {
     }
     if (/linkedin-career-pivot|\bLI-[1-4]\b|echelon-c-linkedin|career_linkedin_mcp_agent|creators-api-mcp|LinkedIn\s*Share\s*Kit/i.test(body)) {
       failures.push(`${p}: Anti-Narrowing Guard failed — legacy LinkedIn-only ID/slug found in served output`);
+    }
+    if (/labourlens\.pages\.dev/i.test(body)) {
+      failures.push(`${p}: CF-C legacy domain 'labourlens.pages.dev' leaked in served output`);
+    }
+    if (p === "/pagefind/pagefind-entry.json") {
+      try {
+        const pf = JSON.parse(body);
+        if (!pf?.languages?.en || !pf?.languages?.ru) {
+          failures.push(`${p}: missing en/ru Pagefind language indexes`);
+        }
+      } catch (err) {
+        failures.push(`${p}: invalid JSON (${err.message})`);
+      }
     }
     if (p === "/agent-manifest.json") {
       try {
@@ -102,6 +151,7 @@ try {
         failures.push(`${p}: invalid JSON (${err.message})`);
       }
     }
+
     const isHtmlRoute = !textStaticPaths.includes(p);
     if (isHtmlRoute) {
       if (!body.includes('rel="canonical"')) {
@@ -116,13 +166,20 @@ try {
       if (!body.includes("/agent-manifest.json")) {
         failures.push(`${p}: missing AI-agent manifest discovery link in <head>`);
       }
+      if (!body.includes('name="labourlens-locale"')) {
+        failures.push(`${p}: missing labourlens-locale Pagefind filter meta tag`);
+      }
     }
+
     if (p.startsWith("/ru")) {
-      if (/VPNavBarMenuLink[^>]*>[^<]*English/i.test(body)) {
+      if (/<a\b[^>]*class="[^"]*ll-nav-link[^"]*"[^>]*>\s*English\s*<\/a>/i.test(body)) {
         failures.push(`${p}: duplicate 'English' top-nav link rendered on RU page`);
       }
-      if (/>(?:On this page|Previous page|Next page|Return to top|Appearance)</.test(body)) {
-        failures.push(`${p}: untranslated English VitePress UI chrome detected on RU page`);
+      if (/>(?:On this page|Previous|Next)<\/|<h2[^>]*>On this page<\/h2>/i.test(body)) {
+        failures.push(`${p}: untranslated English Starlight UI chrome detected on RU page`);
+      }
+      if (!body.includes('name="labourlens-locale" content="ru"')) {
+        failures.push(`${p}: expected labourlens-locale content="ru" on RU page`);
       }
       const footerHtml = body.match(/<footer[\s\S]*?<\/footer>/i)?.[0] ?? "";
       if (footerHtml.includes("Community-governed by")) {
@@ -144,9 +201,9 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `docs:smoke PASSED (${allPaths.length} routes + ${binaryAssetPaths.length} brand assets returned HTTP 200, custom theme verified, SEO/JSON-LD present, zero leaks, zero untranslated RU chrome).`
+      `docs:smoke PASSED (${allPaths.length} routes + ${binaryAssetPaths.length} brand assets returned HTTP 200, custom theme verified, SEO/JSON-LD & Pagefind present, zero leaks, zero untranslated RU chrome).`
     );
   }
 } finally {
-  server.kill("SIGTERM");
+  server.close();
 }

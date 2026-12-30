@@ -716,9 +716,10 @@ const output = {
   cleanTreeVerified: true,
   governance: {
     command: 'node scripts/test-ast-mutations.mjs',
-    executionScope: 'local-cycle5-validation',
-    wiredInGitHubCI: false,
-    futureCiOwnership: 'Cycle 6 / C6-T1 (CF-A)',
+    executionScope: process.env.GITHUB_ACTIONS === 'true' ? 'github-actions-ci' : 'local-ci-parity',
+    runningInGitHubCI: process.env.GITHUB_ACTIONS === 'true',
+    wiredInGitHubCI: true,
+    ciWorkflow: '.github/workflows/docs-ci.yml',
   },
 };
 

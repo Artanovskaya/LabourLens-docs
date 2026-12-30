@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import YAML from "yaml";
 import { buildAgentManifest, buildLlmsFullTxt, buildLlmsTxt } from "./generate-llms.mjs";
 
 const root = process.cwd();
-const docsDir = path.join(root, "docs");
+const docsDir = path.join(root, "src/content/docs");
+const publicDir = path.join(root, "public");
 const SITE_ORIGIN = "https://labourlens.artanovskaya.com";
 const errors = [];
 
@@ -11,20 +13,20 @@ function readText(relPath) {
   return fs.readFileSync(path.join(root, relPath), "utf8");
 }
 
-function walkMarkdown(dir, out = []) {
+function walkContentFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".vitepress") || entry.name === "node_modules") continue;
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkMarkdown(full, out);
-    else if (entry.name.endsWith(".md")) out.push(full);
+    if (entry.isDirectory()) walkContentFiles(full, out);
+    else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) out.push(full);
   }
   return out.sort();
 }
 
-const markdownFiles = walkMarkdown(docsDir);
+const markdownFiles = walkContentFiles(docsDir);
 
 // 1. Verify Synced App Commit header in EN & RU roadmaps
-for (const rel of ["docs/guide/roadmap.md", "docs/ru/guide/roadmap.md"]) {
+for (const rel of ["src/content/docs/guide/roadmap.md", "src/content/docs/ru/guide/roadmap.md"]) {
   const txt = readText(rel);
   if (!/Synced App Commit:\s*`?[0-9a-f]{7,40}`?/i.test(txt)) {
     errors.push(`${rel}: missing 'Synced App Commit: <sha>' header`);
@@ -55,24 +57,18 @@ const forbiddenPatterns = [
   { label: "Logto auth vendor name (use neutral OIDC/account auth)", regex: /\bLogto\b/i },
 ];
 
-const optionalExtraFiles = [
-  ".vitepress/config.mts",
-  ".vitepress/theme/index.ts",
-  "docs/.vitepress/site-map.mjs",
-  "docs/.vitepress/theme/index.ts",
-  "docs/.vitepress/theme/custom.css",
-]
-  .map((rel) => path.join(root, rel))
-  .filter((full) => fs.existsSync(full));
-
 const scanFiles = [
   path.join(root, "README.md"),
-  path.join(docsDir, ".vitepress/config.mts"),
-  ...optionalExtraFiles,
+  path.join(root, "astro.config.mjs"),
+  path.join(root, "src/data/navigation.ts"),
+  path.join(root, "src/data/sidebar.ts"),
+  path.join(root, "src/routeData.ts"),
+  path.join(root, "src/styles/labour-docs.css"),
   ...markdownFiles,
-  path.join(docsDir, "public/llms.txt"),
-  path.join(docsDir, "public/llms-full.txt"),
-  path.join(docsDir, "public/agent-manifest.json"),
+  path.join(publicDir, "llms.txt"),
+  path.join(publicDir, "llms-full.txt"),
+  path.join(publicDir, "agent-manifest.json"),
+  path.join(publicDir, "robots.txt"),
 ].filter((p) => fs.existsSync(p));
 
 for (const file of scanFiles) {
@@ -105,6 +101,21 @@ for (const file of scanFiles) {
   }
 }
 
+// 2c. Zero legacy domain regression (CF-C)
+for (const file of [
+  ...markdownFiles,
+  path.join(publicDir, "llms.txt"),
+  path.join(publicDir, "llms-full.txt"),
+  path.join(publicDir, "agent-manifest.json"),
+  path.join(publicDir, "robots.txt"),
+]) {
+  const rel = path.relative(root, file);
+  const txt = fs.readFileSync(file, "utf8");
+  if (/labourlens\.pages\.dev/i.test(txt)) {
+    errors.push(`${rel}: CF-C legacy domain 'labourlens.pages.dev' found (use '${SITE_ORIGIN}')`);
+  }
+}
+
 // 3. Guard against contradictory/stale export endpoint paths
 const exportDriftPatterns = [
   { label: "/og/reports/ (use /og/research/{slug}.png)", regex: /\/og\/reports\// },
@@ -112,7 +123,7 @@ const exportDriftPatterns = [
   { label: "GET /rss (use /feed.xml or /feed/*.xml)", regex: /\bGET \/rss\b/ },
 ];
 
-for (const file of [...markdownFiles, path.join(docsDir, "public/llms.txt"), path.join(docsDir, "public/llms-full.txt")]) {
+for (const file of [...markdownFiles, path.join(publicDir, "llms.txt"), path.join(publicDir, "llms-full.txt")]) {
   const rel = path.relative(root, file);
   const txt = fs.readFileSync(file, "utf8");
   for (const { label, regex } of exportDriftPatterns) {
@@ -122,13 +133,13 @@ for (const file of [...markdownFiles, path.join(docsDir, "public/llms.txt"), pat
   }
 }
 
-// 4. Forbid duplicate language links inside VitePress nav arrays (VitePress already renders locale switcher)
-const configText = readText("docs/.vitepress/config.mts");
-if (/nav:\s*\[[\s\S]*?\{\s*text:\s*"(?:English|Русский)"/m.test(configText)) {
-  errors.push("docs/.vitepress/config.mts: duplicate language link found inside nav (use VitePress built-in locale switcher only)");
+// 4. Forbid duplicate language links inside Starlight navigation data
+const navText = readText("src/data/navigation.ts");
+if (/label:\s*['"](?:English|Русский)['"]/.test(navText)) {
+  errors.push("src/data/navigation.ts: duplicate language link found inside navigation (use Starlight built-in LanguageSelect only)");
 }
 
-// 5. Verify all links in config.mts, llms.txt, and llms-full.txt resolve to real .md or public files
+// 5. Verify all links in navigation.ts, sidebar.ts, llms.txt, and llms-full.txt resolve to real Starlight or public files
 function verifyDocLink(file, rawLink) {
   let link = rawLink;
   if (link.startsWith(SITE_ORIGIN)) {
@@ -138,67 +149,82 @@ function verifyDocLink(file, rawLink) {
   if (link === "/" || link === "/ru/") return;
 
   const clean = link.replace(/^\/+/, "").replace(/\/$/, "");
-  const mdCandidate = path.join(docsDir, `${clean}.md`);
-  const indexCandidate = path.join(docsDir, clean, "index.md");
-  const publicCandidate = path.join(docsDir, "public", clean);
-  if (!fs.existsSync(mdCandidate) && !fs.existsSync(indexCandidate) && !fs.existsSync(publicCandidate)) {
-    errors.push(`${file}: broken doc link '${rawLink}' (expected ${path.relative(root, mdCandidate)})`);
+  const candidates = [
+    path.join(docsDir, `${clean}.md`),
+    path.join(docsDir, `${clean}.mdx`),
+    path.join(docsDir, clean, "index.md"),
+    path.join(docsDir, clean, "index.mdx"),
+    path.join(publicDir, clean),
+  ];
+  if (!candidates.some((c) => fs.existsSync(c))) {
+    errors.push(`${file}: broken doc link '${rawLink}' (expected ${path.relative(root, candidates[0])})`);
   }
 }
 
 const linkSources = [
-  { file: "docs/.vitepress/config.mts", regex: /link:\s*"(\/[^"]+)"/g },
-  { file: "docs/.vitepress/site-map.mjs", regex: /link:\s*"(\/[^"]+)"/g },
-  { file: "docs/public/llms.txt", regex: /\]\(((?:https:\/\/labourlens\.pages\.dev)?\/[^)]+)\)/g },
-  { file: "docs/public/llms-full.txt", regex: /(?:^|[\s(])((?:https:\/\/labourlens\.pages\.dev)?\/(?:guide|developers|ru)\/[a-z0-9-]+)/g },
+  { file: "src/data/navigation.ts", regex: /href:\s*['"](\/[^'"]+)['"]/g },
+  { file: "src/data/sidebar.ts", regex: /link:\s*['"](\/[^'"]+)['"]/g },
+  { file: "src/data/sidebar.ts", regex: /slug:\s*['"]([^'"]+)['"]/g, prefix: "/" },
+  { file: "public/llms.txt", regex: /\]\(((?:https:\/\/labourlens\.artanovskaya\.com)?\/[^)]+)\)/g },
+  { file: "public/llms-full.txt", regex: /(?:^|[\s(])((?:https:\/\/labourlens\.artanovskaya\.com)?\/(?:guide|developers|ru)\/[a-z0-9-]+)/g },
 ];
 
-for (const { file, regex } of linkSources) {
+for (const { file, regex, prefix = "" } of linkSources) {
   const txt = readText(file);
   for (const match of txt.matchAll(regex)) {
-    verifyDocLink(file, match[1]);
+    verifyDocLink(file, `${prefix}${match[1]}`);
   }
 }
 
-// 6. Verify 100% bidirectional EN <-> RU parity across all /guide/ and /developers/ pages
+// 6. Verify 100% bidirectional EN <-> RU parity across root and all /guide/ and /developers/ pages
+const enRootExists = fs.existsSync(path.join(docsDir, "index.mdx")) || fs.existsSync(path.join(docsDir, "index.md"));
+const ruRootExists = fs.existsSync(path.join(docsDir, "ru/index.mdx")) || fs.existsSync(path.join(docsDir, "ru/index.md"));
+if (!enRootExists || !ruRootExists) {
+  errors.push("EN<->RU parity: missing root index.mdx or ru/index.mdx in src/content/docs/");
+}
+
 for (const section of ["guide", "developers"]) {
-  const enFiles = fs
+  const enStems = fs
     .readdirSync(path.join(docsDir, section))
-    .filter((f) => f.endsWith(".md"))
+    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
+    .map((f) => f.replace(/\.(md|mdx)$/, ""))
     .sort();
-  const ruFiles = fs
+  const ruStems = fs
     .readdirSync(path.join(docsDir, "ru", section))
-    .filter((f) => f.endsWith(".md"))
+    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
+    .map((f) => f.replace(/\.(md|mdx)$/, ""))
     .sort();
 
-  for (const f of enFiles) {
-    if (!ruFiles.includes(f)) {
-      errors.push(`EN->RU parity: missing docs/ru/${section}/${f}`);
+  for (const stem of enStems) {
+    if (!ruStems.includes(stem)) {
+      errors.push(`EN->RU parity: missing src/content/docs/ru/${section}/${stem}.{md,mdx}`);
     }
   }
-  for (const f of ruFiles) {
-    if (!enFiles.includes(f)) {
-      errors.push(`RU->EN parity: orphan docs/ru/${section}/${f} has no EN counterpart`);
+  for (const stem of ruStems) {
+    if (!enStems.includes(stem)) {
+      errors.push(`RU->EN parity: orphan src/content/docs/ru/${section}/${stem}.{md,mdx} has no EN counterpart`);
     }
   }
 }
 
-// 7. Verify frontmatter SEO description and zero cross-locale links across all markdown files
+// 7. Verify frontmatter SEO description and zero cross-locale links across all 54 Starlight files
 for (const full of markdownFiles) {
   const rel = path.relative(root, full);
   const txt = fs.readFileSync(full, "utf8");
-  const isRu = rel.startsWith("docs/ru/");
+  const isRu = rel.startsWith("src/content/docs/ru/");
 
   const fmMatch = txt.match(/^---\n([\s\S]*?)\n---/);
-  const descMatch = fmMatch?.[1]?.match(/^description:\s*(.+)$/m);
-  const rawDesc = descMatch?.[1]?.trim() ?? "";
-  const isQuotedDesc =
-    (rawDesc.startsWith('"') && rawDesc.endsWith('"')) ||
-    (rawDesc.startsWith("'") && rawDesc.endsWith("'"));
-  if (rawDesc && !isQuotedDesc && rawDesc.includes(": ")) {
-    errors.push(`${rel}: frontmatter 'description' contains an unquoted ': ' (wrap value in quotes for valid YAML)`);
+  let parsedFm = null;
+  if (!fmMatch) {
+    errors.push(`${rel}: missing YAML frontmatter`);
+  } else {
+    try {
+      parsedFm = YAML.parse(fmMatch[1]);
+    } catch (err) {
+      errors.push(`${rel}: invalid YAML frontmatter (${err.message})`);
+    }
   }
-  const descValue = rawDesc.replace(/^["']|["']$/g, "");
+  const descValue = typeof parsedFm?.description === "string" ? parsedFm.description.trim() : "";
   if (descValue.length < 60) {
     errors.push(`${rel}: missing or too-short frontmatter 'description' (>= 60 chars required for SEO/OG)`);
   }
@@ -213,19 +239,30 @@ for (const full of markdownFiles) {
       errors.push(`${rel}: cross-locale EN->RU doc link '${href}'`);
     }
   }
+
+  for (const m of txt.matchAll(/<LinkCard\b[^>]*\bhref=["'](\/[^"'#]+)["']/g)) {
+    const href = m[1];
+    verifyDocLink(rel, href);
+    if (isRu && !href.startsWith("/ru/")) {
+      errors.push(`${rel}: cross-locale RU->EN LinkCard href '${href}'`);
+    }
+    if (!isRu && href.startsWith("/ru/")) {
+      errors.push(`${rel}: cross-locale EN->RU LinkCard href '${href}'`);
+    }
+  }
 }
 
-// 8. Verify required public brand and discovery assets exist
+// 8. Verify required public brand and discovery assets exist (all 9 files in public/)
 const requiredAssets = [
-  "docs/public/robots.txt",
-  "docs/public/llms.txt",
-  "docs/public/llms-full.txt",
-  "docs/public/agent-manifest.json",
-  "docs/public/favicon.ico",
-  "docs/public/favicon-16x16.png",
-  "docs/public/favicon-32x32.png",
-  "docs/public/apple-touch-icon.png",
-  "docs/public/og-labourlens-docs.png",
+  "public/robots.txt",
+  "public/llms.txt",
+  "public/llms-full.txt",
+  "public/agent-manifest.json",
+  "public/favicon.ico",
+  "public/favicon-16x16.png",
+  "public/favicon-32x32.png",
+  "public/apple-touch-icon.png",
+  "public/og-labourlens-docs.png",
 ];
 for (const asset of requiredAssets) {
   if (!fs.existsSync(path.join(root, asset))) {
@@ -246,32 +283,32 @@ if (!fs.existsSync(path.join(root, "public/agent-manifest.json")) || readText("p
   try {
     const parsed = JSON.parse(readText("public/agent-manifest.json"));
     if (!Array.isArray(parsed?.discourse_blueprint?.categories) || parsed.discourse_blueprint.categories.length !== 6) {
-      errors.push("docs/public/agent-manifest.json: discourse_blueprint.categories must contain all 6 canonical categories");
+      errors.push("public/agent-manifest.json: discourse_blueprint.categories must contain all 6 canonical categories");
     }
     if (parsed?.core_ingestion_architecture?.live_methods_count !== 12 || parsed?.core_ingestion_architecture?.universal_connector_families?.length !== 8) {
-      errors.push("docs/public/agent-manifest.json: core_ingestion_architecture must declare 12 live methods and 8 universal connector families");
+      errors.push("public/agent-manifest.json: core_ingestion_architecture must declare 12 live methods and 8 universal connector families");
     }
     if (!Array.isArray(parsed?.idea_lifecycle_pipeline?.stages) || parsed.idea_lifecycle_pipeline.stages.length !== 7) {
-      errors.push("docs/public/agent-manifest.json: idea_lifecycle_pipeline.stages must contain all 7 levels (L0..L6)");
+      errors.push("public/agent-manifest.json: idea_lifecycle_pipeline.stages must contain all 7 levels (L0..L6)");
     }
     const weightSum = (parsed?.idea_scoring_weights_v1?.criteria || []).reduce((acc, c) => acc + (c?.weight || 0), 0);
     if (weightSum !== 100) {
-      errors.push(`docs/public/agent-manifest.json: idea_scoring_weights_v1 criteria weights must sum to 100 (got ${weightSum})`);
+      errors.push(`public/agent-manifest.json: idea_scoring_weights_v1 criteria weights must sum to 100 (got ${weightSum})`);
     }
     if (parsed?.open_standard_spec?.acronym !== "OLMSP") {
-      errors.push(`docs/public/agent-manifest.json: open_standard_spec.acronym must be 'OLMSP' (got '${parsed?.open_standard_spec?.acronym}')`);
+      errors.push(`public/agent-manifest.json: open_standard_spec.acronym must be 'OLMSP' (got '${parsed?.open_standard_spec?.acronym}')`);
     }
     if (parsed?.open_standard_spec?.spec_docs_url !== "https://olmsp.pages.dev") {
-      errors.push(`docs/public/agent-manifest.json: open_standard_spec.spec_docs_url must be 'https://olmsp.pages.dev'`);
+      errors.push(`public/agent-manifest.json: open_standard_spec.spec_docs_url must be 'https://olmsp.pages.dev'`);
     }
     if (parsed?.open_standard_spec?.spec_repo !== "https://github.com/OLMSP/OLMSP") {
-      errors.push(`docs/public/agent-manifest.json: open_standard_spec.spec_repo must be 'https://github.com/OLMSP/OLMSP'`);
+      errors.push(`public/agent-manifest.json: open_standard_spec.spec_repo must be 'https://github.com/OLMSP/OLMSP'`);
     }
     if (parsed?.official_urls?.olmsp_docs !== "https://olmsp.pages.dev/") {
-      errors.push(`docs/public/agent-manifest.json: official_urls.olmsp_docs must be 'https://olmsp.pages.dev/'`);
+      errors.push(`public/agent-manifest.json: official_urls.olmsp_docs must be 'https://olmsp.pages.dev/'`);
     }
   } catch (err) {
-    errors.push(`docs/public/agent-manifest.json: invalid JSON (${err.message})`);
+    errors.push(`public/agent-manifest.json: invalid JSON (${err.message})`);
   }
 }
 
