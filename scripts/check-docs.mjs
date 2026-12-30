@@ -233,18 +233,18 @@ for (const asset of requiredAssets) {
   }
 }
 
-// 9. Verify docs/public/llms.txt, llms-full.txt, and agent-manifest.json match auto-generated output
-if (readText("docs/public/llms.txt") !== buildLlmsTxt()) {
-  errors.push("docs/public/llms.txt: out of sync with docs/.vitepress/site-map.mjs or page descriptions (run 'npm run docs:llms')");
+// 9. Verify public/llms.txt, llms-full.txt, and agent-manifest.json match auto-generated output
+if (readText("public/llms.txt") !== buildLlmsTxt()) {
+  errors.push("public/llms.txt: out of sync with docs/.vitepress/site-map.mjs or Starlight page descriptions (run 'npm run docs:llms')");
 }
-if (readText("docs/public/llms-full.txt") !== buildLlmsFullTxt()) {
-  errors.push("docs/public/llms-full.txt: out of sync with docs/.vitepress/site-map.mjs or EN docs content (run 'npm run docs:llms')");
+if (readText("public/llms-full.txt") !== buildLlmsFullTxt()) {
+  errors.push("public/llms-full.txt: out of sync with docs/.vitepress/site-map.mjs or Starlight EN docs content (run 'npm run docs:llms')");
 }
-if (!fs.existsSync(path.join(root, "docs/public/agent-manifest.json")) || readText("docs/public/agent-manifest.json") !== buildAgentManifest()) {
-  errors.push("docs/public/agent-manifest.json: missing or out of sync with scripts/generate-llms.mjs (run 'npm run docs:llms')");
+if (!fs.existsSync(path.join(root, "public/agent-manifest.json")) || readText("public/agent-manifest.json") !== buildAgentManifest()) {
+  errors.push("public/agent-manifest.json: missing or out of sync with scripts/generate-llms.mjs (run 'npm run docs:llms')");
 } else {
   try {
-    const parsed = JSON.parse(readText("docs/public/agent-manifest.json"));
+    const parsed = JSON.parse(readText("public/agent-manifest.json"));
     if (!Array.isArray(parsed?.discourse_blueprint?.categories) || parsed.discourse_blueprint.categories.length !== 6) {
       errors.push("docs/public/agent-manifest.json: discourse_blueprint.categories must contain all 6 canonical categories");
     }
