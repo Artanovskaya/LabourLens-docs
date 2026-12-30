@@ -312,7 +312,7 @@ fmNegResults.push(
     splashPages: 2,
     contentKeyCounts: { description: 52, title: 52, extraKey: 1 },
     splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
-    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, image: 2, tagline: 2, title: 2 },
     splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
   };
   const invRes = validateFrontmatterInventory(badSource, badTarget, FRONTMATTER_SEMANTIC_MAPPING);
@@ -443,7 +443,7 @@ cardNegResults.push(
     splashCardGridPerPage: { '/': 4, '/ru/': 4 },
     contentKeyCounts: { description: 52, title: 52 },
     splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
-    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, image: 2, tagline: 2, title: 2 },
     splashActionKeyCounts: { link: 4, text: 4, variant: 4 },
   };
   const invRes = validateFrontmatterInventory(uniformBadSource, uniformBadTarget, FRONTMATTER_SEMANTIC_MAPPING);
@@ -484,7 +484,7 @@ cardNegResults.push(
     splashCardGridPerPage: { '/': 4, '/ru/': 4 },
     contentKeyCounts: { description: 52, title: 52 },
     splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
-    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, image: 2, tagline: 2, title: 2 },
     splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
   };
   const invRes = validateFrontmatterInventory(badTotalSource, badTotalTarget, FRONTMATTER_SEMANTIC_MAPPING);
@@ -657,7 +657,7 @@ const indepNegResults = [];
     splashCardGridPerPage: { '/': 4, '/ru/': 4 },
     contentKeyCounts: { description: 52, title: 52 },
     splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
-    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, image: 2, tagline: 2, title: 2 },
     splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
   };
   const resA = validateFrontmatterInventory(validSource, baseTarget, FRONTMATTER_SEMANTIC_MAPPING);

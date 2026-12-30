@@ -44,7 +44,7 @@ export const FRONTMATTER_SEMANTIC_MAPPING = {
     totalPages: 54,
     contentPages: { count: 52, exactKeys: ['description', 'title'] },
     splashPages: { count: 2, exactKeys: ['description', 'hero', 'template', 'title'] },
-    splashHeroExactKeys: ['actions', 'tagline', 'title'],
+    splashHeroExactKeys: ['actions', 'image', 'tagline', 'title'],
     splashActionExactKeys: ['link', 'text', 'variant'],
     splashActionsPerPage: 3,
     splashActionsTotal: 6,
