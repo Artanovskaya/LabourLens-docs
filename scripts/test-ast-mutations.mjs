@@ -120,11 +120,22 @@ results.push(
 
 // Verify zero leftover modifications in src/content/docs/
 execFileSync('git', ['diff', '--quiet', 'src/content/docs/']);
+const cleanStatusOut = execFileSync('git', ['status', '--porcelain', '--', 'src/content/docs/'], { encoding: 'utf8' });
+if (cleanStatusOut.trim().length > 0) {
+  throw new Error(`Expected clean git status for src/content/docs/, got: ${cleanStatusOut}`);
+}
 
 const all8Passed = results.length === 8 && results.every((r) => r.passed);
 const output = {
   totalCases: results.length,
   all8Passed,
+  cleanTreeVerified: true,
+  governance: {
+    command: 'node scripts/test-ast-mutations.mjs',
+    executionScope: 'local-cycle5-validation',
+    wiredInGitHubCI: false,
+    futureCiOwnership: 'Cycle 6 / C6-T1 (CF-A)',
+  },
   results,
 };
 

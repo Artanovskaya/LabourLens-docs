@@ -23,6 +23,104 @@ const BINARY_PUBLIC_ASSETS = [
   'og-labourlens-docs.png',
 ];
 
+export const FRONTMATTER_SEMANTIC_MAPPING = {
+  sourceInventory: {
+    contentPages: { count: 52, allowedKeys: ['description'] },
+    splashPages: { count: 2, allowedKeys: ['description', 'features', 'hero', 'layout'] },
+  },
+  targetInventory: {
+    contentPages: { count: 52, allowedKeys: ['description', 'title'] },
+    splashPages: { count: 2, allowedKeys: ['description', 'hero', 'template', 'title'] },
+  },
+  fieldRules: {
+    description: 'Exact match across 54/54 pages, non-empty string >= 60 chars',
+    contentTitle: 'Markdown # H1 (52/52) -> Starlight frontmatter.title (normalized exact match; H1 removed from body to prevent duplicate <h1>)',
+    splashTitle: 'hero.name (2/2) -> Starlight frontmatter.title ("LabourLens Docs")',
+    splashTemplate: 'layout: "home" (2/2) -> template: "splash" (layout intentionally omitted)',
+    heroTitle: 'hero.name + " — " + hero.text (2/2) -> hero.title',
+    heroTagline: 'hero.tagline (2/2) -> hero.tagline (exact match)',
+    heroActions: 'hero.actions[] (theme: brand|alt) -> hero.actions[] (variant: primary|secondary)',
+    features: 'features[] (2/2) intentionally omitted from Starlight frontmatter and converted 8/8 to <CardGrid><LinkCard ... /></CardGrid>',
+    localeMetadata: 'No lang key in any of 54 source/target files; locale is route-driven (/ -> en, /ru/ -> ru) in astro.config.mjs',
+  },
+};
+
+export function assertEnRuParitySchema(enRuParity) {
+  const errors = [];
+  const expectedTopKeys = ['enRoute', 'ruRoute', 'matched', 'enSummary', 'ruSummary'];
+  const expectedSummaryKeys = [
+    'headingsCount',
+    'containersCount',
+    'codeGroupsCount',
+    'tablesCount',
+    'listsCount',
+    'codeBlocksCount',
+    'cardsCount',
+  ];
+
+  const validateArray = (arr, label) => {
+    if (!Array.isArray(arr) || arr.length !== 27) {
+      errors.push(`${label}: expected 27 pairs, got ${Array.isArray(arr) ? arr.length : typeof arr}`);
+      return;
+    }
+    const enSet = new Set();
+    const ruSet = new Set();
+    for (let i = 0; i < arr.length; i++) {
+      const item = arr[i];
+      if (!item || typeof item !== 'object') {
+        errors.push(`${label}[${i}]: not an object`);
+        continue;
+      }
+      const keys = Object.keys(item).sort();
+      if (JSON.stringify(keys) !== JSON.stringify([...expectedTopKeys].sort())) {
+        errors.push(`${label}[${i}]: unexpected keys ${JSON.stringify(keys)}`);
+      }
+      if ('en' in item || 'ru' in item) {
+        errors.push(`${label}[${i}]: forbidden legacy key 'en' or 'ru' present`);
+      }
+      if (typeof item.enRoute !== 'string' || typeof item.ruRoute !== 'string') {
+        errors.push(`${label}[${i}]: enRoute/ruRoute must be strings`);
+      } else {
+        const expectedRu = item.enRoute === '/' ? '/ru/' : `/ru${item.enRoute}`;
+        if (item.ruRoute !== expectedRu) {
+          errors.push(`${label}[${i}]: ruRoute mismatch (${item.ruRoute} !== ${expectedRu})`);
+        }
+        enSet.add(item.enRoute);
+        ruSet.add(item.ruRoute);
+      }
+      if (typeof item.matched !== 'boolean') {
+        errors.push(`${label}[${i}]: matched must be boolean`);
+      }
+      for (const sumKey of ['enSummary', 'ruSummary']) {
+        const sum = item[sumKey];
+        if (!sum || typeof sum !== 'object') {
+          errors.push(`${label}[${i}].${sumKey}: missing`);
+          continue;
+        }
+        for (const k of expectedSummaryKeys) {
+          if (typeof sum[k] !== 'number') {
+            errors.push(`${label}[${i}].${sumKey}.${k}: must be number`);
+          }
+        }
+      }
+    }
+    if (enSet.size !== 27) errors.push(`${label}: unique enRoute count is ${enSet.size}, expected 27`);
+    if (ruSet.size !== 27) errors.push(`${label}: unique ruRoute count is ${ruSet.size}, expected 27`);
+  };
+
+  validateArray(enRuParity, 'memory');
+  const roundTripped = JSON.parse(JSON.stringify(enRuParity));
+  validateArray(roundTripped, 'jsonRoundTrip');
+
+  return {
+    passed: errors.length === 0,
+    errors,
+    checkedPairs: Array.isArray(roundTripped) ? roundTripped.length : 0,
+    verifiedKeys: expectedTopKeys,
+    roundTripJsonVerified: true,
+  };
+}
+
 function walkSource(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.vitepress') || entry.name === 'public' || entry.name === 'node_modules') continue;
@@ -459,46 +557,14 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
   const { fm: srcFm, body: srcBody } = splitFm(srcRaw);
   const { fm: tgtFm, body: tgtBody } = splitFm(tgtRaw);
 
-  // G1: Frontmatter
-  if (!tgtFm.title || typeof tgtFm.title !== 'string') {
-    diffs.push({ file: rel, dim: 'frontmatter', message: 'Missing frontmatter.title' });
-  }
-  const srcDesc = String(srcFm.description || '').trim();
-  const tgtDesc = String(tgtFm.description || '').trim();
-  if (tgtDesc.length < 60 || srcDesc !== tgtDesc) {
-    diffs.push({
-      file: rel,
-      dim: 'frontmatter',
-      message: `Description mismatch or < 60 chars (srcLen=${srcDesc.length}, tgtLen=${tgtDesc.length})`,
-    });
-  }
-  if (isSplash && (tgtFm.template !== 'splash' || !tgtFm.hero)) {
-    diffs.push({ file: rel, dim: 'frontmatter', message: 'Splash page missing template: splash or hero' });
-  }
+  const srcExt = extractContainersSource(srcBody);
+  const tgtBodyForParity = hasDiscoverability ? stripDiscoverabilityTrailingLine(tgtBody) : tgtBody;
+  const tgtExt = extractContainersTarget(tgtBodyForParity, isSplash);
+  const tgtFullExt = extractContainersTarget(tgtBody, isSplash);
 
-  // G2: Splash Hero
-  if (isSplash && srcFm.hero && tgtFm.hero) {
-    const expectedHeroTitle = `${srcFm.hero.name} — ${srcFm.hero.text}`;
-    if (tgtFm.hero.title !== expectedHeroTitle) {
-      diffs.push({ file: rel, dim: 'splashHero', message: 'hero.title mismatch', expected: expectedHeroTitle, actual: tgtFm.hero.title });
-    }
-    if (tgtFm.hero.tagline !== srcFm.hero.tagline) {
-      diffs.push({ file: rel, dim: 'splashHero', message: 'hero.tagline mismatch' });
-    }
-    const srcActions = (srcFm.hero.actions || []).map((a) => ({
-      text: a.text,
-      link: a.link,
-      variant: a.theme === 'brand' ? 'primary' : 'secondary',
-    }));
-    const tgtActions = (tgtFm.hero.actions || []).map((a) => ({
-      text: a.text,
-      link: a.link,
-      variant: a.variant,
-    }));
-    if (JSON.stringify(srcActions) !== JSON.stringify(tgtActions)) {
-      diffs.push({ file: rel, dim: 'splashHero', message: 'hero.actions mismatch', srcActions, tgtActions });
-    }
-  }
+  const srcAst = analyzeAst(srcExt.cleanMarkdown);
+  const tgtAst = analyzeAst(tgtExt.cleanMarkdown);
+  const tgtFullAst = analyzeAst(tgtFullExt.cleanMarkdown);
 
   // A: Splash <CardGrid>
   let cardGridComparison = [];
@@ -526,10 +592,98 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     }
   }
 
-  const srcExt = extractContainersSource(srcBody);
-  const tgtBodyForParity = hasDiscoverability ? stripDiscoverabilityTrailingLine(tgtBody) : tgtBody;
-  const tgtExt = extractContainersTarget(tgtBodyForParity, isSplash);
-  const tgtFullExt = extractContainersTarget(tgtBody, isSplash);
+  // G1 & G2: Semantic Frontmatter Validation (zero hardcoded true)
+  const locale = rel.startsWith('ru/') ? 'ru' : 'en';
+  const pageType = isSplash ? 'splash' : 'content';
+  const sourceKeys = Object.keys(srcFm).sort();
+  const targetKeys = Object.keys(tgtFm).sort();
+  const allowedSrcSet = new Set(
+    isSplash
+      ? FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashPages.allowedKeys
+      : FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.contentPages.allowedKeys
+  );
+  const allowedTgtSet = new Set(
+    isSplash
+      ? FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashPages.allowedKeys
+      : FRONTMATTER_SEMANTIC_MAPPING.targetInventory.contentPages.allowedKeys
+  );
+
+  const srcH1 = !isSplash ? srcAst.headings.find((h) => h.level === 1) : null;
+  const srcDesc = typeof srcFm.description === 'string' ? srcFm.description.trim() : '';
+  const tgtDesc = typeof tgtFm.description === 'string' ? tgtFm.description.trim() : '';
+  const hasCyrillic = /[\u0400-\u04FF]/.test(tgtDesc);
+  const internalHeroLinks = ((tgtFm.hero && Array.isArray(tgtFm.hero.actions) ? tgtFm.hero.actions : [])
+    .map((a) => a?.link)
+    .filter((l) => typeof l === 'string' && l.startsWith('/')));
+
+  const srcActionsNorm = isSplash && srcFm.hero?.actions
+    ? srcFm.hero.actions.map((a) => ({
+        text: a.text,
+        link: a.link,
+        variant: a.theme === 'brand' ? 'primary' : 'secondary',
+      }))
+    : [];
+  const tgtActionsNorm = isSplash && tgtFm.hero?.actions
+    ? tgtFm.hero.actions.map((a) => ({
+        text: a.text,
+        link: a.link,
+        variant: a.variant,
+      }))
+    : [];
+
+  const fmChecks = {
+    allowedSourceKeys: sourceKeys.length > 0 && sourceKeys.every((k) => allowedSrcSet.has(k)),
+    allowedTargetKeys: targetKeys.length > 0 && targetKeys.every((k) => allowedTgtSet.has(k)),
+    noUnexpectedLangOverride: !('lang' in srcFm) && !('lang' in tgtFm),
+    titleValid: isSplash
+      ? typeof tgtFm.title === 'string' && tgtFm.title.trim().length > 0 && tgtFm.title === srcFm.hero?.name
+      : typeof tgtFm.title === 'string' && tgtFm.title.trim().length > 0 && Boolean(srcH1) && normalizeSpaces(tgtFm.title) === srcH1.text,
+    descriptionValid: typeof tgtFm.description === 'string' && tgtDesc.length >= 60 && srcDesc === tgtDesc,
+    localeMetadataValid:
+      locale === 'ru'
+        ? hasCyrillic && internalHeroLinks.every((l) => l.startsWith('/ru/'))
+        : !hasCyrillic && internalHeroLinks.every((l) => !l.startsWith('/ru/')),
+    splashTemplateValid: isSplash
+      ? srcFm.layout === 'home' && tgtFm.template === 'splash'
+      : tgtFm.template === undefined && srcFm.layout === undefined,
+    heroTitleValid: isSplash
+      ? Boolean(srcFm.hero && tgtFm.hero) && tgtFm.hero.title === `${srcFm.hero.name} — ${srcFm.hero.text}`
+      : tgtFm.hero === undefined,
+    heroTaglineValid: isSplash
+      ? Boolean(srcFm.hero && tgtFm.hero) && tgtFm.hero.tagline === srcFm.hero.tagline
+      : true,
+    heroActionsValid: isSplash
+      ? Boolean(srcFm.hero && tgtFm.hero) && JSON.stringify(srcActionsNorm) === JSON.stringify(tgtActionsNorm)
+      : true,
+    featuresTransformedValid: isSplash
+      ? Array.isArray(srcFm.features) &&
+        srcFm.features.length > 0 &&
+        tgtFm.features === undefined &&
+        cardGridComparison.length === srcFm.features.length &&
+        cardGridComparison.every((c) => c.matched)
+      : srcFm.features === undefined && tgtFm.features === undefined,
+  };
+
+  const frontmatterValidation = {
+    locale,
+    pageType,
+    sourceKeys,
+    targetKeys,
+    checks: fmChecks,
+    valid: Object.values(fmChecks).every(Boolean),
+  };
+
+  if (!frontmatterValidation.valid) {
+    const failedFmChecks = Object.entries(fmChecks)
+      .filter(([, ok]) => !ok)
+      .map(([k]) => k);
+    diffs.push({
+      file: rel,
+      dim: 'frontmatter',
+      message: `Semantic frontmatter validation failed: ${failedFmChecks.join(', ')}`,
+      failedChecks: failedFmChecks,
+    });
+  }
 
   // G3: Admonition containers
   if (JSON.stringify(srcExt.containers) !== JSON.stringify(tgtExt.containers)) {
@@ -545,13 +699,8 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     intentional.codeGroups = tgtExt.codeGroups.map((cg) => ({ tabLabels: cg.tabLabels, blockCount: cg.blocks.length }));
   }
 
-  const srcAst = analyzeAst(srcExt.cleanMarkdown);
-  const tgtAst = analyzeAst(tgtExt.cleanMarkdown);
-  const tgtFullAst = analyzeAst(tgtFullExt.cleanMarkdown);
-
   // Headings
   if (!isSplash) {
-    const srcH1 = srcAst.headings.find((h) => h.level === 1);
     if (!srcH1 || srcH1.text !== normalizeSpaces(tgtFm.title)) {
       diffs.push({ file: rel, dim: 'headings', message: `H1 mismatch: src=${srcH1?.text} vs title=${tgtFm.title}` });
     } else {
@@ -677,6 +826,7 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
   return {
     diffs,
     intentional,
+    frontmatterValidation,
     cardGridComparison,
     tgtFullAst,
     tgtFullExt,
@@ -692,7 +842,7 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
       images: tgtFullAst.images.length,
       blockquotes: tgtFullAst.blockquotes.length,
       inlineNodes: tgtFullAst.inlineNodes.length,
-      frontmatterValid: true,
+      frontmatterValid: frontmatterValidation.valid,
     },
   };
 }
@@ -783,6 +933,7 @@ export function runFullAstAudit(outPath = null) {
       route,
       passed: cmp.diffs.length === 0,
       failedDimensions: Array.from(failedDims),
+      frontmatterValidation: cmp.frontmatterValidation,
       counts: cmp.counts,
     });
 
@@ -854,8 +1005,29 @@ export function runFullAstAudit(outPath = null) {
     const ruSum = pageSummaries.get(ruRoute);
     const matched = Boolean(enSum && ruSum && JSON.stringify(enSum) === JSON.stringify(ruSum));
     if (!matched) enRuParityFailures++;
-    enRuParity.push({ en: route, ru: ruRoute, matched, en: enSum, ru: ruSum });
+    enRuParity.push({
+      enRoute: route,
+      ruRoute,
+      matched,
+      enSummary: enSum,
+      ruSummary: ruSum,
+    });
   }
+  const enRuParitySchemaAssertion = assertEnRuParitySchema(enRuParity);
+
+  const frontmatterSummary = {
+    total: perPageResults.length,
+    valid: perPageResults.filter((p) => p.counts.frontmatterValid === true).length,
+    invalid: perPageResults.filter((p) => p.counts.frontmatterValid !== true).length,
+    sourceKeyInventory: {
+      contentPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'content').length,
+      splashPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'splash').length,
+    },
+    targetKeyInventory: {
+      contentPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'content').length,
+      splashPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'splash').length,
+    },
+  };
 
   const lowInDegreeAfter = {
     '/guide/why-labourlens': linkGraph.get('/guide/why-labourlens'),
@@ -871,11 +1043,13 @@ export function runFullAstAudit(outPath = null) {
     passed:
       sourceFiles.length === 54 &&
       unexplainedDiffs.length === 0 &&
+      perPageResults.every((p) => p.counts.frontmatterValid === true) &&
       cardGridComparison.length === 8 &&
       cardGridComparison.every((c) => c.matched) &&
       brokenInternalLinks.length === 0 &&
       crossLocaleBodyLinks.length === 0 &&
       enRuParityFailures === 0 &&
+      enRuParitySchemaAssertion.passed &&
       publicAssetParity.every((a) => a.matched) &&
       lowInDegreeAfter['/guide/why-labourlens'].inDegree >= 2 &&
       lowInDegreeAfter['/guide/use-cases'].inDegree >= 2 &&
@@ -883,11 +1057,14 @@ export function runFullAstAudit(outPath = null) {
       lowInDegreeAfter['/guide/design-system'].outDegree >= 2,
     unexplainedDiffCount: unexplainedDiffs.length,
     unexplainedDiffs,
+    frontmatterMapping: FRONTMATTER_SEMANTIC_MAPPING,
+    frontmatterSummary,
     cardGridComparison,
     perPageResults,
     intentionalTransformations,
     publicAssetParity,
     enRuParity,
+    enRuParitySchemaAssertion,
     lowInDegreeAfter,
     brokenInternalLinks,
     crossLocaleBodyLinks,
@@ -914,10 +1091,12 @@ if (isCli) {
     passed: result.passed,
     unexplainedDiffCount: result.unexplainedDiffCount,
     unexplainedDiffs: result.unexplainedDiffs,
+    frontmatterSummary: result.frontmatterSummary,
     cardGridMatched: result.cardGridComparison.filter((c) => c.matched).length,
     cardGridTotal: result.cardGridComparison.length,
     publicAssetMatched: result.publicAssetParity.filter((a) => a.matched).length,
     enRuParityMatched: result.enRuParity.filter((p) => p.matched).length,
+    enRuParitySchemaAssertion: result.enRuParitySchemaAssertion,
     lowInDegreeAfter: result.lowInDegreeAfter,
     brokenInternalLinks: result.brokenInternalLinks,
     crossLocaleBodyLinks: result.crossLocaleBodyLinks,
