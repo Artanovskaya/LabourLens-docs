@@ -38,7 +38,7 @@ This is the single canonical visual standard shared across **LabourLens** and **
 
 ## 2. Color Tokens (`LabourDocs` Preset)
 
-Exact tokens matching VitePress `vars.css` + `custom.css` (`preset id: "labour-docs"`):
+Exact tokens matching Astro Starlight `src/styles/labour-docs.css` (`preset id: "labour-docs"`):
 
 | Token | Role | Light | Dark |
 |---|---|---|---|
@@ -47,14 +47,14 @@ Exact tokens matching VitePress `vars.css` + `custom.css` (`preset id: "labour-d
 | `--sidebar` | Sidebar Background | `#F6F6F7` | `#161618` |
 | `--accent` | Primary Brand Accent | `#1D4ED8` | `#60A5FA` |
 
-Additional brand ramp (Docs / VitePress):
+Additional brand ramp (Docs / Astro Starlight):
 
 | Variable | Light | Dark |
 |---|---|---|
-| `--vp-c-brand-1` | `#1D4ED8` | `#60A5FA` |
-| `--vp-c-brand-2` | `#2563EB` | `#3B82F6` |
-| `--vp-c-brand-3` | `#1E40AF` | `#93C5FD` |
-| `--vp-c-brand-soft` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
+| `--sl-color-text-accent` | `#1D4ED8` | `#60A5FA` |
+| `--sl-color-accent` | `#1D4ED8` | `#3B82F6` |
+| `--sl-color-accent-high` | `#1E40AF` | `#93C5FD` |
+| `--sl-color-accent-low` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
 
 **Mandatory Card Surface Rule:**
 - Every neutral content or summary card (including homepage callouts like `Workplace signals`) MUST use **`bg-surface` (`--surface`)** for its background so **Card Surface** theme updates apply uniformly.
@@ -64,7 +64,7 @@ Additional brand ramp (Docs / VitePress):
 
 ## 3. Hero Title Gradient
 
-Applied to the primary Hero heading (`.hero-gradient-title` in app, `--vp-home-hero-name-background` in Docs):
+Applied to the primary Hero heading (`.hero-gradient-title` in app, `--ll-hero-gradient` in Docs):
 
 ```css
 /* Light mode */

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { EN_SECTIONS, RU_SECTIONS } from "../src/data/site-map.mjs";
 import { buildAgentManifest, buildLlmsFullTxt, buildLlmsTxt } from "./generate-llms.mjs";
 
 const root = process.cwd();
@@ -21,6 +22,17 @@ function walkContentFiles(dir, out = []) {
     else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) out.push(full);
   }
   return out.sort();
+}
+
+function slugifyHeading(text) {
+  return text
+    .toLowerCase()
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_~]/g, "")
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s+/g, "-");
 }
 
 const markdownFiles = walkContentFiles(docsDir);
@@ -66,6 +78,7 @@ const scanFiles = [
   path.join(root, "astro.config.mjs"),
   path.join(root, "src/data/sidebar.ts"),
   path.join(root, "src/data/site-map.mjs"),
+  path.join(root, "src/lib/routing.mjs"),
   path.join(root, "src/routeData.ts"),
   path.join(root, "src/styles/labour-docs.css"),
   ...markdownFiles,
@@ -105,9 +118,10 @@ for (const file of scanFiles) {
   }
 }
 
-// 2c. Zero legacy domain regression (CF-C)
+// 2c. Zero legacy domain regression (CF-C) & zero stale VitePress references
 for (const file of [
   ...markdownFiles,
+  path.join(root, "src/styles/labour-docs.css"),
   path.join(publicDir, "llms.txt"),
   path.join(publicDir, "llms-full.txt"),
   path.join(publicDir, "agent-manifest.json"),
@@ -117,6 +131,9 @@ for (const file of [
   const txt = fs.readFileSync(file, "utf8");
   if (/labourlens\.pages\.dev/i.test(txt)) {
     errors.push(`${rel}: CF-C legacy domain 'labourlens.pages.dev' found (use '${SITE_ORIGIN}')`);
+  }
+  if (/vitepress|docs\/\.vitepress|docs\/public/i.test(txt)) {
+    errors.push(`${rel}: stale VitePress reference found after Cycle 8A cleanup`);
   }
 }
 
@@ -137,27 +154,90 @@ for (const file of [...markdownFiles, path.join(publicDir, "llms.txt"), path.joi
   }
 }
 
-// 4. Starlight built-in Header renders LanguageSelect only (no custom top-nav)
+// 4. Verify 3-way sync: src/data/sidebar.ts <-> src/data/site-map.mjs <-> ia-route-mapping.json
+const sidebarTxt = readText("src/data/sidebar.ts");
+const sidebarSlugs = [...sidebarTxt.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map((m) => `/${m[1]}`);
+const enMapLinks = EN_SECTIONS.flatMap((s) => s.items.map((i) => i.link));
+const ruMapLinks = RU_SECTIONS.flatMap((s) => s.items.map((i) => i.link));
 
-// 5. Verify all links in sidebar.ts, llms.txt, and llms-full.txt resolve to real Starlight or public files
-function verifyDocLink(file, rawLink) {
+if (JSON.stringify(sidebarSlugs) !== JSON.stringify(enMapLinks)) {
+  errors.push("Navigation drift: src/data/sidebar.ts slugs do not match EN_SECTIONS in src/data/site-map.mjs");
+}
+const expectedRuFromEn = enMapLinks.map((l) => `/ru${l}`);
+if (JSON.stringify(ruMapLinks) !== JSON.stringify(expectedRuFromEn)) {
+  errors.push("Navigation drift: RU_SECTIONS in src/data/site-map.mjs does not match EN_SECTIONS");
+}
+
+const iaMappingPath = path.join(root, "docs-migration/ia-approved/ia-route-mapping.json");
+if (fs.existsSync(iaMappingPath)) {
+  const iaMapping = JSON.parse(fs.readFileSync(iaMappingPath, "utf8"));
+  const iaEnSet = new Set(iaMapping.expectedEnUrls || []);
+  const expectedEnFull = new Set(["/", ...enMapLinks]);
+  if (iaEnSet.size !== expectedEnFull.size || [...expectedEnFull].some((u) => !iaEnSet.has(u))) {
+    errors.push("IA drift: src/data/site-map.mjs EN routes do not match docs-migration/ia-approved/ia-route-mapping.json");
+  }
+}
+
+// 5. Build heading anchor map for all 54 routes and verify all links (sidebar, llms, markdown, LinkCard, anchors)
+const routeToSlugs = new Map();
+for (const full of markdownFiles) {
+  const rel = path.relative(docsDir, full).replace(/\.(md|mdx)$/, "");
+  const route = rel === "index" ? "/" : rel === "ru/index" ? "/ru/" : `/${rel}`;
+  const raw = fs.readFileSync(full, "utf8");
+  const body = raw.replace(/^---[\s\S]*?---\n?/, "");
+  const slugs = new Set();
+  const seen = new Map();
+  let inFence = false;
+  for (const line of body.split("\n")) {
+    if (/^```/.test(line.trim())) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const hm = line.match(/^(#{1,6})\s+(.+)$/);
+    if (hm) {
+      if (hm[1] === "#") {
+        errors.push(`${path.relative(root, full)}: body contains duplicate top-level '# ' H1 heading (use frontmatter title)`);
+      }
+      const base = slugifyHeading(hm[2]);
+      const count = seen.get(base) || 0;
+      seen.set(base, count + 1);
+      slugs.add(count === 0 ? base : `${base}-${count}`);
+    }
+  }
+  routeToSlugs.set(route, slugs);
+}
+
+function verifyDocLink(file, rawLink, selfRoute = null) {
   let link = rawLink;
   if (link.startsWith(SITE_ORIGIN)) {
     link = link.slice(SITE_ORIGIN.length) || "/";
   }
+  if (link.startsWith("#")) {
+    if (selfRoute && !routeToSlugs.get(selfRoute)?.has(link.slice(1))) {
+      errors.push(`${file}: broken same-page anchor '${rawLink}'`);
+    }
+    return;
+  }
   if (!link.startsWith("/")) return;
-  if (link === "/" || link === "/ru/") return;
 
-  const clean = link.replace(/^\/+/, "").replace(/\/$/, "");
-  const candidates = [
-    path.join(docsDir, `${clean}.md`),
-    path.join(docsDir, `${clean}.mdx`),
-    path.join(docsDir, clean, "index.md"),
-    path.join(docsDir, clean, "index.mdx"),
-    path.join(publicDir, clean),
-  ];
-  if (!candidates.some((c) => fs.existsSync(c))) {
-    errors.push(`${file}: broken doc link '${rawLink}' (expected ${path.relative(root, candidates[0])})`);
+  const [pathPart, anchor] = link.split("#");
+  if (pathPart.endsWith("/") && pathPart !== "/" && pathPart !== "/ru/") {
+    errors.push(`${file}: internal link '${rawLink}' must not have a trailing slash`);
+  }
+  if (pathPart.endsWith(".html") || pathPart.endsWith(".md")) {
+    errors.push(`${file}: internal link '${rawLink}' must not include .html or .md extension`);
+  }
+
+  const normalizedRoute = pathPart === "/" || pathPart === "/ru/" ? pathPart : pathPart.replace(/\/$/, "");
+  const clean = normalizedRoute.replace(/^\/+/, "");
+  const pubExists = clean.length > 0 && fs.existsSync(path.join(publicDir, clean));
+  if (!routeToSlugs.has(normalizedRoute) && !pubExists) {
+    errors.push(`${file}: broken doc link '${rawLink}'`);
+    return;
+  }
+  if (anchor && routeToSlugs.has(normalizedRoute) && !routeToSlugs.get(normalizedRoute).has(anchor)) {
+    errors.push(`${file}: broken anchor '#${anchor}' on target '${normalizedRoute}'`);
   }
 }
 
@@ -175,7 +255,7 @@ for (const { file, regex, prefix = "" } of linkSources) {
   }
 }
 
-// 6. Verify 100% bidirectional EN <-> RU parity across root and all /guide/ and /developers/ pages
+// 6. Verify 100% bidirectional EN <-> RU parity (file presence, extensions, heading & code-fence structure)
 const enRootExists = fs.existsSync(path.join(docsDir, "index.mdx")) || fs.existsSync(path.join(docsDir, "index.md"));
 const ruRootExists = fs.existsSync(path.join(docsDir, "ru/index.mdx")) || fs.existsSync(path.join(docsDir, "ru/index.md"));
 if (!enRootExists || !ruRootExists) {
@@ -183,16 +263,10 @@ if (!enRootExists || !ruRootExists) {
 }
 
 for (const section of ["guide", "developers"]) {
-  const enStems = fs
-    .readdirSync(path.join(docsDir, section))
-    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.(md|mdx)$/, ""))
-    .sort();
-  const ruStems = fs
-    .readdirSync(path.join(docsDir, "ru", section))
-    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.(md|mdx)$/, ""))
-    .sort();
+  const enFiles = fs.readdirSync(path.join(docsDir, section)).filter((f) => f.endsWith(".md") || f.endsWith(".mdx")).sort();
+  const ruFiles = fs.readdirSync(path.join(docsDir, "ru", section)).filter((f) => f.endsWith(".md") || f.endsWith(".mdx")).sort();
+  const enStems = enFiles.map((f) => f.replace(/\.(md|mdx)$/, ""));
+  const ruStems = ruFiles.map((f) => f.replace(/\.(md|mdx)$/, ""));
 
   for (const stem of enStems) {
     if (!ruStems.includes(stem)) {
@@ -206,9 +280,38 @@ for (const section of ["guide", "developers"]) {
   }
 }
 
-// 7. Verify frontmatter SEO description and zero cross-locale links across all 54 Starlight files
+for (const enLink of ["/", ...enMapLinks]) {
+  const enRel = enLink === "/" ? "index" : enLink.slice(1);
+  const ruRel = enLink === "/" ? "ru/index" : `ru/${enLink.slice(1)}`;
+  const enFile = fs.existsSync(path.join(docsDir, `${enRel}.mdx`))
+    ? path.join(docsDir, `${enRel}.mdx`)
+    : path.join(docsDir, `${enRel}.md`);
+  const ruFile = fs.existsSync(path.join(docsDir, `${ruRel}.mdx`))
+    ? path.join(docsDir, `${ruRel}.mdx`)
+    : path.join(docsDir, `${ruRel}.md`);
+
+  if (fs.existsSync(enFile) && fs.existsSync(ruFile)) {
+    if (path.extname(enFile) !== path.extname(ruFile)) {
+      errors.push(`EN<->RU parity: extension mismatch for '${enLink}' (${path.extname(enFile)} vs ${path.extname(ruFile)})`);
+    }
+    const enTxt = fs.readFileSync(enFile, "utf8");
+    const ruTxt = fs.readFileSync(ruFile, "utf8");
+    const countH = (t) => t.replace(/```[\s\S]*?```/g, "").split("\n").filter((l) => /^#{2,4}\s/.test(l)).length;
+    const countFence = (t) => (t.match(/^```/gm) || []).length / 2;
+    if (countH(enTxt) !== countH(ruTxt)) {
+      errors.push(`EN<->RU structural parity: heading count mismatch on '${enLink}' (EN=${countH(enTxt)}, RU=${countH(ruTxt)})`);
+    }
+    if (countFence(enTxt) !== countFence(ruTxt)) {
+      errors.push(`EN<->RU structural parity: code-block count mismatch on '${enLink}' (EN=${countFence(enTxt)}, RU=${countFence(ruTxt)})`);
+    }
+  }
+}
+
+// 7. Verify frontmatter SEO description, all internal/anchor links, and zero cross-locale links across all 54 Starlight files
 for (const full of markdownFiles) {
   const rel = path.relative(root, full);
+  const docRel = path.relative(docsDir, full).replace(/\.(md|mdx)$/, "");
+  const selfRoute = docRel === "index" ? "/" : docRel === "ru/index" ? "/ru/" : `/${docRel}`;
   const txt = fs.readFileSync(full, "utf8");
   const isRu = rel.startsWith("src/content/docs/ru/");
 
@@ -228,20 +331,29 @@ for (const full of markdownFiles) {
     errors.push(`${rel}: missing or too-short frontmatter 'description' (>= 60 chars required for SEO/OG)`);
   }
 
-  for (const m of txt.matchAll(/\[[^\]]+\]\((\/(?:guide|developers|ru\/guide|ru\/developers)\/[^)#\s]+)/g)) {
+  const bodyNoFences = txt.replace(/^---[\s\S]*?---\n?/, "").replace(/```[\s\S]*?```/g, "");
+  for (const m of bodyNoFences.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
     const href = m[1];
-    verifyDocLink(rel, href);
-    if (isRu && !href.startsWith("/ru/")) {
-      errors.push(`${rel}: cross-locale RU->EN doc link '${href}'`);
+    if (href.startsWith("http://") || href.startsWith("https://") || href.startsWith("mailto:")) continue;
+    if (!href.startsWith("/") && !href.startsWith("#")) {
+      errors.push(`${rel}: relative non-root link '${href}' is disallowed (use root-relative '/...')`);
+      continue;
     }
-    if (!isRu && href.startsWith("/ru/")) {
-      errors.push(`${rel}: cross-locale EN->RU doc link '${href}'`);
+    verifyDocLink(rel, href, selfRoute);
+    if (href.startsWith("/") && !href.startsWith("/llms") && !href.startsWith("/agent-manifest")) {
+      const pathPart = href.split("#")[0];
+      if (isRu && pathPart !== "/ru/" && !pathPart.startsWith("/ru/")) {
+        errors.push(`${rel}: cross-locale RU->EN doc link '${href}'`);
+      }
+      if (!isRu && (pathPart === "/ru/" || pathPart.startsWith("/ru/"))) {
+        errors.push(`${rel}: cross-locale EN->RU doc link '${href}'`);
+      }
     }
   }
 
-  for (const m of txt.matchAll(/<LinkCard\b[^>]*\bhref=["'](\/[^"'#]+)["']/g)) {
+  for (const m of bodyNoFences.matchAll(/<LinkCard\b[^>]*\bhref=["'](\/[^"']+)["']/g)) {
     const href = m[1];
-    verifyDocLink(rel, href);
+    verifyDocLink(rel, href, selfRoute);
     if (isRu && !href.startsWith("/ru/")) {
       errors.push(`${rel}: cross-locale RU->EN LinkCard href '${href}'`);
     }
@@ -251,9 +363,11 @@ for (const full of markdownFiles) {
   }
 }
 
-// 8. Verify required public brand and discovery assets exist (all 9 files in public/)
+// 8. Verify required public brand, discovery, security headers, and redirects assets exist
 const requiredAssets = [
   "public/robots.txt",
+  "public/_headers",
+  "public/_redirects",
   "public/llms.txt",
   "public/llms-full.txt",
   "public/agent-manifest.json",
@@ -317,5 +431,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `docs:check PASSED (${scanFiles.length} files verified, 100% bidirectional EN<->RU parity, ${markdownFiles.length} SEO descriptions, llms.txt + llms-full.txt + agent-manifest.json in sync, zero broken internal links, zero cross-locale links, zero export drift, zero leaks).`
+  `docs:check PASSED (${scanFiles.length} files verified, 3-way nav sync, 100% EN<->RU structural parity, ${markdownFiles.length} SEO descriptions, all internal/anchor links valid, _headers/_redirects present, llms/manifest synced, zero leaks).`
 );

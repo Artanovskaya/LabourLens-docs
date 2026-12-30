@@ -1,29 +1,18 @@
 ---
-import { execSync } from 'node:child_process';
 import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
-
-function resolveBuildStamp(): string {
-  const cfSha = process.env.CF_PAGES_COMMIT_SHA?.trim();
-  let sha = cfSha ? cfSha.slice(0, 7) : 'dev';
-  if (!cfSha) {
-    try {
-      sha = execSync('git rev-parse --short HEAD', {
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }).trim();
-    } catch {
-      sha = 'dev';
-    }
-  }
-  const utc = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
-  return `Build: ${sha} · ${utc}`;
-}
+import { BUILD_STAMP } from '../data/build-stamp';
+import {
+  ARTANOVSKAYA_URL,
+  COMMUNITY_URL,
+  LIVE_APP_URL,
+  OLMSP_DOCS_URL,
+  SUPPORT_URL,
+} from '../data/site-map.mjs';
 
 const { locale } = Astro.locals.starlightRoute;
 const isRu = locale === 'ru';
-const buildStamp = resolveBuildStamp();
 ---
 
 <footer class="sl-flex ll-footer">
@@ -38,32 +27,32 @@ const buildStamp = resolveBuildStamp();
       {isRu ? (
         <>
           Управляется сообществом{' '}
-          <a href="https://community.artanovskaya.com" target="_blank" rel="noopener noreferrer">ARTANOVSKAYA Community</a>
+          <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer">ARTANOVSKAYA Community</a>
           {' · '}
-          <a href="https://olmsp.artanovskaya.com/" target="_blank" rel="noopener noreferrer">Стандарт OLMSP</a>
+          <a href={`${OLMSP_DOCS_URL}/`} target="_blank" rel="noopener noreferrer">Стандарт OLMSP</a>
           {' · '}
-          <a href="https://career.artanovskaya.com/" target="_blank" rel="noopener noreferrer">Платформа LabourLens</a>
+          <a href={`${LIVE_APP_URL}/`} target="_blank" rel="noopener noreferrer">Платформа LabourLens</a>
           {' · '}
-          <a href="https://www.artanovskaya.com/" target="_blank" rel="noopener noreferrer">ARTANOVSKAYA</a>
+          <a href={`${ARTANOVSKAYA_URL}/`} target="_blank" rel="noopener noreferrer">ARTANOVSKAYA</a>
           {' · '}
-          <a href="https://support.artanovskaya.com/" target="_blank" rel="noopener noreferrer">Поддержка</a>
+          <a href={`${SUPPORT_URL}/`} target="_blank" rel="noopener noreferrer">Поддержка</a>
         </>
       ) : (
         <>
           Community-governed by{' '}
-          <a href="https://community.artanovskaya.com" target="_blank" rel="noopener noreferrer">ARTANOVSKAYA Community</a>
+          <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer">ARTANOVSKAYA Community</a>
           {' · '}
-          <a href="https://olmsp.artanovskaya.com/" target="_blank" rel="noopener noreferrer">OLMSP Standard</a>
+          <a href={`${OLMSP_DOCS_URL}/`} target="_blank" rel="noopener noreferrer">OLMSP Standard</a>
           {' · '}
-          <a href="https://career.artanovskaya.com/" target="_blank" rel="noopener noreferrer">LabourLens App</a>
+          <a href={`${LIVE_APP_URL}/`} target="_blank" rel="noopener noreferrer">LabourLens App</a>
           {' · '}
-          <a href="https://www.artanovskaya.com/" target="_blank" rel="noopener noreferrer">ARTANOVSKAYA</a>
+          <a href={`${ARTANOVSKAYA_URL}/`} target="_blank" rel="noopener noreferrer">ARTANOVSKAYA</a>
           {' · '}
-          <a href="https://support.artanovskaya.com/" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href={`${SUPPORT_URL}/`} target="_blank" rel="noopener noreferrer">Support</a>
         </>
       )}
     </p>
-    <p class="ll-footer-build">{buildStamp}</p>
+    <p class="ll-footer-build">{BUILD_STAMP}</p>
   </div>
 </footer>
 

@@ -38,7 +38,7 @@ description: "Единый стандарт дизайн-системы LabourLe
 
 ## 2. Цветовые токены (пресет `LabourDocs`)
 
-Точные значения из VitePress `vars.css` + `custom.css` (пресет `id: "labour-docs"`):
+Точные значения из Astro Starlight `src/styles/labour-docs.css` (пресет `id: "labour-docs"`):
 
 | Токен | Назначение | Light (`Светлая`) | Dark (`Тёмная`) |
 |---|---|---|---|
@@ -47,14 +47,14 @@ description: "Единый стандарт дизайн-системы LabourLe
 | `--sidebar` | Sidebar (фон сайдбара) | `#F6F6F7` | `#161618` |
 | `--accent` | Primary Accent (акцент) | `#1D4ED8` | `#60A5FA` |
 
-Дополнительная шкала бренда (Docs / VitePress):
+Дополнительная шкала бренда (Docs / Astro Starlight):
 
 | Переменная | Light | Dark |
 |---|---|---|
-| `--vp-c-brand-1` | `#1D4ED8` | `#60A5FA` |
-| `--vp-c-brand-2` | `#2563EB` | `#3B82F6` |
-| `--vp-c-brand-3` | `#1E40AF` | `#93C5FD` |
-| `--vp-c-brand-soft` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
+| `--sl-color-text-accent` | `#1D4ED8` | `#60A5FA` |
+| `--sl-color-accent` | `#1D4ED8` | `#3B82F6` |
+| `--sl-color-accent-high` | `#1E40AF` | `#93C5FD` |
+| `--sl-color-accent-low` | `rgba(37, 99, 235, 0.12)` | `rgba(96, 165, 250, 0.16)` |
 
 **Обязательное правило фона карточек:**
 - Все нейтральные и сводные карточки (включая `Workplace signals` на главной) обязаны использовать **`bg-surface` (`--surface`)**, чтобы смена **Card Surface** в настройках применялась везде одинаково.
@@ -64,7 +64,7 @@ description: "Единый стандарт дизайн-системы LabourLe
 
 ## 3. Градиент заголовка в Hero
 
-Используется на главном заголовке Hero (`.hero-gradient-title` в приложении и `--vp-home-hero-name-background` в Docs):
+Используется на главном заголовке Hero (`.hero-gradient-title` в приложении и `--ll-hero-gradient` в Docs):
 
 ```css
 /* Светлая тема */

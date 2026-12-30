@@ -20,7 +20,7 @@ const llmsPath = path.join(publicDir, "llms.txt");
 const llmsFullPath = path.join(publicDir, "llms-full.txt");
 const agentManifestPath = path.join(publicDir, "agent-manifest.json");
 
-function toPlainMarkdown(body) {
+export function toPlainMarkdown(body) {
   let text = body
     // Strip MDX import lines
     .replace(/^import\s+\{[^}]+\}\s+from\s+['"][^'"]+['"];\s*\n*/gm, "")

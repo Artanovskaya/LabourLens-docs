@@ -223,4 +223,32 @@ for (const file of fs.readdirSync(fragmentDir)) {
   }
 }
 
-console.log('postbuild-option-b: all 54 routes, Option B, sitemap.xml, SEO, JSON-LD, single-H1, LanguageSelect & Pagefind (27+27) invariants verified.');
+// 6. Verify dist/404.html invariants and Cloudflare Pages _headers / _redirects
+const html404Path = path.join(distDir, '404.html');
+if (!fs.existsSync(html404Path)) {
+  fail('dist/404.html is missing');
+}
+const html404 = fs.readFileSync(html404Path, 'utf8');
+if (!html404.includes('name="robots" content="noindex, nofollow"')) {
+  fail('dist/404.html missing <meta name="robots" content="noindex, nofollow">');
+}
+if (html404.includes('rel="canonical"')) {
+  fail('dist/404.html must not contain rel="canonical"');
+}
+if (html404.includes('hreflang=')) {
+  fail('dist/404.html must not contain hreflang alternates');
+}
+if (html404.includes('"@type":"TechArticle"')) {
+  fail('dist/404.html must not contain TechArticle JSON-LD');
+}
+if (html404.includes('value="/ru/404"')) {
+  fail('dist/404.html LanguageSelect must not link to /ru/404');
+}
+if (!fs.existsSync(path.join(distDir, '_headers'))) {
+  fail('dist/_headers is missing');
+}
+if (!fs.existsSync(path.join(distDir, '_redirects'))) {
+  fail('dist/_redirects is missing');
+}
+
+console.log('postbuild-option-b: all 54 routes, 404.html, _headers/_redirects, Option B, sitemap.xml, SEO, JSON-LD, single-H1, LanguageSelect & Pagefind (27+27) invariants verified.');

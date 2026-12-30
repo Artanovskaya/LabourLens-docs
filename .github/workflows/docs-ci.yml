@@ -55,6 +55,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Run unit tests (routing, 404, llms, confinement & headers)
+        run: npm run test:unit
+
       - name: Verify llms.txt, llms-full.txt & agent-manifest.json sync
         run: npm run docs:llms:check
 
@@ -70,7 +73,7 @@ jobs:
       - name: Run local preview HTTP 200, Pagefind & zero-leak smoke test
         run: npm run docs:smoke
 
-      - name: Run Allure 3 quality gate (4/4 suites)
+      - name: Run Allure 3 quality gate (5/5 suites)
         run: npm run allure:gate
 
   external-links:

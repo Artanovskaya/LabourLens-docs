@@ -1,35 +1,9 @@
 ---
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
+import { localizedHref, toBasePath } from '../lib/routing.mjs';
 
 const locales = config.locales ?? {};
-
-function toBasePath(rawPathname: string): string {
-  let path = rawPathname || '/';
-  if (path.endsWith('.html')) {
-    path = path.slice(0, -'.html'.length);
-  }
-  if (path === '/index') {
-    path = '/';
-  } else if (path.endsWith('/index')) {
-    path = path.slice(0, -'/index'.length) || '/';
-  }
-  if (path === '/ru' || path === '/ru/') {
-    return '/';
-  }
-  if (path.startsWith('/ru/')) {
-    return path.slice('/ru'.length) || '/';
-  }
-  return path.startsWith('/') ? path : `/${path}`;
-}
-
-function localizedHref(localeKey: string, basePath: string): string {
-  if (localeKey === 'root' || localeKey === 'en') {
-    return basePath;
-  }
-  return basePath === '/' ? `/${localeKey}/` : `/${localeKey}${basePath}`;
-}
-
 const currentLocale = Astro.locals.starlightRoute.locale ?? 'root';
 const basePath = toBasePath(Astro.url.pathname);
 const entries = Object.entries(locales);
@@ -43,7 +17,7 @@ const accessibleLabel = Astro.locals.t('languageSelect.accessibleLabel');
       <label>
         <span class="sr-only">{accessibleLabel}</span>
         <Icon name="translate" class="icon label-icon" />
-        <select value={localizedHref(currentLocale, basePath)} autocomplete="off">
+        <select autocomplete="off">
           {entries.map(([key, localeConfig]) => {
             const href = localizedHref(key, basePath);
             const selected =
@@ -69,7 +43,15 @@ const accessibleLabel = Astro.locals.t('languageSelect.accessibleLabel');
       if (select) {
         select.addEventListener('change', (e) => {
           if (e.currentTarget instanceof HTMLSelectElement) {
-            window.location.pathname = e.currentTarget.value;
+            const next = e.currentTarget.value;
+            if (
+              typeof next === 'string' &&
+              next.startsWith('/') &&
+              !next.startsWith('//') &&
+              !next.includes('\\')
+            ) {
+              window.location.pathname = next;
+            }
           }
         });
         window.addEventListener('pageshow', (event) => {

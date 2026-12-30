@@ -8,6 +8,15 @@ const RESULTS_DIR = path.join(ROOT, "allure-results");
 
 const SUITES = [
   {
+    name: "Unit tests for routing, 404 handling, llms, confinement & headers (test:unit)",
+    fullName: "docs.gate.unit",
+    epic: "Community Docs Quality",
+    feature: "Unit Tests",
+    story: "test:unit",
+    cmd: "npm",
+    args: ["run", "test:unit"],
+  },
+  {
     name: "llms.txt, llms-full.txt & agent-manifest.json sync check (docs:llms:check)",
     fullName: "docs.gate.llms",
     epic: "Community Docs Quality",
