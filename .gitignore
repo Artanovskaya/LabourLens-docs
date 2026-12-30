@@ -1,6 +1,32 @@
-node_modules
-.DS_Store
-allure-results/
-allure-report/
+# Dependencies & Build Artifacts
+node_modules/
 dist/
 .astro/
+
+# Test & Quality Reports
+allure-results/
+allure-report/
+.taste-skill/
+
+# Environment & Secrets (never commit to public repo)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.wrangler/
+
+# Local BMAD & AI Agent Workspace State (internal-only, excluded from public repo)
+_bmad/
+_bmad-output/
+.bmad-help-setup-modules.toml
+.agents/
+.claude/
+.codex/
+.gemini/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
