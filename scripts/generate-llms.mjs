@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import YAML from "yaml";
 import {
   ARTANOVSKAYA_URL,
   COMMUNITY_URL,
@@ -13,38 +14,53 @@ import {
 } from "../docs/.vitepress/site-map.mjs";
 
 const root = process.cwd();
-const docsDir = path.join(root, "docs");
-const llmsPath = path.join(docsDir, "public/llms.txt");
-const llmsFullPath = path.join(docsDir, "public/llms-full.txt");
-const agentManifestPath = path.join(docsDir, "public/agent-manifest.json");
+const starlightDocsDir = path.join(root, "src/content/docs");
+const publicDir = path.join(root, "public");
+const llmsPath = path.join(publicDir, "llms.txt");
+const llmsFullPath = path.join(publicDir, "llms-full.txt");
+const agentManifestPath = path.join(publicDir, "agent-manifest.json");
+
+function toPlainMarkdown(body) {
+  let text = body
+    // Strip MDX import lines
+    .replace(/^import\s+\{[^}]+\}\s+from\s+['"][^'"]+['"];\s*\n*/gm, "")
+    // Convert <Tabs> / <TabItem label="..."> to readable Markdown
+    .replace(/<Tabs>\s*\n?/g, "")
+    .replace(/<\/Tabs>\s*\n?/g, "")
+    .replace(/<TabItem\s+label=(?:"([^"]+)"|'([^']+)')>\s*\n?/g, (_, d, s) => `**${d ?? s}**\n\n`)
+    .replace(/<\/TabItem>\s*\n?/g, "\n");
+
+  // Convert Starlight :::note[Title] / :::caution[Title] / :::tip[Title] into plain Markdown callouts
+  text = text
+    .replace(/^:::(note|caution|tip)\[([^\]]+)\]\s*$/gm, (_, kind, title) => `> **${kind.toUpperCase()} — ${title}:**`)
+    .replace(/^:::(note|caution|tip)\s*$/gm, (_, kind) => `> **${kind.toUpperCase()}:**`)
+    .replace(/^:::\s*$/gm, "");
+
+  return text.replace(/\n{3,}/g, "\n\n").trim();
+}
 
 function readMarkdownPage(routeLink) {
   const clean = routeLink.replace(/^\/+/, "").replace(/\/$/, "");
-  const mdPath = path.join(docsDir, `${clean}.md`);
-  if (!fs.existsSync(mdPath)) {
-    throw new Error(`Missing markdown file for route '${routeLink}': ${path.relative(root, mdPath)}`);
+  const mdPath = path.join(starlightDocsDir, `${clean}.md`);
+  const mdxPath = path.join(starlightDocsDir, `${clean}.mdx`);
+  const filePath = fs.existsSync(mdxPath) ? mdxPath : mdPath;
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Missing Starlight markdown file for route '${routeLink}': ${path.relative(root, filePath)}`);
   }
-  const raw = fs.readFileSync(mdPath, "utf8");
-  const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n*/);
+  const raw = fs.readFileSync(filePath, "utf8");
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n*/);
+  let title = "";
   let description = "";
   let body = raw;
   if (fmMatch) {
+    const fm = YAML.parse(fmMatch[1]) || {};
+    title = typeof fm.title === "string" ? fm.title.trim() : "";
+    description = typeof fm.description === "string" ? fm.description.trim() : "";
     body = raw.slice(fmMatch[0].length);
-    const descMatch = fmMatch[1].match(/^description:\s*(.+)$/m);
-    if (descMatch) {
-      const val = descMatch[1].trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        try {
-          description = val.startsWith('"') ? JSON.parse(val) : val.slice(1, -1);
-        } catch {
-          description = val.slice(1, -1);
-        }
-      } else {
-        description = val;
-      }
-    }
   }
-  return { description, body: body.trim() };
+  const plainBody = toPlainMarkdown(body);
+  const restoredBody = title ? `# ${title}\n\n${plainBody}` : plainBody;
+  return { title, description, body: restoredBody };
 }
 
 export function buildAgentManifest() {
@@ -539,20 +555,21 @@ if (isCli) {
     const currentLlms = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf8") : "";
     const currentFull = fs.existsSync(llmsFullPath) ? fs.readFileSync(llmsFullPath, "utf8") : "";
     const currentManifest = fs.existsSync(agentManifestPath) ? fs.readFileSync(agentManifestPath, "utf8") : "";
-    if (currentLlms !== generatedLlms) diffs.push("docs/public/llms.txt");
-    if (currentFull !== generatedFull) diffs.push("docs/public/llms-full.txt");
-    if (currentManifest !== generatedManifest) diffs.push("docs/public/agent-manifest.json");
+    if (currentLlms !== generatedLlms) diffs.push("public/llms.txt");
+    if (currentFull !== generatedFull) diffs.push("public/llms-full.txt");
+    if (currentManifest !== generatedManifest) diffs.push("public/agent-manifest.json");
 
     if (diffs.length > 0) {
       console.error(
-        `llms:check FAILED: ${diffs.join(", ")} out of sync with site-map.mjs or docs markdown. Run 'npm run docs:llms' to regenerate.`
+        `llms:check FAILED: ${diffs.join(", ")} out of sync with site-map.mjs or Starlight docs. Run 'npm run docs:llms' to regenerate.`
       );
       process.exit(1);
     }
     console.log(
-      "llms:check PASSED (docs/public/llms.txt, docs/public/llms-full.txt, and docs/public/agent-manifest.json are in sync)."
+      "llms:check PASSED (public/llms.txt, public/llms-full.txt, and public/agent-manifest.json are in sync)."
     );
   } else {
+    fs.mkdirSync(publicDir, { recursive: true });
     fs.writeFileSync(llmsPath, generatedLlms, "utf8");
     fs.writeFileSync(llmsFullPath, generatedFull, "utf8");
     fs.writeFileSync(agentManifestPath, generatedManifest, "utf8");
@@ -560,7 +577,7 @@ if (isCli) {
     const fullKb = (Buffer.byteLength(generatedFull, "utf8") / 1024).toFixed(1);
     const manifestKb = (Buffer.byteLength(generatedManifest, "utf8") / 1024).toFixed(1);
     console.log(
-      `Generated docs/public/llms.txt (${linkCount} links), docs/public/agent-manifest.json (${manifestKb} KB), and docs/public/llms-full.txt (${fullKb} KB full corpus).`
+      `Generated public/llms.txt (${linkCount} links), public/agent-manifest.json (${manifestKb} KB), and public/llms-full.txt (${fullKb} KB full corpus).`
     );
   }
 }

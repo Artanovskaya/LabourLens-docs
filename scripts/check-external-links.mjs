@@ -86,7 +86,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
       ...options,
       signal: controller.signal,
       headers: {
-        "User-Agent": "LabourLens-Docs-LinkCheck/1.0 (+https://labourlens.pages.dev)",
+        "User-Agent": "LabourLens-Docs-LinkCheck/1.0 (+https://labourlens.artanovskaya.com)",
         ...(options.headers ?? {}),
       },
     });

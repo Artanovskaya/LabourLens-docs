@@ -3,10 +3,31 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 const distDir = path.resolve('dist');
+const mappingPath = path.resolve('docs-migration/ia-approved/ia-route-mapping.json');
+const SITE_ORIGIN = 'https://labourlens.artanovskaya.com';
 
 function fail(msg) {
   console.error(`postbuild-option-b ERROR: ${msg}`);
   process.exit(1);
+}
+
+if (!fs.existsSync(mappingPath)) {
+  fail(`Missing IA route mapping: ${mappingPath}`);
+}
+const mapping = JSON.parse(fs.readFileSync(mappingPath, 'utf8'));
+const approvedRoutes = [
+  ...(mapping.expectedEnUrls || []),
+  ...(mapping.expectedRuUrls || []),
+];
+if (approvedRoutes.length !== 54) {
+  fail(`Expected 54 approved routes in ia-route-mapping.json, got ${approvedRoutes.length}`);
+}
+
+function routeToDistHtml(route) {
+  if (route === '/') return path.join(distDir, 'index.html');
+  if (route === '/ru/') return path.join(distDir, 'ru', 'index.html');
+  const clean = route.replace(/^\/+/, '').replace(/\/$/, '');
+  return path.join(distDir, `${clean}.html`);
 }
 
 // 1. Rewrite dist/sitemap-*.xml for Option B /ru/ root
@@ -23,12 +44,12 @@ for (const file of sitemapFiles) {
   const xml = fs.readFileSync(file, 'utf8');
   const next = xml
     .replaceAll(
-      'https://labourlens.artanovskaya.com/ru</loc>',
-      'https://labourlens.artanovskaya.com/ru/</loc>'
+      `${SITE_ORIGIN}/ru</loc>`,
+      `${SITE_ORIGIN}/ru/</loc>`
     )
     .replaceAll(
-      'href="https://labourlens.artanovskaya.com/ru"',
-      'href="https://labourlens.artanovskaya.com/ru/"'
+      `href="${SITE_ORIGIN}/ru"`,
+      `href="${SITE_ORIGIN}/ru/"`
     );
   if (next !== xml) {
     fs.writeFileSync(file, next, 'utf8');
@@ -56,16 +77,16 @@ if (!fs.existsSync(sitemapIndexPath)) {
   fail('dist/sitemap-index.xml is missing');
 }
 const sitemapIndex = fs.readFileSync(sitemapIndexPath, 'utf8');
-if (!sitemapIndex.includes('https://labourlens.artanovskaya.com/sitemap-0.xml')) {
-  fail('dist/sitemap-index.xml does not reference https://labourlens.artanovskaya.com/sitemap-0.xml');
+if (!sitemapIndex.includes(`${SITE_ORIGIN}/sitemap-0.xml`)) {
+  fail(`dist/sitemap-index.xml does not reference ${SITE_ORIGIN}/sitemap-0.xml`);
 }
 
 const sitemap0 = fs.readFileSync(sitemap0Path, 'utf8');
-if (!sitemap0.includes('https://labourlens.artanovskaya.com/ru/</loc>')) {
-  fail('dist/sitemap-0.xml missing https://labourlens.artanovskaya.com/ru/</loc>');
+if (!sitemap0.includes(`${SITE_ORIGIN}/ru/</loc>`)) {
+  fail(`dist/sitemap-0.xml missing ${SITE_ORIGIN}/ru/</loc>`);
 }
-if (sitemap0.includes('https://labourlens.artanovskaya.com/ru</loc>')) {
-  fail('dist/sitemap-0.xml still contains https://labourlens.artanovskaya.com/ru</loc>');
+if (sitemap0.includes(`${SITE_ORIGIN}/ru</loc>`)) {
+  fail(`dist/sitemap-0.xml still contains ${SITE_ORIGIN}/ru</loc>`);
 }
 if (sitemap0.includes('.html')) {
   fail('dist/sitemap-0.xml contains .html');
@@ -84,18 +105,22 @@ if (!sitemapXmlBuf.toString('utf8').includes('<urlset')) {
 const sitemapLocs = new Set(
   Array.from(sitemap0.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1])
 );
+if (sitemapLocs.size !== 54) {
+  fail(`Expected 54 <loc> URLs in dist/sitemap-0.xml, got ${sitemapLocs.size}`);
+}
+for (const route of approvedRoutes) {
+  const expectedLoc = `${SITE_ORIGIN}${route}`;
+  if (!sitemapLocs.has(expectedLoc)) {
+    fail(`Approved route ${expectedLoc} missing from dist/sitemap-0.xml`);
+  }
+}
 
-// 4. Verify canonical, hreflang, og:url, JSON-LD, and LanguageSelect in all 4 built HTML files
-const htmlTargets = [
-  { file: path.join(distDir, 'index.html'), isHome: true },
-  { file: path.join(distDir, 'guide', 'overview.html'), isHome: false },
-  { file: path.join(distDir, 'ru', 'index.html'), isHome: true },
-  { file: path.join(distDir, 'ru', 'guide', 'overview.html'), isHome: false },
-];
-
-for (const { file: htmlFile, isHome } of htmlTargets) {
+// 4. Verify all 54 built HTML files
+for (const route of approvedRoutes) {
+  const htmlFile = routeToDistHtml(route);
+  const isHome = route === '/' || route === '/ru/';
   if (!fs.existsSync(htmlFile)) {
-    fail(`Missing built HTML file: ${htmlFile}`);
+    fail(`Missing built HTML file for ${route}: ${htmlFile}`);
   }
   const html = fs.readFileSync(htmlFile, 'utf8');
 
@@ -107,8 +132,12 @@ for (const { file: htmlFile, isHome } of htmlTargets) {
     fail(`Expected exactly 1 canonical tag in ${htmlFile}, got ${canonicalMatches.length}`);
   }
   const canonical = (canonicalMatches[0].match(/href=["']([^"']+)["']/i) || [])[1];
-  if (!canonical || canonical.includes('.html')) {
-    fail(`Invalid canonical in ${htmlFile}: ${canonical}`);
+  const expectedCanonical = `${SITE_ORIGIN}${route}`;
+  if (canonical !== expectedCanonical) {
+    fail(`Canonical mismatch in ${htmlFile}: expected ${expectedCanonical}, got ${canonical}`);
+  }
+  if (canonical.includes('.html')) {
+    fail(`Canonical contains .html in ${htmlFile}: ${canonical}`);
   }
   if (!sitemapLocs.has(canonical)) {
     fail(`Canonical ${canonical} in ${htmlFile} not found in dist/sitemap-0.xml`);
@@ -144,6 +173,11 @@ for (const { file: htmlFile, isHome } of htmlTargets) {
     fail(`Expected JSON-LD @type=${expectedType} in ${htmlFile}, got ${parsedLd['@type']}`);
   }
 
+  const h1Matches = html.match(/<h1\b/gi) || [];
+  if (h1Matches.length !== 1) {
+    fail(`Expected exactly 1 <h1> in ${htmlFile}, got ${h1Matches.length}`);
+  }
+
   const langSelectMatch = html.match(/<starlight-lang-select\b[^>]*>[\s\S]*?<\/starlight-lang-select>/i);
   if (!langSelectMatch) {
     fail(`Missing <starlight-lang-select> in ${htmlFile}`);
@@ -161,11 +195,11 @@ if (!fs.existsSync(pagefindEntryPath)) {
   fail('dist/pagefind/pagefind-entry.json is missing');
 }
 const pagefindEntry = JSON.parse(fs.readFileSync(pagefindEntryPath, 'utf8'));
-if (pagefindEntry?.languages?.en?.page_count !== 2) {
-  fail(`Expected pagefind en.page_count === 2, got ${pagefindEntry?.languages?.en?.page_count}`);
+if (pagefindEntry?.languages?.en?.page_count !== 27) {
+  fail(`Expected pagefind en.page_count === 27, got ${pagefindEntry?.languages?.en?.page_count}`);
 }
-if (pagefindEntry?.languages?.ru?.page_count !== 2) {
-  fail(`Expected pagefind ru.page_count === 2, got ${pagefindEntry?.languages?.ru?.page_count}`);
+if (pagefindEntry?.languages?.ru?.page_count !== 27) {
+  fail(`Expected pagefind ru.page_count === 27, got ${pagefindEntry?.languages?.ru?.page_count}`);
 }
 
 const fragmentDir = path.join(distDir, 'pagefind', 'fragment');
@@ -185,8 +219,8 @@ for (const file of fs.readdirSync(fragmentDir)) {
       fail(`Dead /ru.html reference found in gunzipped Pagefind fragment ${file}`);
     }
   } catch {
-    // Fragment is not gzip-wrapped (or uses another encoding); raw buffer check already ran
+    // Fragment is not gzip-wrapped; raw buffer check already ran
   }
 }
 
-console.log('postbuild-option-b: all Option B, sitemap.xml, SEO, JSON-LD, LanguageSelect & Pagefind invariants verified.');
+console.log('postbuild-option-b: all 54 routes, Option B, sitemap.xml, SEO, JSON-LD, single-H1, LanguageSelect & Pagefind (27+27) invariants verified.');
