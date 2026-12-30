@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { compareDocumentPair } from './audit-markdown-ast.mjs';
+import {
+  compareDocumentPair,
+  validateFrontmatterInventory,
+  FRONTMATTER_SEMANTIC_MAPPING,
+} from './audit-markdown-ast.mjs';
 
 const outArgIdx = process.argv.indexOf('--out');
 const outPath = outArgIdx !== -1 ? process.argv[outArgIdx + 1] : null;
@@ -17,7 +21,7 @@ function runAuditCli() {
   return { exitCode: res.status, parsed };
 }
 
-function runFileMutation(name, relPath, expectedDim, mutator) {
+function runFileMutation(name, relPath, expectedDim, mutator, expectedExtraDim = null) {
   const absPath = path.resolve(relPath);
   const original = fs.readFileSync(absPath, 'utf8');
   try {
@@ -27,14 +31,16 @@ function runFileMutation(name, relPath, expectedDim, mutator) {
     }
     fs.writeFileSync(absPath, mutated, 'utf8');
     const { exitCode, parsed } = runAuditCli();
-    const dims = (parsed?.unexplainedDiffs || []).map((d) => d.dim);
-    const passed = exitCode !== 0 && dims.includes(expectedDim);
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    const hasExpected = dims.includes(expectedDim) && (!expectedExtraDim || dims.includes(expectedExtraDim));
+    const passed = exitCode !== 0 && hasExpected;
     return {
       name,
       file: relPath,
       expectedDim,
+      ...(expectedExtraDim ? { expectedExtraDim } : {}),
       exitCode,
-      detectedDims: Array.from(new Set(dims)),
+      detectedDims: dims,
       passed,
     };
   } finally {
@@ -118,17 +124,229 @@ results.push(
   )
 );
 
-// Verify zero leftover modifications in src/content/docs/
-execFileSync('git', ['diff', '--quiet', 'src/content/docs/']);
-const cleanStatusOut = execFileSync('git', ['status', '--porcelain', '--', 'src/content/docs/'], { encoding: 'utf8' });
+// ---------------------------------------------------------------------------
+// Deterministic Frontmatter Negative Suite (11 cases)
+// ---------------------------------------------------------------------------
+const baseOverviewSrc = fs.readFileSync('docs/guide/overview.md', 'utf8');
+const baseOverviewTgt = fs.readFileSync('src/content/docs/guide/overview.md', 'utf8');
+const baseIndexSrc = fs.readFileSync('docs/index.md', 'utf8');
+const baseIndexTgt = fs.readFileSync('src/content/docs/index.mdx', 'utf8');
+
+const fmNegResults = [];
+
+// FM-1. missing_source_description (in-memory)
+{
+  const mutSrc = baseOverviewSrc.replace(/^description:.*\n/m, '');
+  const cmp = compareDocumentPair(mutSrc, baseOverviewTgt, {
+    rel: 'guide/overview.md',
+    isSplash: false,
+    hasDiscoverability: true,
+  });
+  const dims = cmp.diffs.map((d) => d.dim);
+  const failedChecks = cmp.diffs.flatMap((d) => d.failedChecks || []);
+  fmNegResults.push({
+    name: 'missing_source_description',
+    mode: 'in-memory',
+    frontmatterValid: cmp.counts.frontmatterValid,
+    detectedDims: Array.from(new Set(dims)),
+    failedChecks,
+    passed:
+      cmp.counts.frontmatterValid === false &&
+      dims.includes('frontmatter') &&
+      (failedChecks.includes('descriptionValid') || failedChecks.includes('exactSourceKeys')),
+  });
+}
+
+// FM-2. missing_target_title (CLI file mutation)
+fmNegResults.push(
+  runFileMutation('missing_target_title', 'src/content/docs/guide/overview.md', 'frontmatter', (s) =>
+    s.replace(/^title:.*\n/m, '')
+  )
+);
+
+// FM-3. missing_splash_hero_tagline_both_undefined (in-memory undefined === undefined check)
+{
+  const mutSrc = baseIndexSrc.replace(/^  tagline:.*\n/m, '');
+  const mutTgt = baseIndexTgt.replace(/^  tagline:.*\n/m, '');
+  const cmp = compareDocumentPair(mutSrc, mutTgt, {
+    rel: 'index.md',
+    isSplash: true,
+    hasDiscoverability: false,
+  });
+  const dims = cmp.diffs.map((d) => d.dim);
+  const failedChecks = cmp.diffs.flatMap((d) => d.failedChecks || []);
+  fmNegResults.push({
+    name: 'missing_splash_hero_tagline_both_undefined',
+    mode: 'in-memory',
+    frontmatterValid: cmp.counts.frontmatterValid,
+    detectedDims: Array.from(new Set(dims)),
+    failedChecks,
+    passed:
+      cmp.counts.frontmatterValid === false &&
+      dims.includes('frontmatter') &&
+      failedChecks.includes('heroTaglineValid'),
+  });
+}
+
+// FM-4. missing_splash_hero_tagline_target (CLI file mutation)
+fmNegResults.push(
+  runFileMutation('missing_splash_hero_tagline_target', 'src/content/docs/index.mdx', 'frontmatter', (s) =>
+    s.replace(/^  tagline:.*\n/m, '')
+  )
+);
+
+// FM-5. missing_splash_hero_action (CLI file mutation + in-memory empty actions)
+{
+  const cliAction = runFileMutation('missing_splash_hero_action', 'src/content/docs/index.mdx', 'frontmatter', (s) =>
+    s.replace(/    - text: Join Community\n      link: https:\/\/community\.artanovskaya\.com\n      variant: secondary\n/, '')
+  );
+  const mutSrcEmpty = baseIndexSrc.replace(/  actions:[\s\S]*?(?=\nfeatures:)/, '  actions: []\n');
+  const mutTgtEmpty = baseIndexTgt.replace(/  actions:[\s\S]*?(?=\n---)/, '  actions: []');
+  const cmpEmpty = compareDocumentPair(mutSrcEmpty, mutTgtEmpty, {
+    rel: 'index.md',
+    isSplash: true,
+    hasDiscoverability: false,
+  });
+  const emptyPassed =
+    cmpEmpty.counts.frontmatterValid === false &&
+    cmpEmpty.diffs.some((d) => d.dim === 'frontmatter' && (d.failedChecks || []).includes('heroActionsValid'));
+  fmNegResults.push({
+    ...cliAction,
+    bothEmptyActionsPassed: emptyPassed,
+    passed: cliAction.passed && emptyPassed,
+  });
+}
+
+// FM-6. unexpected_nested_hero_property (CLI file mutation + in-memory source extra hero prop)
+{
+  const cliHero = runFileMutation('unexpected_nested_hero_property', 'src/content/docs/index.mdx', 'frontmatter', (s) =>
+    s.replace('  tagline:', '  badge: "Beta"\n  tagline:')
+  );
+  const mutSrcHero = baseIndexSrc.replace('  tagline:', '  badge: "Beta"\n  tagline:');
+  const cmpSrcHero = compareDocumentPair(mutSrcHero, baseIndexTgt, {
+    rel: 'index.md',
+    isSplash: true,
+    hasDiscoverability: false,
+  });
+  const srcHeroPassed =
+    cmpSrcHero.counts.frontmatterValid === false &&
+    cmpSrcHero.diffs.some((d) => d.dim === 'frontmatter' && (d.failedChecks || []).includes('heroNestedKeysValid'));
+  fmNegResults.push({
+    ...cliHero,
+    sourceExtraHeroPropPassed: srcHeroPassed,
+    passed: cliHero.passed && srcHeroPassed,
+  });
+}
+
+// FM-7. unexpected_source_frontmatter_key (in-memory)
+{
+  const mutSrc = baseOverviewSrc.replace(/^description:/m, 'sidebar: false\ndescription:');
+  const cmp = compareDocumentPair(mutSrc, baseOverviewTgt, {
+    rel: 'guide/overview.md',
+    isSplash: false,
+    hasDiscoverability: true,
+  });
+  const dims = cmp.diffs.map((d) => d.dim);
+  const failedChecks = cmp.diffs.flatMap((d) => d.failedChecks || []);
+  fmNegResults.push({
+    name: 'unexpected_source_frontmatter_key',
+    mode: 'in-memory',
+    frontmatterValid: cmp.counts.frontmatterValid,
+    detectedDims: Array.from(new Set(dims)),
+    failedChecks,
+    passed:
+      cmp.counts.frontmatterValid === false &&
+      dims.includes('frontmatter') &&
+      failedChecks.includes('exactSourceKeys'),
+  });
+}
+
+// FM-8. unexpected_target_frontmatter_key (CLI file mutation)
+fmNegResults.push(
+  runFileMutation('unexpected_target_frontmatter_key', 'src/content/docs/guide/overview.md', 'frontmatter', (s) =>
+    s.replace(/^title:/m, 'sidebar: false\ntitle:')
+  )
+);
+
+// FM-9. missing_cardgrid_feature (CLI file mutation)
+fmNegResults.push(
+  runFileMutation(
+    'missing_cardgrid_feature',
+    'src/content/docs/index.mdx',
+    'cardGrid',
+    (s) => s.replace(/  <LinkCard\n    title="Public API, 13-Tool MCP & Exports"[\s\S]*?\/>\n/, ''),
+    'frontmatter'
+  )
+);
+
+// FM-10. extra_cardgrid_feature (CLI file mutation)
+fmNegResults.push(
+  runFileMutation(
+    'extra_cardgrid_feature',
+    'src/content/docs/ru/index.mdx',
+    'cardGrid',
+    (s) =>
+      s.replace(
+        '</CardGrid>',
+        '  <LinkCard\n    title="Extra Card"\n    description="Unexpected extra card."\n    href="/ru/guide/overview"\n  />\n</CardGrid>'
+      ),
+    'frontmatter'
+  )
+);
+
+// FM-11. inventory_distribution_mismatch (direct validateFrontmatterInventory call)
+{
+  const badSource = {
+    totalPages: 54,
+    contentPages: 51,
+    splashPages: 3,
+    contentKeyCounts: { description: 51 },
+    splashKeyCounts: { description: 3, features: 3, hero: 3, layout: 3 },
+    splashHeroKeyCounts: { actions: 3, name: 3, tagline: 3, text: 3 },
+    splashActionKeyCounts: { link: 9, text: 9, theme: 9 },
+    splashFeatureKeyCounts: { details: 12, link: 12, title: 12 },
+  };
+  const badTarget = {
+    totalPages: 54,
+    contentPages: 52,
+    splashPages: 2,
+    contentKeyCounts: { description: 52, title: 52, extraKey: 1 },
+    splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
+  };
+  const invRes = validateFrontmatterInventory(badSource, badTarget, FRONTMATTER_SEMANTIC_MAPPING);
+  fmNegResults.push({
+    name: 'inventory_distribution_mismatch',
+    mode: 'direct-inventory-call',
+    passed: invRes.passed === false && invRes.errors.length > 0,
+    errorCount: invRes.errors.length,
+    errors: invRes.errors,
+  });
+}
+
+// Verify zero leftover modifications in docs/ and src/content/docs/
+execFileSync('git', ['diff', '--quiet', 'docs/', 'src/content/docs/']);
+const cleanStatusOut = execFileSync(
+  'git',
+  ['status', '--porcelain', '--', 'docs/', 'src/content/docs/'],
+  { encoding: 'utf8' }
+);
 if (cleanStatusOut.trim().length > 0) {
-  throw new Error(`Expected clean git status for src/content/docs/, got: ${cleanStatusOut}`);
+  throw new Error(`Expected clean git status for docs/ and src/content/docs/, got: ${cleanStatusOut}`);
 }
 
 const all8Passed = results.length === 8 && results.every((r) => r.passed);
+const all11FmPassed = fmNegResults.length === 11 && fmNegResults.every((r) => r.passed);
 const output = {
   totalCases: results.length,
   all8Passed,
+  results,
+  frontmatterNegativeSuite: {
+    totalCases: fmNegResults.length,
+    allPassed: all11FmPassed,
+    results: fmNegResults,
+  },
   cleanTreeVerified: true,
   governance: {
     command: 'node scripts/test-ast-mutations.mjs',
@@ -136,7 +354,6 @@ const output = {
     wiredInGitHubCI: false,
     futureCiOwnership: 'Cycle 6 / C6-T1 (CF-A)',
   },
-  results,
 };
 
 if (outPath) {
@@ -145,4 +362,4 @@ if (outPath) {
 }
 
 console.log(JSON.stringify(output, null, 2));
-if (!all8Passed) process.exit(1);
+if (!all8Passed || !all11FmPassed) process.exit(1);

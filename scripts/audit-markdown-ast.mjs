@@ -23,14 +23,23 @@ const BINARY_PUBLIC_ASSETS = [
   'og-labourlens-docs.png',
 ];
 
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
 export const FRONTMATTER_SEMANTIC_MAPPING = {
   sourceInventory: {
-    contentPages: { count: 52, allowedKeys: ['description'] },
-    splashPages: { count: 2, allowedKeys: ['description', 'features', 'hero', 'layout'] },
+    contentPages: { count: 52, exactKeys: ['description'] },
+    splashPages: { count: 2, exactKeys: ['description', 'features', 'hero', 'layout'] },
+    splashHeroExactKeys: ['actions', 'name', 'tagline', 'text'],
+    splashActionExactKeys: ['link', 'text', 'theme'],
+    splashFeatureExactKeys: ['details', 'link', 'title'],
   },
   targetInventory: {
-    contentPages: { count: 52, allowedKeys: ['description', 'title'] },
-    splashPages: { count: 2, allowedKeys: ['description', 'hero', 'template', 'title'] },
+    contentPages: { count: 52, exactKeys: ['description', 'title'] },
+    splashPages: { count: 2, exactKeys: ['description', 'hero', 'template', 'title'] },
+    splashHeroExactKeys: ['actions', 'tagline', 'title'],
+    splashActionExactKeys: ['link', 'text', 'variant'],
   },
   fieldRules: {
     description: 'Exact match across 54/54 pages, non-empty string >= 60 chars',
@@ -44,6 +53,68 @@ export const FRONTMATTER_SEMANTIC_MAPPING = {
     localeMetadata: 'No lang key in any of 54 source/target files; locale is route-driven (/ -> en, /ru/ -> ru) in astro.config.mjs',
   },
 };
+
+export function validateFrontmatterInventory(observedSource, observedTarget, mapping = FRONTMATTER_SEMANTIC_MAPPING) {
+  const errors = [];
+  if (observedSource.contentPages !== mapping.sourceInventory.contentPages.count) {
+    errors.push(`observedSource.contentPages expected ${mapping.sourceInventory.contentPages.count}, got ${observedSource.contentPages}`);
+  }
+  if (observedSource.splashPages !== mapping.sourceInventory.splashPages.count) {
+    errors.push(`observedSource.splashPages expected ${mapping.sourceInventory.splashPages.count}, got ${observedSource.splashPages}`);
+  }
+  if (observedTarget.contentPages !== mapping.targetInventory.contentPages.count) {
+    errors.push(`observedTarget.contentPages expected ${mapping.targetInventory.contentPages.count}, got ${observedTarget.contentPages}`);
+  }
+  if (observedTarget.splashPages !== mapping.targetInventory.splashPages.count) {
+    errors.push(`observedTarget.splashPages expected ${mapping.targetInventory.splashPages.count}, got ${observedTarget.splashPages}`);
+  }
+
+  const checkKeyMap = (label, actualMap, expectedKeys, expectedCount) => {
+    const actualKeys = Object.keys(actualMap || {}).sort();
+    const expSorted = [...expectedKeys].sort();
+    if (JSON.stringify(actualKeys) !== JSON.stringify(expSorted)) {
+      errors.push(`${label}: key set mismatch (actual=${JSON.stringify(actualKeys)}, expected=${JSON.stringify(expSorted)})`);
+    }
+    for (const k of expSorted) {
+      if (actualMap[k] !== expectedCount) {
+        errors.push(`${label}.${k}: expected count ${expectedCount}, got ${actualMap[k]}`);
+      }
+    }
+  };
+
+  checkKeyMap('observedSource.contentKeyCounts', observedSource.contentKeyCounts, mapping.sourceInventory.contentPages.exactKeys, mapping.sourceInventory.contentPages.count);
+  checkKeyMap('observedSource.splashKeyCounts', observedSource.splashKeyCounts, mapping.sourceInventory.splashPages.exactKeys, mapping.sourceInventory.splashPages.count);
+  checkKeyMap('observedSource.splashHeroKeyCounts', observedSource.splashHeroKeyCounts, mapping.sourceInventory.splashHeroExactKeys, mapping.sourceInventory.splashPages.count);
+
+  checkKeyMap('observedTarget.contentKeyCounts', observedTarget.contentKeyCounts, mapping.targetInventory.contentPages.exactKeys, mapping.targetInventory.contentPages.count);
+  checkKeyMap('observedTarget.splashKeyCounts', observedTarget.splashKeyCounts, mapping.targetInventory.splashPages.exactKeys, mapping.targetInventory.splashPages.count);
+  checkKeyMap('observedTarget.splashHeroKeyCounts', observedTarget.splashHeroKeyCounts, mapping.targetInventory.splashHeroExactKeys, mapping.targetInventory.splashPages.count);
+
+  // Action & feature nested key inventories (count must match across all items with 0 extraneous keys)
+  const checkUniformKeyCounts = (label, map, expectedKeys) => {
+    const actualKeys = Object.keys(map || {}).sort();
+    const expSorted = [...expectedKeys].sort();
+    if (JSON.stringify(actualKeys) !== JSON.stringify(expSorted)) {
+      errors.push(`${label}: key set mismatch (actual=${JSON.stringify(actualKeys)}, expected=${JSON.stringify(expSorted)})`);
+    } else if (expSorted.length > 0) {
+      const firstCount = map[expSorted[0]];
+      if (typeof firstCount !== 'number' || firstCount <= 0) {
+        errors.push(`${label}: expected positive count, got ${firstCount}`);
+      }
+      for (const k of expSorted) {
+        if (map[k] !== firstCount) {
+          errors.push(`${label}.${k}: count ${map[k]} !== ${firstCount}`);
+        }
+      }
+    }
+  };
+
+  checkUniformKeyCounts('observedSource.splashActionKeyCounts', observedSource.splashActionKeyCounts, mapping.sourceInventory.splashActionExactKeys);
+  checkUniformKeyCounts('observedSource.splashFeatureKeyCounts', observedSource.splashFeatureKeyCounts, mapping.sourceInventory.splashFeatureExactKeys);
+  checkUniformKeyCounts('observedTarget.splashActionKeyCounts', observedTarget.splashActionKeyCounts, mapping.targetInventory.splashActionExactKeys);
+
+  return { passed: errors.length === 0, errors };
+}
 
 export function assertEnRuParitySchema(enRuParity) {
   const errors = [];
@@ -132,6 +203,8 @@ function walkSource(dir, out = []) {
 }
 
 function splitFm(raw) {
+  const empty = raw.match(/^---\r?\n---\r?\n?/);
+  if (empty) return { fm: {}, body: raw.slice(empty[0].length) };
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { fm: {}, body: raw };
   return { fm: YAML.parse(m[1]) || {}, body: raw.slice(m[0].length) };
@@ -567,19 +640,19 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
   const tgtFullAst = analyzeAst(tgtFullExt.cleanMarkdown);
 
   // A: Splash <CardGrid>
+  const tgtCardsAll = extractTargetCardGrid(tgtBody);
   let cardGridComparison = [];
   if (isSplash) {
-    const srcCards = (srcFm.features || []).map((f, index) => ({
+    const srcCards = (Array.isArray(srcFm.features) ? srcFm.features : []).map((f, index) => ({
       index,
-      title: f.title,
-      description: f.details,
-      href: f.link,
+      title: f?.title,
+      description: f?.details,
+      href: f?.link,
     }));
-    const tgtCards = extractTargetCardGrid(tgtBody);
-    const maxCards = Math.max(srcCards.length, tgtCards.length);
+    const maxCards = Math.max(srcCards.length, tgtCardsAll.length);
     for (let i = 0; i < maxCards; i++) {
       const s = srcCards[i] || null;
-      const t = tgtCards[i] || null;
+      const t = tgtCardsAll[i] || null;
       const matched =
         Boolean(s && t) &&
         s.title === t.title &&
@@ -592,21 +665,28 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     }
   }
 
-  // G1 & G2: Semantic Frontmatter Validation (zero hardcoded true)
+  // G1 & G2: Strict Semantic Frontmatter & Nested Hero/Actions/Features Validation
   const locale = rel.startsWith('ru/') ? 'ru' : 'en';
   const pageType = isSplash ? 'splash' : 'content';
+  const observedSourcePageType = srcFm.layout === 'home' ? 'splash' : 'content';
+  const observedTargetPageType = tgtFm.template === 'splash' ? 'splash' : 'content';
   const sourceKeys = Object.keys(srcFm).sort();
   const targetKeys = Object.keys(tgtFm).sort();
-  const allowedSrcSet = new Set(
-    isSplash
-      ? FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashPages.allowedKeys
-      : FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.contentPages.allowedKeys
-  );
-  const allowedTgtSet = new Set(
-    isSplash
-      ? FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashPages.allowedKeys
-      : FRONTMATTER_SEMANTIC_MAPPING.targetInventory.contentPages.allowedKeys
-  );
+  const expectedSrcKeys = [
+    ...(isSplash
+      ? FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashPages.exactKeys
+      : FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.contentPages.exactKeys),
+  ].sort();
+  const expectedTgtKeys = [
+    ...(isSplash
+      ? FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashPages.exactKeys
+      : FRONTMATTER_SEMANTIC_MAPPING.targetInventory.contentPages.exactKeys),
+  ].sort();
+
+  const unexpectedSourceKeys = sourceKeys.filter((k) => !expectedSrcKeys.includes(k));
+  const missingSourceKeys = expectedSrcKeys.filter((k) => !sourceKeys.includes(k));
+  const unexpectedTargetKeys = targetKeys.filter((k) => !expectedTgtKeys.includes(k));
+  const missingTargetKeys = expectedTgtKeys.filter((k) => !targetKeys.includes(k));
 
   const srcH1 = !isSplash ? srcAst.headings.find((h) => h.level === 1) : null;
   const srcDesc = typeof srcFm.description === 'string' ? srcFm.description.trim() : '';
@@ -616,29 +696,82 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     .map((a) => a?.link)
     .filter((l) => typeof l === 'string' && l.startsWith('/')));
 
-  const srcActionsNorm = isSplash && srcFm.hero?.actions
-    ? srcFm.hero.actions.map((a) => ({
-        text: a.text,
-        link: a.link,
-        variant: a.theme === 'brand' ? 'primary' : 'secondary',
-      }))
+  const sourceHeroKeys = isPlainObject(srcFm.hero) ? Object.keys(srcFm.hero).sort() : [];
+  const targetHeroKeys = isPlainObject(tgtFm.hero) ? Object.keys(tgtFm.hero).sort() : [];
+  const expectedSrcHeroKeys = [...FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashHeroExactKeys].sort();
+  const expectedTgtHeroKeys = [...FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashHeroExactKeys].sort();
+
+  const sourceActionKeyLists = Array.isArray(srcFm.hero?.actions)
+    ? srcFm.hero.actions.map((a) => (isPlainObject(a) ? Object.keys(a).sort() : []))
     : [];
-  const tgtActionsNorm = isSplash && tgtFm.hero?.actions
-    ? tgtFm.hero.actions.map((a) => ({
-        text: a.text,
-        link: a.link,
-        variant: a.variant,
-      }))
+  const targetActionKeyLists = Array.isArray(tgtFm.hero?.actions)
+    ? tgtFm.hero.actions.map((a) => (isPlainObject(a) ? Object.keys(a).sort() : []))
+    : [];
+  const sourceFeatureKeyLists = Array.isArray(srcFm.features)
+    ? srcFm.features.map((f) => (isPlainObject(f) ? Object.keys(f).sort() : []))
     : [];
 
+  const expSrcActKeys = [...FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashActionExactKeys].sort();
+  const expTgtActKeys = [...FRONTMATTER_SEMANTIC_MAPPING.targetInventory.splashActionExactKeys].sort();
+  const expSrcFeatKeys = [...FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.splashFeatureExactKeys].sort();
+
+  const heroActionsValid = isSplash
+    ? Array.isArray(srcFm.hero?.actions) &&
+      srcFm.hero.actions.length > 0 &&
+      Array.isArray(tgtFm.hero?.actions) &&
+      tgtFm.hero.actions.length === srcFm.hero.actions.length &&
+      srcFm.hero.actions.every((sa, i) => {
+        const ta = tgtFm.hero.actions[i];
+        if (!isPlainObject(sa) || !isPlainObject(ta)) return false;
+        if (JSON.stringify(Object.keys(sa).sort()) !== JSON.stringify(expSrcActKeys)) return false;
+        if (JSON.stringify(Object.keys(ta).sort()) !== JSON.stringify(expTgtActKeys)) return false;
+        if (sa.theme !== 'brand' && sa.theme !== 'alt') return false;
+        if (typeof sa.text !== 'string' || !sa.text.trim() || typeof sa.link !== 'string' || !sa.link.trim()) return false;
+        const expectedVariant = sa.theme === 'brand' ? 'primary' : 'secondary';
+        return ta.text === sa.text && ta.link === sa.link && ta.variant === expectedVariant;
+      })
+    : true;
+
+  const featuresTransformedValid = isSplash
+    ? Array.isArray(srcFm.features) &&
+      srcFm.features.length > 0 &&
+      srcFm.features.every(
+        (f) =>
+          isPlainObject(f) &&
+          JSON.stringify(Object.keys(f).sort()) === JSON.stringify(expSrcFeatKeys) &&
+          typeof f.title === 'string' &&
+          f.title.trim().length > 0 &&
+          typeof f.details === 'string' &&
+          f.details.trim().length > 0 &&
+          typeof f.link === 'string' &&
+          f.link.trim().length > 0
+      ) &&
+      tgtFm.features === undefined &&
+      tgtCardsAll.length === srcFm.features.length &&
+      cardGridComparison.length === srcFm.features.length &&
+      cardGridComparison.every((c) => c.matched)
+    : srcFm.features === undefined && tgtFm.features === undefined && tgtCardsAll.length === 0;
+
   const fmChecks = {
-    allowedSourceKeys: sourceKeys.length > 0 && sourceKeys.every((k) => allowedSrcSet.has(k)),
-    allowedTargetKeys: targetKeys.length > 0 && targetKeys.every((k) => allowedTgtSet.has(k)),
+    exactSourceKeys: JSON.stringify(sourceKeys) === JSON.stringify(expectedSrcKeys),
+    exactTargetKeys: JSON.stringify(targetKeys) === JSON.stringify(expectedTgtKeys),
     noUnexpectedLangOverride: !('lang' in srcFm) && !('lang' in tgtFm),
     titleValid: isSplash
-      ? typeof tgtFm.title === 'string' && tgtFm.title.trim().length > 0 && tgtFm.title === srcFm.hero?.name
-      : typeof tgtFm.title === 'string' && tgtFm.title.trim().length > 0 && Boolean(srcH1) && normalizeSpaces(tgtFm.title) === srcH1.text,
-    descriptionValid: typeof tgtFm.description === 'string' && tgtDesc.length >= 60 && srcDesc === tgtDesc,
+      ? typeof srcFm.hero?.name === 'string' &&
+        srcFm.hero.name.trim().length > 0 &&
+        typeof tgtFm.title === 'string' &&
+        tgtFm.title.trim().length > 0 &&
+        tgtFm.title === srcFm.hero.name
+      : typeof tgtFm.title === 'string' &&
+        tgtFm.title.trim().length > 0 &&
+        Boolean(srcH1?.text) &&
+        normalizeSpaces(tgtFm.title) === srcH1.text,
+    descriptionValid:
+      typeof srcFm.description === 'string' &&
+      srcDesc.length >= 60 &&
+      typeof tgtFm.description === 'string' &&
+      tgtDesc.length >= 60 &&
+      srcDesc === tgtDesc,
     localeMetadataValid:
       locale === 'ru'
         ? hasCyrillic && internalHeroLinks.every((l) => l.startsWith('/ru/'))
@@ -646,29 +779,47 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
     splashTemplateValid: isSplash
       ? srcFm.layout === 'home' && tgtFm.template === 'splash'
       : tgtFm.template === undefined && srcFm.layout === undefined,
+    heroNestedKeysValid: isSplash
+      ? isPlainObject(srcFm.hero) &&
+        isPlainObject(tgtFm.hero) &&
+        JSON.stringify(sourceHeroKeys) === JSON.stringify(expectedSrcHeroKeys) &&
+        JSON.stringify(targetHeroKeys) === JSON.stringify(expectedTgtHeroKeys)
+      : srcFm.hero === undefined && tgtFm.hero === undefined,
     heroTitleValid: isSplash
-      ? Boolean(srcFm.hero && tgtFm.hero) && tgtFm.hero.title === `${srcFm.hero.name} — ${srcFm.hero.text}`
+      ? typeof srcFm.hero?.name === 'string' &&
+        srcFm.hero.name.trim().length > 0 &&
+        typeof srcFm.hero?.text === 'string' &&
+        srcFm.hero.text.trim().length > 0 &&
+        typeof tgtFm.hero?.title === 'string' &&
+        tgtFm.hero.title === `${srcFm.hero.name} — ${srcFm.hero.text}`
       : tgtFm.hero === undefined,
     heroTaglineValid: isSplash
-      ? Boolean(srcFm.hero && tgtFm.hero) && tgtFm.hero.tagline === srcFm.hero.tagline
+      ? typeof srcFm.hero?.tagline === 'string' &&
+        srcFm.hero.tagline.trim().length > 0 &&
+        typeof tgtFm.hero?.tagline === 'string' &&
+        tgtFm.hero.tagline.trim().length > 0 &&
+        tgtFm.hero.tagline === srcFm.hero.tagline
       : true,
-    heroActionsValid: isSplash
-      ? Boolean(srcFm.hero && tgtFm.hero) && JSON.stringify(srcActionsNorm) === JSON.stringify(tgtActionsNorm)
-      : true,
-    featuresTransformedValid: isSplash
-      ? Array.isArray(srcFm.features) &&
-        srcFm.features.length > 0 &&
-        tgtFm.features === undefined &&
-        cardGridComparison.length === srcFm.features.length &&
-        cardGridComparison.every((c) => c.matched)
-      : srcFm.features === undefined && tgtFm.features === undefined,
+    heroActionsValid,
+    featuresTransformedValid,
   };
 
   const frontmatterValidation = {
     locale,
     pageType,
+    observedSourcePageType,
+    observedTargetPageType,
     sourceKeys,
     targetKeys,
+    unexpectedSourceKeys,
+    missingSourceKeys,
+    unexpectedTargetKeys,
+    missingTargetKeys,
+    sourceHeroKeys,
+    targetHeroKeys,
+    sourceActionKeyLists,
+    targetActionKeyLists,
+    sourceFeatureKeyLists,
     checks: fmChecks,
     valid: Object.values(fmChecks).every(Boolean),
   };
@@ -682,6 +833,10 @@ export function compareDocumentPair(srcRaw, tgtRaw, { rel, isSplash, hasDiscover
       dim: 'frontmatter',
       message: `Semantic frontmatter validation failed: ${failedFmChecks.join(', ')}`,
       failedChecks: failedFmChecks,
+      unexpectedSourceKeys,
+      missingSourceKeys,
+      unexpectedTargetKeys,
+      missingTargetKeys,
     });
   }
 
@@ -1015,18 +1170,66 @@ export function runFullAstAudit(outPath = null) {
   }
   const enRuParitySchemaAssertion = assertEnRuParitySchema(enRuParity);
 
+  const incCounts = (map, keys) => {
+    for (const k of keys) map[k] = (map[k] || 0) + 1;
+  };
+  const observedSource = {
+    totalPages: perPageResults.length,
+    contentPages: 0,
+    splashPages: 0,
+    contentKeyCounts: {},
+    splashKeyCounts: {},
+    splashHeroKeyCounts: {},
+    splashActionKeyCounts: {},
+    splashFeatureKeyCounts: {},
+  };
+  const observedTarget = {
+    totalPages: perPageResults.length,
+    contentPages: 0,
+    splashPages: 0,
+    contentKeyCounts: {},
+    splashKeyCounts: {},
+    splashHeroKeyCounts: {},
+    splashActionKeyCounts: {},
+  };
+
+  for (const p of perPageResults) {
+    const fv = p.frontmatterValidation;
+    if (!fv) continue;
+    if (fv.observedSourcePageType === 'splash') {
+      observedSource.splashPages++;
+      incCounts(observedSource.splashKeyCounts, fv.sourceKeys);
+      incCounts(observedSource.splashHeroKeyCounts, fv.sourceHeroKeys);
+      for (const kl of fv.sourceActionKeyLists) incCounts(observedSource.splashActionKeyCounts, kl);
+      for (const kl of fv.sourceFeatureKeyLists) incCounts(observedSource.splashFeatureKeyCounts, kl);
+    } else {
+      observedSource.contentPages++;
+      incCounts(observedSource.contentKeyCounts, fv.sourceKeys);
+    }
+
+    if (fv.observedTargetPageType === 'splash') {
+      observedTarget.splashPages++;
+      incCounts(observedTarget.splashKeyCounts, fv.targetKeys);
+      incCounts(observedTarget.splashHeroKeyCounts, fv.targetHeroKeys);
+      for (const kl of fv.targetActionKeyLists) incCounts(observedTarget.splashActionKeyCounts, kl);
+    } else {
+      observedTarget.contentPages++;
+      incCounts(observedTarget.contentKeyCounts, fv.targetKeys);
+    }
+  }
+
+  const inventoryValidation = validateFrontmatterInventory(observedSource, observedTarget, FRONTMATTER_SEMANTIC_MAPPING);
+  for (const err of inventoryValidation.errors) {
+    unexplainedDiffs.push({ file: '<inventory>', dim: 'frontmatterInventory', message: err });
+  }
+
   const frontmatterSummary = {
     total: perPageResults.length,
     valid: perPageResults.filter((p) => p.counts.frontmatterValid === true).length,
     invalid: perPageResults.filter((p) => p.counts.frontmatterValid !== true).length,
-    sourceKeyInventory: {
-      contentPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'content').length,
-      splashPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'splash').length,
-    },
-    targetKeyInventory: {
-      contentPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'content').length,
-      splashPages: perPageResults.filter((p) => p.frontmatterValidation?.pageType === 'splash').length,
-    },
+    observedSource,
+    observedTarget,
+    inventoryValidation,
   };
 
   const lowInDegreeAfter = {
@@ -1044,6 +1247,7 @@ export function runFullAstAudit(outPath = null) {
       sourceFiles.length === 54 &&
       unexplainedDiffs.length === 0 &&
       perPageResults.every((p) => p.counts.frontmatterValid === true) &&
+      frontmatterSummary.inventoryValidation.passed === true &&
       cardGridComparison.length === 8 &&
       cardGridComparison.every((c) => c.matched) &&
       brokenInternalLinks.length === 0 &&
