@@ -60,7 +60,6 @@ const forbiddenPatterns = [
 const scanFiles = [
   path.join(root, "README.md"),
   path.join(root, "astro.config.mjs"),
-  path.join(root, "src/data/navigation.ts"),
   path.join(root, "src/data/sidebar.ts"),
   path.join(root, "src/routeData.ts"),
   path.join(root, "src/styles/labour-docs.css"),
@@ -133,13 +132,9 @@ for (const file of [...markdownFiles, path.join(publicDir, "llms.txt"), path.joi
   }
 }
 
-// 4. Forbid duplicate language links inside Starlight navigation data
-const navText = readText("src/data/navigation.ts");
-if (/label:\s*['"](?:English|Русский)['"]/.test(navText)) {
-  errors.push("src/data/navigation.ts: duplicate language link found inside navigation (use Starlight built-in LanguageSelect only)");
-}
+// 4. Starlight built-in Header renders LanguageSelect only (no custom top-nav)
 
-// 5. Verify all links in navigation.ts, sidebar.ts, llms.txt, and llms-full.txt resolve to real Starlight or public files
+// 5. Verify all links in sidebar.ts, llms.txt, and llms-full.txt resolve to real Starlight or public files
 function verifyDocLink(file, rawLink) {
   let link = rawLink;
   if (link.startsWith(SITE_ORIGIN)) {
@@ -162,7 +157,6 @@ function verifyDocLink(file, rawLink) {
 }
 
 const linkSources = [
-  { file: "src/data/navigation.ts", regex: /href:\s*['"](\/[^'"]+)['"]/g },
   { file: "src/data/sidebar.ts", regex: /link:\s*['"](\/[^'"]+)['"]/g },
   { file: "src/data/sidebar.ts", regex: /slug:\s*['"]([^'"]+)['"]/g, prefix: "/" },
   { file: "public/llms.txt", regex: /\]\(((?:https:\/\/labourlens\.artanovskaya\.com)?\/[^)]+)\)/g },

@@ -73,8 +73,6 @@ export default defineConfig({
         },
       ],
       components: {
-        Header: './src/components/Header.astro',
-        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
         Footer: './src/components/Footer.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
       },
