@@ -1,8 +1,8 @@
 ---
 title: Конституция и управление сообществом
-description: "Конституция и управление сообществом LabourLens: Полярная звезда
-  эпохи ИИ-агентов, правило против дрейфа, модель Community-Governed Public
-  Good, роли и цикл Docs-First."
+description: "Конституция и управление LabourLens: Полярная звезда эпохи
+  ИИ-агентов, правило против дрейфа, модель Community-Governed Public Good, роли
+  и Docs-First."
 ---
 
 **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) — бесплатный **открытый проект аналитики рынка труда под управлением сообщества**, созданный **Дарьей Артановской** и направляемый глобальным сообществом **ARTANOVSKAYA** ([community.artanovskaya.com](https://community.artanovskaya.com)).
@@ -102,7 +102,7 @@ L6  Независимый аудит, релиз и калибровка вес
 | **Официальный LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Международные дискуссии, еженедельные обзоры и карьерное лидерство |
 | **Портал поддержки** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Техническая помощь, правовые/приватные запросы и апелляции по модерации |
 
-*Связанные независимые площадки открытого стандарта:* **[Портал стандарта OLMSP](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — портал спецификации на Docusaurus, в работе `v0.1`) · **[Репозиторий стандарта OLMSP](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — нейтральная открытая спецификация).
+*Связанные независимые площадки открытого стандарта:* **[Портал стандарта OLMSP](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — публичный мультиязычный портал спецификации, рабочий черновик `v0.1`) · **[Репозиторий стандарта OLMSP](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — нейтральная открытая спецификация).
 
 ### Структура 6 категорий Discourse (`community.artanovskaya.com`)
 Чтобы управление оставалось прозрачным и не превращалось в хаос, работа сообщества опирается на шесть категорий:

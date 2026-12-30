@@ -1,8 +1,8 @@
 ---
-title: Протокол для ИИ-агентов и чертёж Discourse (MCP)
-description: "Машиночитаемый протокол для ИИ-агентов и чертёж настройки
-  Discourse по MCP для LabourLens: маршрутизация с нулевой секунды, 6 категорий,
-  теги, шаблоны и правила."
+title: Протокол ИИ-агентов и Discourse (MCP)
+description: "Машиночитаемый протокол для ИИ-агентов и схема Discourse по MCP
+  для LabourLens: правила с нулевой секунды, 6 категорий, теги, шаблоны и
+  сценарии."
 ---
 
 > **МАШИНОЧИТАЕМАЯ СПЕЦИФИКАЦИЯ:** Этот документ является официальным протоколом исполнения для **автономных ИИ-агентов** (агентов настройки Discourse через MCP, инженерных агентов ядра, агентов карьеры/найма и OLMSP, а также агентов документации). Для людей это одновременно прозрачный операционный чертёж работы [career.artanovskaya.com](https://career.artanovskaya.com/), [community.artanovskaya.com](https://community.artanovskaya.com) и **`OLMSP`** (*Open Labour Market Signals Protocol*).
@@ -27,8 +27,8 @@ description: "Машиночитаемый протокол для ИИ-аген
 | **Сообщество (Discourse)** | `https://community.artanovskaya.com` |
 | **Официальный LinkedIn** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Портал поддержки** | `https://support.artanovskaya.com/` |
-| **Портал стандарта OLMSP** | `https://olmsp.artanovskaya.com/` (независимая документация стандарта, Docusaurus) |
-| **Репозиторий спецификации OLMSP** | `https://github.com/OLMSP/OLMSP` (инициализирован; ожидается открытие Public) |
+| **Портал стандарта OLMSP** | `https://olmsp.artanovskaya.com/` (публичный мультиязычный портал спецификации OLMSP, Working Draft) |
+| **Репозиторий спецификации OLMSP** | `https://github.com/OLMSP/OLMSP` (независимый репозиторий спецификации `v0.1`) |
 | **Публичный MCP-эндпоинт** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only инструментов, без авторизации) |
 | **Тарифы Data API** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
 
@@ -54,8 +54,8 @@ description: "Машиночитаемый протокол для ИИ-аген
 | **Роль A: Агент настройки Discourse (MCP)** | Развернуть категории, теги, Topic Voting, закреплённые правила и шаблоны тем на Discourse | 1. `/agent-manifest.json` <br>2. Раздел 3 ниже <br>3. [Конституция](/ru/guide/governance) и [Ядро и коннекторы](/ru/guide/ingestion-architecture) | `https://community.artanovskaya.com` (через Discourse MCP / API) |
 | **Роль B: Инженерный агент ядра** | Поставлять тонкие горизонтальные срезы по порядку: качество данных (`Q-1..Q-4`), навигатор и ядро OLMSP (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), экосистема OLMSP, реестр и личный кабинет (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`) и коннекторы (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Дорожная карта](/ru/guide/roadmap) (`Контракт исполнения`) <br>3. [Ядро и коннекторы](/ru/guide/ingestion-architecture) и [Рубрика источников](/ru/guide/source-rubric) | Кодовая база платформы `career.artanovskaya.com` |
 | **Роль C: Агент карьеры, найма и OLMSP (MCP)** (`career_hiring_standard_mcp_agent`) | Консультировать специалистов по переходам, помогать HR/ATS-командам с внешними якорями спроса и навыками, проверять компании/роли и готовить `[C#]`-выводы для любых площадок | 1. Раздел 4 ниже <br>2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br>3. [Руководство по MCP](/ru/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
-| **Роль D: Агент поддержки документации** | Держать в синхронизации EN/RU страницы, `site-map.mjs`, `llms.txt`, `llms-full.txt` и `agent-manifest.json` | 1. [Конституция, Статья IV](/ru/guide/governance) <br>2. [Roadmap](/ru/guide/roadmap) (`Synced App Commit`) | Репозиторий `labourlens.artanovskaya.com` (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
-| **Роль E: Агент стандарта и документации OLMSP** (`olmsp_standard_agent`) | Разрабатывать спецификацию `OLMSP v0.1`, JSON-схемы (`OLMSP-1..OLMSP-4`), мосты совместимости и Docusaurus-портал без закрытого кода LabourLens | 1. `/agent-manifest.json` <br> 2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br> 3. [Дорожная карта](/ru/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
+| **Роль D: Агент поддержки документации** | Держать в синхронизации EN/RU страницы, `site-map.mjs`, `llms.txt`, `llms-full.txt` и `agent-manifest.json` | 1. [Конституция, Статья IV](/ru/guide/governance) <br>2. [Roadmap](/ru/guide/roadmap) (`Synced App Commit`) | Репозиторий `labourlens.artanovskaya.com` (`docs:llms`, `test:unit`, `docs:check`, `build`, `docs:smoke`) |
+| **Роль E: Агент стандарта и документации OLMSP** (`olmsp_standard_agent`) | Разрабатывать спецификацию `OLMSP v0.1`, JSON-схемы (`OLMSP-1..OLMSP-4`), мосты совместимости и публичный портал спецификации без закрытого кода LabourLens | 1. `/agent-manifest.json` <br> 2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br> 3. [Дорожная карта](/ru/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
 
 ---
 

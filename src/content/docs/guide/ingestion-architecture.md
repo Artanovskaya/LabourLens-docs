@@ -1,8 +1,8 @@
 ---
 title: Core Engine & Universal Data Connectors
 description: "How LabourLens core ingestion works: 12 live methods, 8 universal
-  connector families, 78-method roadmap, 3 data classes, and the protected
-  Source Registry URL check."
+  connector families, 78-method roadmap, 3 data classes, and protected Source
+  Registry."
 ---
 
 > **WHY THIS PAGE MATTERS (FOR HUMANS & AI AGENTS):** Community members and autonomous AI agents cannot nominate the right sources or design valid proposals if they think LabourLens only reads RSS feeds. LabourLens already has a **multi-format universal ingestion core** — and its architecture is designed around **8 universal connector families** (not dozens of fragile one-off scrapers) backed by a **protected Source Registry**.

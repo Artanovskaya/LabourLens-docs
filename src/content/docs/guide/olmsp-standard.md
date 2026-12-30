@@ -1,8 +1,8 @@
 ---
 title: OLMSP — Open Labour Market Signals Protocol
-description: "OLMSP (Open Labour Market Signals Protocol): neutral open
-  two-sided standard for candidates, HR, ATS, and AI agents — with LabourLens as
-  Reference Implementation #1."
+description: "OLMSP (Open Labour Market Signals Protocol): neutral two-sided
+  open standard for candidates, HR/ATS, and AI agents — with LabourLens as
+  Reference Impl #1."
 ---
 
 > **Preliminary Finalist Notice:** **`OLMSP`** (**Open Labour Market Signals Protocol**; US spelling alias *Open Labor Market Signals Protocol*) is the **sole preliminary finalist** name for this neutral open standard. No public standards, GitHub specifications, or conflicting protocols were found under this name; a formal EU/US/UK trademark clearance is scheduled prior to the `v1.0` public release.
@@ -11,7 +11,7 @@ The global hiring and job-search system is broken — not on one platform, but a
 
 **OLMSP** separates the **neutral open standard** from any single commercial product or platform:
 
-1. **Open Standard — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Repository & Docusaurus portal initialized; `v0.1` spec authoring underway.)*
+1. **Open Standard — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Public multilingual specification portal live; `v0.1` Working Draft authoring underway.)*
 2. **Product / Reference Implementation #1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Free, evidence-backed intelligence platform built on OLMSP with a closed core and protected Source Registry.
 3. **Education & Mindset Steward — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently in the AI-agent era — shifting from legacy job-title applications to skills, ventures, projects, and strategic alliances.
 
@@ -66,7 +66,7 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
 
 ```text
 1. OPEN STANDARD SPEC REPO (github.com/OLMSP/OLMSP · docs: olmsp.artanovskaya.com)
-   • Docusaurus docs portal live; Apache-2.0 / CC-BY-4.0 v0.1 spec authoring
+   • Public multilingual specification portal live; Apache-2.0 / CC-BY-4.0 v0.1 draft authoring
    • JSON Schemas, OpenAPI/MCP contracts, conformance tests & RFC process
    • Interoperability maps: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Symmetric anti-ghost-job & anti-spam checklists (zero closed product code)
@@ -84,7 +84,7 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
    • CLI/TS/Python OLMSP conformance checker for HR, ATS & AI agents
 ```
 
-The independent **`OLMSP/OLMSP`** repository and **`https://olmsp.artanovskaya.com/`** Docusaurus site are now initialized to author **`OLMSP v0.1`** specs separately from LabourLens product documentation. *(Note: ensure the GitHub repository visibility is switched to Public before the `v0.1` open-community announcement.)*
+The independent **`OLMSP/OLMSP`** specification repository and public multilingual portal **`https://olmsp.artanovskaya.com/`** publish the **`OLMSP v0.1`** Working Draft separately from LabourLens product documentation.
 
 ---
 
@@ -124,7 +124,7 @@ Whether you are **planning a personal pivot** or **calibrating an employer hirin
 
 ## Related Specifications & Tracks
 
-- **OLMSP Official Home:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent spec repo & Docusaurus portal)*
+- **OLMSP Official Home:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent open-standard specification portal & repository)*
 - **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`OLMSP/OLMSP` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
 - **For AI Agents & Developers:** [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) · [Public MCP Guide](/developers/mcp-guide) · [Data API](/developers/data-api) · [RSS, Markdown & Exports](/developers/exports).
 - **Methodology & Governance:** [Constitution & Governance](/guide/governance) · [How Our Data Works](/guide/how-data-works) · [Source Intake Rubric](/guide/source-rubric) · [Core Engine & Connectors](/guide/ingestion-architecture).

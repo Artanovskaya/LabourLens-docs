@@ -38,7 +38,7 @@ This is the single canonical visual standard shared across **LabourLens** and **
 
 ## 2. Color Tokens (`LabourDocs` Preset)
 
-Exact tokens matching Astro Starlight `src/styles/labour-docs.css` (`preset id: "labour-docs"`):
+Canonical color tokens defined in the `LabourDocs` theme preset (`preset id: "labour-docs"`):
 
 | Token | Role | Light | Dark |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Exact tokens matching Astro Starlight `src/styles/labour-docs.css` (`preset id: 
 | `--sidebar` | Sidebar Background | `#F6F6F7` | `#161618` |
 | `--accent` | Primary Brand Accent | `#1D4ED8` | `#60A5FA` |
 
-Additional brand ramp (Docs / Astro Starlight):
+Additional documentation portal accent ramp:
 
 | Variable | Light | Dark |
 |---|---|---|

@@ -162,7 +162,7 @@ async function runSmoke() {
         failures.push(`${p}: Anti-Narrowing Guard failed — legacy LinkedIn-only ID/slug found in served output`);
       }
       if (/labourlens\.pages\.dev/i.test(body)) {
-        failures.push(`${p}: CF-C legacy domain 'labourlens.pages.dev' leaked in served output`);
+        failures.push(`${p}: legacy domain 'labourlens.pages.dev' leaked in served output`);
       }
       if (p === "/pagefind/pagefind-entry.json") {
         try {

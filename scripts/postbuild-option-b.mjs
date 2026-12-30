@@ -1,26 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { EN_SECTIONS, RU_SECTIONS, SITE_URL } from '../src/data/site-map.mjs';
 
 const distDir = path.resolve('dist');
-const mappingPath = path.resolve('docs-migration/ia-approved/ia-route-mapping.json');
-const SITE_ORIGIN = 'https://labourlens.artanovskaya.com';
+const SITE_ORIGIN = SITE_URL;
 
 function fail(msg) {
   console.error(`postbuild-option-b ERROR: ${msg}`);
   process.exit(1);
 }
 
-if (!fs.existsSync(mappingPath)) {
-  fail(`Missing IA route mapping: ${mappingPath}`);
-}
-const mapping = JSON.parse(fs.readFileSync(mappingPath, 'utf8'));
-const approvedRoutes = [
-  ...(mapping.expectedEnUrls || []),
-  ...(mapping.expectedRuUrls || []),
-];
-if (approvedRoutes.length !== 54) {
-  fail(`Expected 54 approved routes in ia-route-mapping.json, got ${approvedRoutes.length}`);
+const expectedEnUrls = ['/', ...EN_SECTIONS.flatMap((s) => s.items.map((i) => i.link))];
+const expectedRuUrls = ['/ru/', ...RU_SECTIONS.flatMap((s) => s.items.map((i) => i.link))];
+const approvedRoutes = [...expectedEnUrls, ...expectedRuUrls];
+
+if (expectedEnUrls.length !== expectedRuUrls.length || approvedRoutes.length === 0) {
+  fail(`Expected matching non-empty EN/RU routes in src/data/site-map.mjs (EN=${expectedEnUrls.length}, RU=${expectedRuUrls.length})`);
 }
 
 function routeToDistHtml(route) {
@@ -43,14 +39,8 @@ if (sitemapFiles.length === 0) {
 for (const file of sitemapFiles) {
   const xml = fs.readFileSync(file, 'utf8');
   const next = xml
-    .replaceAll(
-      `${SITE_ORIGIN}/ru</loc>`,
-      `${SITE_ORIGIN}/ru/</loc>`
-    )
-    .replaceAll(
-      `href="${SITE_ORIGIN}/ru"`,
-      `href="${SITE_ORIGIN}/ru/"`
-    );
+    .replaceAll(`${SITE_ORIGIN}/ru</loc>`, `${SITE_ORIGIN}/ru/</loc>`)
+    .replaceAll(`href="${SITE_ORIGIN}/ru"`, `href="${SITE_ORIGIN}/ru/"`);
   if (next !== xml) {
     fs.writeFileSync(file, next, 'utf8');
   }
@@ -105,17 +95,17 @@ if (!sitemapXmlBuf.toString('utf8').includes('<urlset')) {
 const sitemapLocs = new Set(
   Array.from(sitemap0.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1])
 );
-if (sitemapLocs.size !== 54) {
-  fail(`Expected 54 <loc> URLs in dist/sitemap-0.xml, got ${sitemapLocs.size}`);
+if (sitemapLocs.size !== approvedRoutes.length) {
+  fail(`Expected ${approvedRoutes.length} <loc> URLs in dist/sitemap-0.xml, got ${sitemapLocs.size}`);
 }
 for (const route of approvedRoutes) {
   const expectedLoc = `${SITE_ORIGIN}${route}`;
   if (!sitemapLocs.has(expectedLoc)) {
-    fail(`Approved route ${expectedLoc} missing from dist/sitemap-0.xml`);
+    fail(`Canonical route ${expectedLoc} missing from dist/sitemap-0.xml`);
   }
 }
 
-// 4. Verify all 54 built HTML files
+// 4. Verify all built HTML files
 for (const route of approvedRoutes) {
   const htmlFile = routeToDistHtml(route);
   const isHome = route === '/' || route === '/ru/';
@@ -195,11 +185,11 @@ if (!fs.existsSync(pagefindEntryPath)) {
   fail('dist/pagefind/pagefind-entry.json is missing');
 }
 const pagefindEntry = JSON.parse(fs.readFileSync(pagefindEntryPath, 'utf8'));
-if (pagefindEntry?.languages?.en?.page_count !== 27) {
-  fail(`Expected pagefind en.page_count === 27, got ${pagefindEntry?.languages?.en?.page_count}`);
+if (pagefindEntry?.languages?.en?.page_count !== expectedEnUrls.length) {
+  fail(`Expected pagefind en.page_count === ${expectedEnUrls.length}, got ${pagefindEntry?.languages?.en?.page_count}`);
 }
-if (pagefindEntry?.languages?.ru?.page_count !== 27) {
-  fail(`Expected pagefind ru.page_count === 27, got ${pagefindEntry?.languages?.ru?.page_count}`);
+if (pagefindEntry?.languages?.ru?.page_count !== expectedRuUrls.length) {
+  fail(`Expected pagefind ru.page_count === ${expectedRuUrls.length}, got ${pagefindEntry?.languages?.ru?.page_count}`);
 }
 
 const fragmentDir = path.join(distDir, 'pagefind', 'fragment');
@@ -251,4 +241,4 @@ if (!fs.existsSync(path.join(distDir, '_redirects'))) {
   fail('dist/_redirects is missing');
 }
 
-console.log('postbuild-option-b: all 54 routes, 404.html, _headers/_redirects, Option B, sitemap.xml, SEO, JSON-LD, single-H1, LanguageSelect & Pagefind (27+27) invariants verified.');
+console.log(`postbuild-option-b: all ${approvedRoutes.length} routes (${expectedEnUrls.length}+${expectedRuUrls.length}), 404.html, _headers/_redirects, Option B, sitemap.xml, SEO, JSON-LD, single-H1, LanguageSelect & Pagefind invariants verified.`);

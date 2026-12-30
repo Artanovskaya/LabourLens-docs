@@ -3,7 +3,6 @@ import path from "node:path";
 
 const root = process.cwd();
 const docsDir = path.join(root, "src/content/docs");
-const skipSelfPages = process.argv.includes("--skip-self-pages");
 const liveOnly = process.argv.includes("--live-only");
 
 const PLACEHOLDER_HOSTS = new Set(["example.org", "example.com", "example.net", "localhost", "127.0.0.1"]);
@@ -13,7 +12,7 @@ const AUTH_PROTECTED_PATHS = [
   "/api/data/v1/countries",
   "/api/data/v1/usage",
 ];
-const LIVE_HOSTS = new Set(["career.artanovskaya.com", "labourlens.artanovskaya.com", "labourlens.pages.dev"]);
+const LIVE_HOSTS = new Set(["career.artanovskaya.com", "labourlens.artanovskaya.com", "olmsp.artanovskaya.com"]);
 const PENDING_PUBLIC_URLS = new Set(["https://github.com/OLMSP/OLMSP"]);
 
 function walkMarkdown(dir, out = []) {
@@ -70,7 +69,6 @@ for (const full of scanFiles) {
       continue;
     }
     if (liveOnly && !LIVE_HOSTS.has(parsed.hostname)) continue;
-    if (skipSelfPages && parsed.hostname === "labourlens.pages.dev") continue;
 
     const normalized = parsed.href;
     if (!urlToFiles.has(normalized)) urlToFiles.set(normalized, new Set());

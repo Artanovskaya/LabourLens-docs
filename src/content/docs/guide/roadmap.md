@@ -1,8 +1,8 @@
 ---
 title: Product Roadmap
-description: "LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle
-  (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice
-  delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4."
+description: "LabourLens Product Roadmap: 7-stage Idea-to-Shipped pipeline
+  (L0–L6), 100-pt Idea Rubric v1.0, Core Reuse Fast-Track, and prioritized
+  tracks Q, NAV, and MY."
 ---
 
 `Synced App Commit: 9471f54` · Governance: [Constitution & Governance](/guide/governance) · Vote & Propose: [ARTANOVSKAYA Community](https://community.artanovskaya.com)
@@ -151,7 +151,7 @@ description: "LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle
 | **`STD-2`** *(absorbs **T-3**)* | **Universal Cross-Platform Visual Share Kit (`1200×630` + `1080×1350`)** | **`S1` (`T-3`):** unified `1200×630` OG previews on every country/industry/profession dossier. **`S2`:** one-click `1080×1350` portrait cards with `[C#]` attribution for *any* channel (LinkedIn, X, Telegram, newsletters, Slack, HR decks, blogs). | `PLANNED` |
 | **`STD-3`** | **Side-by-Side Market, Role & Employer Comparator (`/compare`)** | Compare 2–5 countries, professions, or employers across demand momentum, RTO friction, AI-skills pressure, and official macro anchors for relocation, pivot, or hiring planning (evolved via **`MY-1..MY-4`** below). | `PLANNED` |
 | **`STD-4`** | **Discourse Community Bridge & Standard Curators Ledger** | Contextual *"Discuss, Find Allies & Vote"* links from reports, dossiers, and roadmap items directly into [community.artanovskaya.com](https://community.artanovskaya.com) plus public recognition for **`OLMSP`** and LabourLens curators. | `PLANNED` |
-| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v0.1 → v1.0` Protocol Spec & Interop Bridge (`OLMSP/OLMSP`)** | Dedicated repo [**`github.com/OLMSP/OLMSP`**](https://github.com/OLMSP/OLMSP) and Docusaurus portal [**`olmsp.artanovskaya.com`**](https://olmsp.artanovskaya.com/) initialized (scaffold live; `v0.1` spec authoring underway). Bridges **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`** (`Apache-2.0` / `CC-BY-4.0`) without LabourLens closed core. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate & HR/ATS flows + public GitHub visibility before `v0.1` launch.* | `IN_PROGRESS` |
+| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v0.1 → v1.0` Protocol Spec & Interop Bridge (`OLMSP/OLMSP`)** | Independent specification repository [**`github.com/OLMSP/OLMSP`**](https://github.com/OLMSP/OLMSP) and public multilingual specification portal [**`olmsp.artanovskaya.com`**](https://olmsp.artanovskaya.com/) (`v0.1` Working Draft underway). Bridges **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`** (`Apache-2.0` / `CC-BY-4.0`) without LabourLens closed core. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate & HR/ATS flows.* | `IN_PROGRESS` |
 | **`OLMSP-4`** *(Open Spec)* | **Symmetric Hiring Integrity & Anti-Spam Charter** | Open ethics charter against ghost jobs, opaque AI rejections, mass auto-apply spam, and fake identities (referencing `NYC Local Law 144` / `Colorado SB 26-189` principles). *DoD: published manifesto + two-sided self-audit checklists aligned with Community Rules and 14-day review window.* | `PLANNED` |
 | **`SRC-1`** | **Protected Source Registry Lookup & Instant URL Check Queue** | Keep the full Source Registry **hidden and non-downloadable**, while adding a public URL-check input box: paste any candidate link (RSS, HTML, JSON, SDMX, CSV/XLSX, PDF, Careers/ATS/X) for an **instant existence check** (`Already Tracked` / `In Review Queue` / `Not in Registry → Queued for Importance & 100-Point Rubric Review`). *DoD: canonical URL hash lookup, zero bulk registry exposure, anti-enumeration rate limits, SSRF validation, automated connector-family detection.* | `PLANNED` |
 | **`T-3`** | **Shareable OG cards for Countries & Industries** *(folded into **`STD-2 S1`**)* | Canonical historic ID preserved for traceability; execute once as Slice `S1` of **`STD-2`** (see Section 2.3). | `PLANNED` |

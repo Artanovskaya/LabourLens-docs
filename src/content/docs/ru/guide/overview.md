@@ -1,8 +1,8 @@
 ---
 title: Что такое LabourLens?
 description: "Что такое LabourLens от Artanovskaya: бесплатный навигатор
-  профессий и отраслей эпохи ИИ-агентов под управлением сообщества на базе 150+
-  проверенных источников, MCP и API."
+  профессий и отраслей под управлением сообщества на базе 150+ проверенных
+  источников, MCP и API."
 ---
 
 **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) — **эталонная реализация №1** протокола **`OLMSP` (*Open Labour Market Signals Protocol*)**, бесплатный **навигатор рынка труда, профессий и найма под управлением сообщества**, созданный **Дарьей Артановской** и направляемый **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)).

@@ -18,7 +18,7 @@
     "education_steward": "ARTANOVSKAYA (retrains humans for the AI-agent era; separate from the open protocol and product).",
     "spec_repo": "https://github.com/OLMSP/OLMSP",
     "spec_docs_url": "https://olmsp.artanovskaya.com",
-    "repo_visibility_note": "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.artanovskaya.com/.",
+    "repo_visibility_note": "Independent specification repository (v0.1 authoring in progress); public multilingual specification portal live at https://olmsp.artanovskaya.com/.",
     "interoperable_with": [
       "O*NET-SOC 2019",
       "ESCO",
@@ -116,7 +116,7 @@
     {
       "id": "olmsp_standard_agent",
       "target": "https://github.com/OLMSP/OLMSP",
-      "objective": "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and Docusaurus documentation site without closed LabourLens internals.",
+      "objective": "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and public specification portal without closed LabourLens internals.",
       "read_first": [
         "https://labourlens.artanovskaya.com/agent-manifest.json",
         "https://labourlens.artanovskaya.com/guide/olmsp-standard",
@@ -482,7 +482,7 @@
         {
           "title": "What Is LabourLens?",
           "url": "https://labourlens.artanovskaya.com/guide/overview",
-          "description": "What LabourLens by Artanovskaya is: a free, community-governed AI-era career, profession, and industry navigator powered by 150+ vetted feeds, macro anchors, MCP, and API."
+          "description": "What LabourLens by Artanovskaya is: a free, community-governed career, profession, and industry navigator backed by 150+ vetted feeds, macro data, and MCP."
         },
         {
           "title": "Start in 5 Minutes",
@@ -492,7 +492,7 @@
         {
           "title": "OLMSP Open Protocol",
           "url": "https://labourlens.artanovskaya.com/guide/olmsp-standard",
-          "description": "OLMSP (Open Labour Market Signals Protocol): neutral open two-sided standard for candidates, HR, ATS, and AI agents — with LabourLens as Reference Implementation #1."
+          "description": "OLMSP (Open Labour Market Signals Protocol): neutral two-sided open standard for candidates, HR/ATS, and AI agents — with LabourLens as Reference Impl #1."
         },
         {
           "title": "Why Choose LabourLens?",
@@ -517,7 +517,7 @@
         {
           "title": "Core Engine & Connectors (78 Methods)",
           "url": "https://labourlens.artanovskaya.com/guide/ingestion-architecture",
-          "description": "How LabourLens core ingestion works: 12 live methods, 8 universal connector families, 78-method roadmap, 3 data classes, and the protected Source Registry URL check."
+          "description": "How LabourLens core ingestion works: 12 live methods, 8 universal connector families, 78-method roadmap, 3 data classes, and protected Source Registry."
         },
         {
           "title": "Market Indices (0–100)",
@@ -567,17 +567,17 @@
         {
           "title": "Constitution & Governance",
           "url": "https://labourlens.artanovskaya.com/guide/governance",
-          "description": "LabourLens Community Constitution & Governance Charter: non-negotiable AI-era North Star, Docs-First RFC lifecycle, community rights, roles, and Discourse workspace."
+          "description": "LabourLens Community Constitution & Governance: AI-era North Star, Docs-First RFC lifecycle, community rights, roles, and Discourse governance structure."
         },
         {
           "title": "AI Agent Protocol & Discourse",
           "url": "https://labourlens.artanovskaya.com/guide/agent-protocol",
-          "description": "Machine-executable AI Agent Protocol and Discourse MCP Provisioning Blueprint for LabourLens: second-0 routing, hard constraints, 6 categories, tags, templates, and MCP flows."
+          "description": "Machine-executable AI Agent Protocol and Discourse MCP blueprint for LabourLens: second-0 rules, hard constraints, 6 categories, tags, and MCP flows."
         },
         {
           "title": "Community Rules & Conduct",
           "url": "https://labourlens.artanovskaya.com/guide/community-rules",
-          "description": "ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens: evidence-first standards, anti-PR and conflict-of-interest rules, moderation, and legal boundaries."
+          "description": "ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens: evidence-first standards, anti-PR and COI rules, moderation ladder, and legal boundaries."
         },
         {
           "title": "How to Contribute & Cite",
@@ -602,7 +602,7 @@
         {
           "title": "Public Roadmap",
           "url": "https://labourlens.artanovskaya.com/guide/roadmap",
-          "description": "LabourLens Product Roadmap: 7-stage Idea-to-Shipped lifecycle (L0-L6), versioned 100-pt Idea Scoring Model, Core Reuse Fast-Track, 2D slice delivery, Q-1..Q-4, NAV-1..NAV-4, and MY-1..MY-4."
+          "description": "LabourLens Product Roadmap: 7-stage Idea-to-Shipped pipeline (L0–L6), 100-pt Idea Rubric v1.0, Core Reuse Fast-Track, and prioritized tracks Q, NAV, and MY."
         }
       ]
     },

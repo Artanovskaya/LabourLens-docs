@@ -38,7 +38,7 @@ description: "Единый стандарт дизайн-системы LabourLe
 
 ## 2. Цветовые токены (пресет `LabourDocs`)
 
-Точные значения из Astro Starlight `src/styles/labour-docs.css` (пресет `id: "labour-docs"`):
+Канонические цветовые токены пресета `LabourDocs` (`preset id: "labour-docs"`):
 
 | Токен | Назначение | Light (`Светлая`) | Dark (`Тёмная`) |
 |---|---|---|---|
@@ -47,7 +47,7 @@ description: "Единый стандарт дизайн-системы LabourLe
 | `--sidebar` | Sidebar (фон сайдбара) | `#F6F6F7` | `#161618` |
 | `--accent` | Primary Accent (акцент) | `#1D4ED8` | `#60A5FA` |
 
-Дополнительная шкала бренда (Docs / Astro Starlight):
+Дополнительная акцентная шкала портала документации:
 
 | Переменная | Light | Dark |
 |---|---|---|

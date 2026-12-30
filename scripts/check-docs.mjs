@@ -118,8 +118,9 @@ for (const file of scanFiles) {
   }
 }
 
-// 2c. Zero legacy domain regression (CF-C) & zero stale VitePress references
+// 2c. Zero legacy domain regression, zero stale VitePress, and zero false Docusaurus references
 for (const file of [
+  path.join(root, "README.md"),
   ...markdownFiles,
   path.join(root, "src/styles/labour-docs.css"),
   path.join(publicDir, "llms.txt"),
@@ -130,10 +131,25 @@ for (const file of [
   const rel = path.relative(root, file);
   const txt = fs.readFileSync(file, "utf8");
   if (/labourlens\.pages\.dev/i.test(txt)) {
-    errors.push(`${rel}: CF-C legacy domain 'labourlens.pages.dev' found (use '${SITE_ORIGIN}')`);
+    errors.push(`${rel}: legacy domain 'labourlens.pages.dev' found (use '${SITE_ORIGIN}')`);
   }
   if (/vitepress|docs\/\.vitepress|docs\/public/i.test(txt)) {
-    errors.push(`${rel}: stale VitePress reference found after Cycle 8A cleanup`);
+    errors.push(`${rel}: stale VitePress reference found`);
+  }
+  if (/\bdocusaurus\b/i.test(txt)) {
+    errors.push(`${rel}: false 'Docusaurus' reference found (OLMSP portal is not Docusaurus)`);
+  }
+}
+
+// 2d. Keep public README focused on product/audience value (no internal build-tooling bloat)
+const readmeTxt = readText("README.md");
+for (const { label, regex } of [
+  { label: "Starlight/Astro framework marketing", regex: /\b(?:Astro|Starlight)\b/i },
+  { label: "Allure internal CI suite", regex: /\bAllure\b/i },
+  { label: "Option B internal migration label", regex: /\bOption B\b/i },
+]) {
+  if (regex.test(readmeTxt)) {
+    errors.push(`README.md: contains internal docs-tooling detail '${label}' (keep public README reader-first)`);
   }
 }
 
@@ -154,7 +170,7 @@ for (const file of [...markdownFiles, path.join(publicDir, "llms.txt"), path.joi
   }
 }
 
-// 4. Verify 3-way sync: src/data/sidebar.ts <-> src/data/site-map.mjs <-> ia-route-mapping.json
+// 4. Verify navigation sync: src/data/sidebar.ts <-> src/data/site-map.mjs <-> src/content/docs/
 const sidebarTxt = readText("src/data/sidebar.ts");
 const sidebarSlugs = [...sidebarTxt.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map((m) => `/${m[1]}`);
 const enMapLinks = EN_SECTIONS.flatMap((s) => s.items.map((i) => i.link));
@@ -167,15 +183,9 @@ const expectedRuFromEn = enMapLinks.map((l) => `/ru${l}`);
 if (JSON.stringify(ruMapLinks) !== JSON.stringify(expectedRuFromEn)) {
   errors.push("Navigation drift: RU_SECTIONS in src/data/site-map.mjs does not match EN_SECTIONS");
 }
-
-const iaMappingPath = path.join(root, "docs-migration/ia-approved/ia-route-mapping.json");
-if (fs.existsSync(iaMappingPath)) {
-  const iaMapping = JSON.parse(fs.readFileSync(iaMappingPath, "utf8"));
-  const iaEnSet = new Set(iaMapping.expectedEnUrls || []);
-  const expectedEnFull = new Set(["/", ...enMapLinks]);
-  if (iaEnSet.size !== expectedEnFull.size || [...expectedEnFull].some((u) => !iaEnSet.has(u))) {
-    errors.push("IA drift: src/data/site-map.mjs EN routes do not match docs-migration/ia-approved/ia-route-mapping.json");
-  }
+const expectedRouteCount = (enMapLinks.length + 1) * 2;
+if (markdownFiles.length !== expectedRouteCount) {
+  errors.push(`Content inventory mismatch: found ${markdownFiles.length} markdown files in src/content/docs/, expected ${expectedRouteCount} from src/data/site-map.mjs`);
 }
 
 // 5. Build heading anchor map for all 54 routes and verify all links (sidebar, llms, markdown, LinkCard, anchors)
@@ -327,8 +337,8 @@ for (const full of markdownFiles) {
     }
   }
   const descValue = typeof parsedFm?.description === "string" ? parsedFm.description.trim() : "";
-  if (descValue.length < 60) {
-    errors.push(`${rel}: missing or too-short frontmatter 'description' (>= 60 chars required for SEO/OG)`);
+  if (descValue.length < 120 || descValue.length > 160) {
+    errors.push(`${rel}: frontmatter 'description' must be 120–160 chars for optimal SERP display (got ${descValue.length})`);
   }
 
   const bodyNoFences = txt.replace(/^---[\s\S]*?---\n?/, "").replace(/```[\s\S]*?```/g, "");

@@ -1,8 +1,8 @@
 ---
 title: Community Constitution & Governance
-description: "LabourLens Community Constitution & Governance Charter:
-  non-negotiable AI-era North Star, Docs-First RFC lifecycle, community rights,
-  roles, and Discourse workspace."
+description: "LabourLens Community Constitution & Governance: AI-era North Star,
+  Docs-First RFC lifecycle, community rights, roles, and Discourse governance
+  structure."
 ---
 
 **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is a free, **community-governed public labour-market intelligence project** created by **Daria Artanovskaya** and steered by the global **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)).
@@ -102,7 +102,7 @@ LabourLens and the ARTANOVSKAYA ecosystem operate across five official public hu
 | **Official LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Global professional discussions, weekly intelligence highlights, career leadership |
 | **Support Portal** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Technical assistance, privacy/legal inquiries, and moderation appeals |
 
-*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — Docusaurus spec portal, `v0.1` authoring in progress) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
+*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — public multilingual specification portal, `v0.1` Working Draft) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
 
 ### Recommended Discourse Categories (`community.artanovskaya.com`)
 To keep governance structured and transparent, community workflows map to six clear workspace sections:

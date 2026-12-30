@@ -1,22 +1,19 @@
 {
-  "name": "aihot-labourlens-docs",
+  "name": "labourlens-docs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "LabourLens documentation portal (Astro Starlight)",
+  "description": "Public community documentation for LabourLens by Artanovskaya",
   "scripts": {
     "dev": "astro dev --port 3000 --host 0.0.0.0",
     "build": "astro build && node scripts/postbuild-option-b.mjs",
     "preview": "astro preview --port 3000 --host 0.0.0.0",
-    "docs:dev": "astro dev --host localhost",
+    "test:unit": "node --test scripts/test-unit.mjs",
     "docs:llms": "node scripts/generate-llms.mjs",
     "docs:llms:check": "node scripts/generate-llms.mjs --check",
-    "docs:build": "npm run build",
     "docs:check": "node scripts/check-docs.mjs",
     "docs:links": "node scripts/check-external-links.mjs",
-    "docs:preview": "astro preview",
     "docs:smoke": "node scripts/smoke-docs.mjs",
-    "test:unit": "node --test scripts/test-unit.mjs",
     "allure:gate": "node scripts/run-allure-gate.mjs"
   },
   "overrides": {

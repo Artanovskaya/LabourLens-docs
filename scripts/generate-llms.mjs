@@ -83,7 +83,7 @@ export function buildAgentManifest() {
       spec_repo: OLMSP_REPO_URL,
       spec_docs_url: OLMSP_DOCS_URL,
       repo_visibility_note:
-        "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.artanovskaya.com/.",
+        "Independent specification repository (v0.1 authoring in progress); public multilingual specification portal live at https://olmsp.artanovskaya.com/.",
       interoperable_with: [
         "O*NET-SOC 2019",
         "ESCO",
@@ -183,7 +183,7 @@ export function buildAgentManifest() {
       {
         id: "olmsp_standard_agent",
         target: OLMSP_REPO_URL,
-        objective: "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and Docusaurus documentation site without closed LabourLens internals.",
+        objective: "Author the OLMSP v0.1 open specification, JSON Schemas (OLMSP-1..OLMSP-4), interop bridges, test fixtures, and public specification portal without closed LabourLens internals.",
         read_first: [
           `${SITE_URL}/agent-manifest.json`,
           `${SITE_URL}/guide/olmsp-standard`,
@@ -470,7 +470,7 @@ export function buildLlmsTxt() {
     `- ARTANOVSKAYA Community (Discourse Governance & Voting): ${COMMUNITY_URL}`,
     `- Official LinkedIn Hub: ${LINKEDIN_URL}`,
     `- Support & Appeals Portal: ${SUPPORT_URL}/`,
-    `- OLMSP Standard Portal (Docusaurus): ${OLMSP_DOCS_URL}/`,
+    `- OLMSP Open Standard Portal: ${OLMSP_DOCS_URL}/`,
     `- OLMSP Spec Repository (GitHub): ${OLMSP_REPO_URL}`,
     `- Docs Portal (EN / RU): ${SITE_URL}/ | ${SITE_URL}/ru/`,
     "",
@@ -478,7 +478,7 @@ export function buildLlmsTxt() {
     `- **Discourse MCP Provisioning Agent** -> Read ${SITE_URL}/agent-manifest.json + ${SITE_URL}/guide/agent-protocol + ${SITE_URL}/guide/olmsp-standard + ${SITE_URL}/guide/ingestion-architecture + ${SITE_URL}/guide/governance + ${SITE_URL}/guide/community-rules`,
     `- **Core Platform Engineering Agent** -> Read ${SITE_URL}/agent-manifest.json + ${SITE_URL}/guide/roadmap + ${SITE_URL}/guide/ingestion-architecture (Synced Commit 9471f54: Q-1..Q-4 -> NAV-1..NAV-4 + OLMSP-1..OLMSP-2 -> STD-1..STD-4 + OLMSP-3..OLMSP-4 + SRC-1 + MY-1..MY-4 -> CON-1..CON-4 via thin horizontal slices)`,
     `- **Career, Hiring & OLMSP MCP Agent** -> Read ${SITE_URL}/guide/agent-protocol + ${SITE_URL}/guide/olmsp-standard + ${SITE_URL}/developers/mcp-guide`,
-    `- **Docs Maintenance Agent** -> Read ${SITE_URL}/guide/governance + ${SITE_URL}/guide/roadmap (maintain EN/RU parity + run docs:llms, docs:check, docs:build, docs:smoke)`,
+    `- **Docs Maintenance Agent** -> Read ${SITE_URL}/guide/governance + ${SITE_URL}/guide/roadmap (maintain EN/RU parity + run docs:llms, test:unit, docs:check, build, docs:smoke)`,
     `- **OLMSP Standard & Spec Docs Agent** -> Target ${OLMSP_REPO_URL} / ${OLMSP_DOCS_URL}/ (read ${SITE_URL}/agent-manifest.json + ${SITE_URL}/guide/olmsp-standard + ${SITE_URL}/guide/roadmap)`,
   ];
 
@@ -513,7 +513,7 @@ export function buildLlmsFullTxt() {
       `> ARTANOVSKAYA Community (Discourse): ${COMMUNITY_URL}`,
       `> Official LinkedIn Hub: ${LINKEDIN_URL}`,
       `> Support Portal: ${SUPPORT_URL}/`,
-      `> OLMSP Standard Portal (Docusaurus): ${OLMSP_DOCS_URL}/`,
+      `> OLMSP Open Standard Portal: ${OLMSP_DOCS_URL}/`,
       `> OLMSP Spec Repository (GitHub): ${OLMSP_REPO_URL}`,
       `> Public MCP Endpoint: POST ${LIVE_APP_URL}/api/mcp (13 read-only tools)`,
       `> Public Data API Plans: ${LIVE_APP_URL}/api/data/v1/plans`,

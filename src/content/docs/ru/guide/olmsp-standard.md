@@ -1,7 +1,7 @@
 ---
 title: OLMSP — Открытый протокол сигналов рынка труда
-description: "OLMSP (Open Labour Market Signals Protocol): нейтральный открытый
-  двусторонний стандарт для людей, HR, ATS и ИИ-агентов, где LabourLens —
+description: "OLMSP (Open Labour Market Signals Protocol): нейтральный
+  двусторонний стандарт для людей, HR/ATS и ИИ-агентов, где LabourLens —
   эталонная реализация №1."
 ---
 
@@ -11,7 +11,7 @@ description: "OLMSP (Open Labour Market Signals Protocol): нейтральны�
 
 **OLMSP** чётко разделяет **нейтральный открытый стандарт** и конкретный продукт:
 
-1. **Открытый стандарт — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** нейтральная спецификация (`Apache-2.0` / `CC-BY-4.0`) проверяемых сигналов рынка труда, доверия к найму, графа задач/навыков и контрактов для ИИ-агентов. *(Репозиторий и портал на Docusaurus развёрнуты; идёт подготовка спецификации `v0.1`.)*
+1. **Открытый стандарт — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** нейтральная спецификация (`Apache-2.0` / `CC-BY-4.0`) проверяемых сигналов рынка труда, доверия к найму, графа задач/навыков и контрактов для ИИ-агентов. *(Публичный мультиязычный портал спецификации запущен; идёт подготовка рабочего черновика `v0.1`.)*
 2. **Продукт / Эталонная реализация №1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** бесплатная доказательная платформа на базе OLMSP с закрытым ядром и защищённым реестром источников.
 3. **Образовательный и управляющий партнёр — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** переучивает людей мыслить по-новому в эпоху ИИ-агентов — переходить от откликов по прошлым должностям к переносимым навыкам, проектам, бизнесу и союзам.
 
@@ -66,7 +66,7 @@ OLMSP объединяет **4 элемента** в одном нейтраль
 
 ```text
 1. ОТКРЫТЫЙ РЕПОЗИТОРИЙ СТАНДАРТА (github.com/OLMSP/OLMSP · сайт: olmsp.artanovskaya.com)
-   • Портал на Docusaurus запущен; подготовка спецификации v0.1 (Apache-2.0 / CC-BY-4.0)
+   • Публичный мультиязычный портал спецификации запущен; подготовка v0.1 (Apache-2.0 / CC-BY-4.0)
    • JSON Schemas, OpenAPI/MCP-контракты, тесты соответствия и RFC-процесс
    • Карты совместимости: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Чеклисты против ghost jobs и ИИ-спама (без закрытого кода продукта)
@@ -84,7 +84,7 @@ OLMSP объединяет **4 элемента** в одном нейтраль
    • CLI/TS/Python проверка соответствия OLMSP для HR, ATS и ИИ-агентов
 ```
 
-Независимый репозиторий **`OLMSP/OLMSP`** и портал **`https://olmsp.artanovskaya.com/`** (Docusaurus) уже созданы для разработки спецификации **`OLMSP v0.1`** отдельно от документации LabourLens. *(Перед публичным анонсом `v0.1` необходимо перевести видимость GitHub-репозитория в Public.)*
+Независимый репозиторий спецификации **`OLMSP/OLMSP`** и публичный мультиязычный портал **`https://olmsp.artanovskaya.com/`** развивают рабочий черновик **`OLMSP v0.1`** отдельно от документации LabourLens.
 
 ---
 
@@ -124,7 +124,7 @@ OLMSP и LabourLens работают **над** отдельными площа�
 
 ## Связанные спецификации и треки
 
-- **Официальные площадки OLMSP:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(независимый репозиторий спецификации и портал на Docusaurus)*
+- **Официальные площадки OLMSP:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(независимый портал спецификации и репозиторий открытого стандарта)*
 - **Треки Roadmap:** `OLMSP-1` (Верификация сигналов найма) · `OLMSP-2` (Кроссволк `O*NET ↔ ESCO`) · `OLMSP-3` (`OLMSP/OLMSP` и мост совместимости) · `OLMSP-4` (Хартия симметричной честности найма) · `STD-1..STD-4` — см. [Публичный Roadmap](/ru/guide/roadmap).
 - **Для ИИ-агентов и разработчиков:** [Протокол ИИ-агентов и Discourse](/ru/guide/agent-protocol) · [Руководство по MCP](/ru/developers/mcp-guide) · [Data API](/ru/developers/data-api) · [RSS, Markdown и экспорт](/ru/developers/exports).
 - **Методология и управление:** [Конституция и управление](/ru/guide/governance) · [Как устроены данные](/ru/guide/how-data-works) · [Критерии отбора источников](/ru/guide/source-rubric) · [Ядро и коннекторы](/ru/guide/ingestion-architecture).

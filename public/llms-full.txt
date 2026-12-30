@@ -13,7 +13,7 @@
 > ARTANOVSKAYA Community (Discourse): https://community.artanovskaya.com
 > Official LinkedIn Hub: https://www.linkedin.com/in/artanovskaya/
 > Support Portal: https://support.artanovskaya.com/
-> OLMSP Standard Portal (Docusaurus): https://olmsp.artanovskaya.com/
+> OLMSP Open Standard Portal: https://olmsp.artanovskaya.com/
 > OLMSP Spec Repository (GitHub): https://github.com/OLMSP/OLMSP
 > Public MCP Endpoint: POST https://career.artanovskaya.com/api/mcp (13 read-only tools)
 > Public Data API Plans: https://career.artanovskaya.com/api/data/v1/plans
@@ -224,7 +224,7 @@ The global hiring and job-search system is broken — not on one platform, but a
 
 **OLMSP** separates the **neutral open standard** from any single commercial product or platform:
 
-1. **Open Standard — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Repository & Docusaurus portal initialized; `v0.1` spec authoring underway.)*
+1. **Open Standard — `OLMSP` ([olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [GitHub `OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP)):** Neutral, Apache-2.0 / CC-BY-4.0 protocol for verifiable labour market signals, hiring integrity, task-and-skills graphs, and machine-readable AI-agent contracts. *(Public multilingual specification portal live; `v0.1` Working Draft authoring underway.)*
 2. **Product / Reference Implementation #1 — `LabourLens` ([career.artanovskaya.com](https://career.artanovskaya.com/)):** Free, evidence-backed intelligence platform built on OLMSP with a closed core and protected Source Registry.
 3. **Education & Mindset Steward — `ARTANOVSKAYA` ([www.artanovskaya.com](https://www.artanovskaya.com/)):** Retrains people to think differently in the AI-agent era — shifting from legacy job-title applications to skills, ventures, projects, and strategic alliances.
 
@@ -279,7 +279,7 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
 
 ```text
 1. OPEN STANDARD SPEC REPO (github.com/OLMSP/OLMSP · docs: olmsp.artanovskaya.com)
-   • Docusaurus docs portal live; Apache-2.0 / CC-BY-4.0 v0.1 spec authoring
+   • Public multilingual specification portal live; Apache-2.0 / CC-BY-4.0 v0.1 draft authoring
    • JSON Schemas, OpenAPI/MCP contracts, conformance tests & RFC process
    • Interoperability maps: Schema.org, JEDx, HR Open TCP, OTP/OJP, O*NET <-> ESCO
    • Symmetric anti-ghost-job & anti-spam checklists (zero closed product code)
@@ -297,7 +297,7 @@ Open standards succeed when they stay **neutral** — just as **MCP** outlived s
    • CLI/TS/Python OLMSP conformance checker for HR, ATS & AI agents
 ```
 
-The independent **`OLMSP/OLMSP`** repository and **`https://olmsp.artanovskaya.com/`** Docusaurus site are now initialized to author **`OLMSP v0.1`** specs separately from LabourLens product documentation. *(Note: ensure the GitHub repository visibility is switched to Public before the `v0.1` open-community announcement.)*
+The independent **`OLMSP/OLMSP`** specification repository and public multilingual portal **`https://olmsp.artanovskaya.com/`** publish the **`OLMSP v0.1`** Working Draft separately from LabourLens product documentation.
 
 ---
 
@@ -337,7 +337,7 @@ Whether you are **planning a personal pivot** or **calibrating an employer hirin
 
 ## Related Specifications & Tracks
 
-- **OLMSP Official Home:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent spec repo & Docusaurus portal)*
+- **OLMSP Official Home:** [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/) · [github.com/OLMSP/OLMSP](https://github.com/OLMSP/OLMSP) *(independent open-standard specification portal & repository)*
 - **Roadmap Tracks:** `OLMSP-1` (Hiring Signal Verification) · `OLMSP-2` (`O*NET ↔ ESCO` Crosswalk) · `OLMSP-3` (`OLMSP/OLMSP` & Interop Bridge) · `OLMSP-4` (Symmetric Hiring Integrity Charter) · `STD-1..STD-4` — see [Public Roadmap](/guide/roadmap).
 - **For AI Agents & Developers:** [AI Agent Protocol & Discourse Blueprint](/guide/agent-protocol) · [Public MCP Guide](/developers/mcp-guide) · [Data API](/developers/data-api) · [RSS, Markdown & Exports](/developers/exports).
 - **Methodology & Governance:** [Constitution & Governance](/guide/governance) · [How Our Data Works](/guide/how-data-works) · [Source Intake Rubric](/guide/source-rubric) · [Core Engine & Connectors](/guide/ingestion-architecture).
@@ -1621,7 +1621,7 @@ LabourLens and the ARTANOVSKAYA ecosystem operate across five official public hu
 | **Official LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Global professional discussions, weekly intelligence highlights, career leadership |
 | **Support Portal** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Technical assistance, privacy/legal inquiries, and moderation appeals |
 
-*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — Docusaurus spec portal, `v0.1` authoring in progress) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
+*Linked independent open-standard hubs:* **[OLMSP Standard Portal](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — public multilingual specification portal, `v0.1` Working Draft) · **[OLMSP GitHub Repo](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — neutral open-protocol specification).
 
 ### Recommended Discourse Categories (`community.artanovskaya.com`)
 To keep governance structured and transparent, community workflows map to six clear workspace sections:
@@ -1647,7 +1647,7 @@ To keep governance structured and transparent, community workflows map to six cl
 <!-- Section: Community & Governance | Source: https://labourlens.artanovskaya.com/guide/agent-protocol -->
 Source URL: https://labourlens.artanovskaya.com/guide/agent-protocol
 
-# AI Agent Execution Protocol & Discourse Blueprint
+# AI Agent Protocol & Discourse Blueprint
 
 > **MACHINE-FIRST SPECIFICATION:** This document is the authoritative execution protocol for **autonomous AI agents** (Discourse MCP provisioning agents, core platform engineering agents, career/hiring & OLMSP MCP advisors, and documentation agents). Human readers can use it as the exact operational blueprint behind [career.artanovskaya.com](https://career.artanovskaya.com/), [community.artanovskaya.com](https://community.artanovskaya.com), and **OLMSP** (*Open Labour Market Signals Protocol*).
 
@@ -1671,8 +1671,8 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 | **Community Parliament (Discourse)** | `https://community.artanovskaya.com` |
 | **Official LinkedIn Hub** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Support & Escalations URL** | `https://support.artanovskaya.com/` |
-| **OLMSP Standard Portal** | `https://olmsp.artanovskaya.com/` (independent open-standard docs, Docusaurus) |
-| **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (currently private/pending Public switch) |
+| **OLMSP Standard Portal** | `https://olmsp.artanovskaya.com/` (public multilingual OLMSP specification portal, Working Draft) |
+| **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (independent `v0.1` specification repository) |
 | **Public MCP Endpoint** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only tools, anonymous) |
 | **Public Data API Plans** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
 
@@ -1698,8 +1698,8 @@ Identify your active agent role and follow the exact entrypoints and execution c
 | **Role A: Discourse MCP Provisioning Agent** | Configure categories, tags, Topic Voting, pinned governance posts, and copy-paste templates on Discourse | 1. `/agent-manifest.json` <br>2. Section 3 below <br>3. [Constitution](/guide/governance) & [Core Connectors](/guide/ingestion-architecture) | `https://community.artanovskaya.com` (via Discourse MCP / API) |
 | **Role B: Core Platform Engineering Agent** | Ship thin horizontal slices in order: data integrity (`Q-1..Q-4`), AI-Era Navigator & OLMSP Core (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), OLMSP Ecosystem, Registry & Personal Workspace (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`), and Universal Connectors (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Product Roadmap](/guide/roadmap) (`Agent Execution Contract`) <br>3. [Core Connectors](/guide/ingestion-architecture) & [Source Rubric](/guide/source-rubric) | Live platform (`career.artanovskaya.com` codebase) |
 | **Role C: Career, Hiring & OLMSP MCP Agent** (`career_hiring_standard_mcp_agent`) | Advise candidates on pivots, support HR/ATS teams with external demand anchors & skills-first checks, verify companies/roles, and draft `[C#]`-cited insights for any platform | 1. Section 4 below <br>2. [OLMSP Open Protocol](/guide/olmsp-standard) <br>3. [Public MCP Guide](/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
-| **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.artanovskaya.com` repo (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
-| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the Docusaurus docs portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
+| **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.artanovskaya.com` repo (`docs:llms`, `test:unit`, `docs:check`, `build`, `docs:smoke`) |
+| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the public specification portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
 
 ---
 
@@ -2279,7 +2279,7 @@ This is the single canonical visual standard shared across **LabourLens** and **
 
 ## 2. Color Tokens (`LabourDocs` Preset)
 
-Exact tokens matching Astro Starlight `src/styles/labour-docs.css` (`preset id: "labour-docs"`):
+Canonical color tokens defined in the `LabourDocs` theme preset (`preset id: "labour-docs"`):
 
 | Token | Role | Light | Dark |
 |---|---|---|---|
@@ -2288,7 +2288,7 @@ Exact tokens matching Astro Starlight `src/styles/labour-docs.css` (`preset id: 
 | `--sidebar` | Sidebar Background | `#F6F6F7` | `#161618` |
 | `--accent` | Primary Brand Accent | `#1D4ED8` | `#60A5FA` |
 
-Additional brand ramp (Docs / Astro Starlight):
+Additional documentation portal accent ramp:
 
 | Variable | Light | Dark |
 |---|---|---|
@@ -2496,7 +2496,7 @@ Source URL: https://labourlens.artanovskaya.com/guide/roadmap
 | **`STD-2`** *(absorbs **T-3**)* | **Universal Cross-Platform Visual Share Kit (`1200×630` + `1080×1350`)** | **`S1` (`T-3`):** unified `1200×630` OG previews on every country/industry/profession dossier. **`S2`:** one-click `1080×1350` portrait cards with `[C#]` attribution for *any* channel (LinkedIn, X, Telegram, newsletters, Slack, HR decks, blogs). | `PLANNED` |
 | **`STD-3`** | **Side-by-Side Market, Role & Employer Comparator (`/compare`)** | Compare 2–5 countries, professions, or employers across demand momentum, RTO friction, AI-skills pressure, and official macro anchors for relocation, pivot, or hiring planning (evolved via **`MY-1..MY-4`** below). | `PLANNED` |
 | **`STD-4`** | **Discourse Community Bridge & Standard Curators Ledger** | Contextual *"Discuss, Find Allies & Vote"* links from reports, dossiers, and roadmap items directly into [community.artanovskaya.com](https://community.artanovskaya.com) plus public recognition for **`OLMSP`** and LabourLens curators. | `PLANNED` |
-| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v0.1 → v1.0` Protocol Spec & Interop Bridge (`OLMSP/OLMSP`)** | Dedicated repo [**`github.com/OLMSP/OLMSP`**](https://github.com/OLMSP/OLMSP) and Docusaurus portal [**`olmsp.artanovskaya.com`**](https://olmsp.artanovskaya.com/) initialized (scaffold live; `v0.1` spec authoring underway). Bridges **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`** (`Apache-2.0` / `CC-BY-4.0`) without LabourLens closed core. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate & HR/ATS flows + public GitHub visibility before `v0.1` launch.* | `IN_PROGRESS` |
+| **`OLMSP-3`** *(Open Spec)* | **`OLMSP v0.1 → v1.0` Protocol Spec & Interop Bridge (`OLMSP/OLMSP`)** | Independent specification repository [**`github.com/OLMSP/OLMSP`**](https://github.com/OLMSP/OLMSP) and public multilingual specification portal [**`olmsp.artanovskaya.com`**](https://olmsp.artanovskaya.com/) (`v0.1` Working Draft underway). Bridges **`Schema.org JobPosting`**, **`JEDx`**, **`HR Open TCP`**, **`OTP/OJP`**, and **`LERs`** (`Apache-2.0` / `CC-BY-4.0`) without LabourLens closed core. *DoD: versioned JSON Schema + OpenAPI/MCP read-only spec + test fixtures for candidate & HR/ATS flows.* | `IN_PROGRESS` |
 | **`OLMSP-4`** *(Open Spec)* | **Symmetric Hiring Integrity & Anti-Spam Charter** | Open ethics charter against ghost jobs, opaque AI rejections, mass auto-apply spam, and fake identities (referencing `NYC Local Law 144` / `Colorado SB 26-189` principles). *DoD: published manifesto + two-sided self-audit checklists aligned with Community Rules and 14-day review window.* | `PLANNED` |
 | **`SRC-1`** | **Protected Source Registry Lookup & Instant URL Check Queue** | Keep the full Source Registry **hidden and non-downloadable**, while adding a public URL-check input box: paste any candidate link (RSS, HTML, JSON, SDMX, CSV/XLSX, PDF, Careers/ATS/X) for an **instant existence check** (`Already Tracked` / `In Review Queue` / `Not in Registry → Queued for Importance & 100-Point Rubric Review`). *DoD: canonical URL hash lookup, zero bulk registry exposure, anti-enumeration rate limits, SSRF validation, automated connector-family detection.* | `PLANNED` |
 | **`T-3`** | **Shareable OG cards for Countries & Industries** *(folded into **`STD-2 S1`**)* | Canonical historic ID preserved for traceability; execute once as Slice `S1` of **`STD-2`** (see Section 2.3). | `PLANNED` |

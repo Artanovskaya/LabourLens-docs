@@ -1,8 +1,8 @@
 ---
 title: What Is LabourLens?
 description: "What LabourLens by Artanovskaya is: a free, community-governed
-  AI-era career, profession, and industry navigator powered by 150+ vetted
-  feeds, macro anchors, MCP, and API."
+  career, profession, and industry navigator backed by 150+ vetted feeds, macro
+  data, and MCP."
 ---
 
 **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) is **Reference Implementation #1** of **`OLMSP` (*Open Labour Market Signals Protocol*)** — a free, **community-governed market intelligence and career/hiring navigation platform** created by **Daria Artanovskaya** and steered by the **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)).

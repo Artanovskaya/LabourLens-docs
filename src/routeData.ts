@@ -14,7 +14,7 @@ import { is404Route, normalizeHref, normalizePathname } from './lib/routing.mjs'
 const SITE_ORIGIN = SITE_URL;
 
 const EN_DEFAULT_DESC =
-  'Community-governed docs for LabourLens — Reference Implementation #1 of the OLMSP open labour market signals protocol for people, HR/ATS, and AI agents.';
+  'Community-governed docs for LabourLens — Reference Implementation #1 of the OLMSP open standard for professionals, HR/ATS teams, and AI agents.';
 const RU_DEFAULT_DESC =
   'Открытая документация LabourLens — эталонной реализации №1 открытого протокола OLMSP для специалистов, HR/ATS и ИИ-агентов.';
 
@@ -48,8 +48,8 @@ export const onRequest = defineRouteMiddleware((context) => {
     rawTitle && rawTitle !== 'LabourLens Docs'
       ? `${rawTitle} | LabourLens Docs`
       : isRu
-        ? 'LabourLens Docs — Эталонная реализация открытого протокола OLMSP'
-        : 'LabourLens Docs — Reference Implementation of the OLMSP Open Protocol';
+        ? 'LabourLens Docs — Аналитика рынка труда и стандарт OLMSP'
+        : 'LabourLens Docs — Open Labour Market Intelligence & OLMSP';
   const pageDesc =
     entry?.data?.description?.trim() || (isRu ? RU_DEFAULT_DESC : EN_DEFAULT_DESC);
 
@@ -125,6 +125,15 @@ export const onRequest = defineRouteMiddleware((context) => {
           headline: rawTitle || pageTitle,
           description: pageDesc,
           url: canonicalUrl,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl,
+          },
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'LabourLens Docs',
+            url: `${SITE_ORIGIN}${isRu ? '/ru/' : '/'}`,
+          },
           inLanguage: isRu ? 'ru' : 'en',
           publisher: publisherOrg,
         };

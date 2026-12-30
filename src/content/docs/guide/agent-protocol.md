@@ -1,8 +1,8 @@
 ---
-title: AI Agent Execution Protocol & Discourse Blueprint
-description: "Machine-executable AI Agent Protocol and Discourse MCP
-  Provisioning Blueprint for LabourLens: second-0 routing, hard constraints, 6
-  categories, tags, templates, and MCP flows."
+title: AI Agent Protocol & Discourse Blueprint
+description: "Machine-executable AI Agent Protocol and Discourse MCP blueprint
+  for LabourLens: second-0 rules, hard constraints, 6 categories, tags, and MCP
+  flows."
 ---
 
 > **MACHINE-FIRST SPECIFICATION:** This document is the authoritative execution protocol for **autonomous AI agents** (Discourse MCP provisioning agents, core platform engineering agents, career/hiring & OLMSP MCP advisors, and documentation agents). Human readers can use it as the exact operational blueprint behind [career.artanovskaya.com](https://career.artanovskaya.com/), [community.artanovskaya.com](https://community.artanovskaya.com), and **OLMSP** (*Open Labour Market Signals Protocol*).
@@ -27,8 +27,8 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 | **Community Parliament (Discourse)** | `https://community.artanovskaya.com` |
 | **Official LinkedIn Hub** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Support & Escalations URL** | `https://support.artanovskaya.com/` |
-| **OLMSP Standard Portal** | `https://olmsp.artanovskaya.com/` (independent open-standard docs, Docusaurus) |
-| **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (currently private/pending Public switch) |
+| **OLMSP Standard Portal** | `https://olmsp.artanovskaya.com/` (public multilingual OLMSP specification portal, Working Draft) |
+| **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (independent `v0.1` specification repository) |
 | **Public MCP Endpoint** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only tools, anonymous) |
 | **Public Data API Plans** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
 
@@ -54,8 +54,8 @@ Identify your active agent role and follow the exact entrypoints and execution c
 | **Role A: Discourse MCP Provisioning Agent** | Configure categories, tags, Topic Voting, pinned governance posts, and copy-paste templates on Discourse | 1. `/agent-manifest.json` <br>2. Section 3 below <br>3. [Constitution](/guide/governance) & [Core Connectors](/guide/ingestion-architecture) | `https://community.artanovskaya.com` (via Discourse MCP / API) |
 | **Role B: Core Platform Engineering Agent** | Ship thin horizontal slices in order: data integrity (`Q-1..Q-4`), AI-Era Navigator & OLMSP Core (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), OLMSP Ecosystem, Registry & Personal Workspace (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`), and Universal Connectors (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Product Roadmap](/guide/roadmap) (`Agent Execution Contract`) <br>3. [Core Connectors](/guide/ingestion-architecture) & [Source Rubric](/guide/source-rubric) | Live platform (`career.artanovskaya.com` codebase) |
 | **Role C: Career, Hiring & OLMSP MCP Agent** (`career_hiring_standard_mcp_agent`) | Advise candidates on pivots, support HR/ATS teams with external demand anchors & skills-first checks, verify companies/roles, and draft `[C#]`-cited insights for any platform | 1. Section 4 below <br>2. [OLMSP Open Protocol](/guide/olmsp-standard) <br>3. [Public MCP Guide](/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
-| **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.artanovskaya.com` repo (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
-| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the Docusaurus docs portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
+| **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.artanovskaya.com` repo (`docs:llms`, `test:unit`, `docs:check`, `build`, `docs:smoke`) |
+| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the public specification portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
 
 ---
 

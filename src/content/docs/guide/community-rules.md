@@ -1,8 +1,8 @@
 ---
 title: Community Rules & Code of Conduct
 description: "ARTANOVSKAYA Community Rules & Code of Conduct for LabourLens:
-  evidence-first standards, anti-PR and conflict-of-interest rules, moderation,
-  and legal boundaries."
+  evidence-first standards, anti-PR and COI rules, moderation ladder, and legal
+  boundaries."
 ---
 
 The **ARTANOVSKAYA Community** ([community.artanovskaya.com](https://community.artanovskaya.com)) exists to help professionals across every career level navigate structural labour-market shifts honestly, build peer alliances, and govern **LabourLens** ([career.artanovskaya.com](https://career.artanovskaya.com/)) with high editorial standards.
