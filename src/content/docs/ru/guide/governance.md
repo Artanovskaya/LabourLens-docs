@@ -102,7 +102,7 @@ L6  Независимый аудит, релиз и калибровка вес
 | **Официальный LinkedIn** | [linkedin.com/in/artanovskaya](https://www.linkedin.com/in/artanovskaya/) | Международные дискуссии, еженедельные обзоры и карьерное лидерство |
 | **Портал поддержки** | [support.artanovskaya.com](https://support.artanovskaya.com/) | Техническая помощь, правовые/приватные запросы и апелляции по модерации |
 
-*Связанные независимые площадки открытого стандарта:* **[Портал стандарта OLMSP](https://olmsp.pages.dev/)** (`olmsp.pages.dev` — портал спецификации на Docusaurus, в работе `v0.1`) · **[Репозиторий стандарта OLMSP](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — нейтральная открытая спецификация).
+*Связанные независимые площадки открытого стандарта:* **[Портал стандарта OLMSP](https://olmsp.artanovskaya.com/)** (`olmsp.artanovskaya.com` — портал спецификации на Docusaurus, в работе `v0.1`) · **[Репозиторий стандарта OLMSP](https://github.com/OLMSP/OLMSP)** (`OLMSP/OLMSP` — нейтральная открытая спецификация).
 
 ### Структура 6 категорий Discourse (`community.artanovskaya.com`)
 Чтобы управление оставалось прозрачным и не превращалось в хаос, работа сообщества опирается на шесть категорий:
@@ -112,7 +112,7 @@ L6  Независимый аудит, релиз и калибровка вес
 3. **Roadmap & Feature Voting** — открытые предложения с голосованием **Topic Voting** по единому 7-уровневому конвейеру (`idea-inbox → evidence-check → core-audit → voting → spec-approved → in-progress/fast-track → shipped`; финальные: `needs-evidence`, `deferred`, `declined`).
 4. **Source Nominations & Audits** — номинации новых фидов по [критериям отбора](/ru/guide/source-rubric) и оспаривание шумных источников (**Source Challenge**).
 5. **Methodology & Data Corrections** — доказательные сообщения об ошибках, правки точности сущностей и аудит индексов.
-6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — RFC открытой спецификации `OLMSP` ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) / [`olmsp.pages.dev`](https://olmsp.pages.dev/)), публикации с `[C#]` на любых площадках, исследовательские сценарии и интеграции с ИИ-ассистентами.
+6. **OLMSP, Creators, API & MCP** (`standard-api-mcp`) — RFC открытой спецификации `OLMSP` ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) / [`olmsp.artanovskaya.com`](https://olmsp.artanovskaya.com/)), публикации с `[C#]` на любых площадках, исследовательские сценарии и интеграции с ИИ-ассистентами.
 
 > **Для агентов настройки Discourse по MCP и автономных ИИ-агентов:** точные slug категорий, HEX-цвета, флаги Topic Voting, таксономия тегов, каналы чата, копируемые шаблоны и правила идемпотентности зафиксированы в **[Протоколе ИИ-агентов и чертеже Discourse](/ru/guide/agent-protocol)** и машиночитаемом **[`/agent-manifest.json`](https://labourlens.artanovskaya.com/agent-manifest.json)**.
 

@@ -6,7 +6,7 @@ const ARTANOVSKAYA_URL = 'https://www.artanovskaya.com';
 const COMMUNITY_URL = 'https://community.artanovskaya.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/artanovskaya/';
 const SUPPORT_URL = 'https://support.artanovskaya.com';
-const OLMSP_DOCS_URL = 'https://olmsp.pages.dev';
+const OLMSP_DOCS_URL = 'https://olmsp.artanovskaya.com';
 const OLMSP_REPO_URL = 'https://github.com/OLMSP/OLMSP';
 
 const EN_DEFAULT_DESC =

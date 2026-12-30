@@ -17,8 +17,8 @@
     "relationship": "LabourLens is Reference Implementation #1 (closed product core, protected Source Registry).",
     "education_steward": "ARTANOVSKAYA (retrains humans for the AI-agent era; separate from the open protocol and product).",
     "spec_repo": "https://github.com/OLMSP/OLMSP",
-    "spec_docs_url": "https://olmsp.pages.dev",
-    "repo_visibility_note": "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.pages.dev/.",
+    "spec_docs_url": "https://olmsp.artanovskaya.com",
+    "repo_visibility_note": "GitHub repo initialized (currently returns 404 while private; switch to Public before v0.1 announcement); Docusaurus portal live at https://olmsp.artanovskaya.com/.",
     "interoperable_with": [
       "O*NET-SOC 2019",
       "ESCO",
@@ -49,7 +49,7 @@
     "artanovskaya_community": "https://community.artanovskaya.com",
     "linkedin_hub": "https://www.linkedin.com/in/artanovskaya/",
     "support_portal": "https://support.artanovskaya.com/",
-    "olmsp_docs": "https://olmsp.pages.dev/",
+    "olmsp_docs": "https://olmsp.artanovskaya.com/",
     "olmsp_repo": "https://github.com/OLMSP/OLMSP",
     "docs_en": "https://labourlens.artanovskaya.com/",
     "docs_ru": "https://labourlens.artanovskaya.com/ru/",
@@ -121,7 +121,7 @@
         "https://labourlens.artanovskaya.com/agent-manifest.json",
         "https://labourlens.artanovskaya.com/guide/olmsp-standard",
         "https://labourlens.artanovskaya.com/guide/roadmap",
-        "https://olmsp.pages.dev/"
+        "https://olmsp.artanovskaya.com/"
       ]
     }
   ],

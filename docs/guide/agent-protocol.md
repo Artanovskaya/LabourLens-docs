@@ -26,7 +26,7 @@ Every AI agent interacting with LabourLens, its documentation, its MCP server, o
 | **Community Parliament (Discourse)** | `https://community.artanovskaya.com` |
 | **Official LinkedIn Hub** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Support & Escalations URL** | `https://support.artanovskaya.com/` |
-| **OLMSP Standard Portal** | `https://olmsp.pages.dev/` (independent open-standard docs, Docusaurus) |
+| **OLMSP Standard Portal** | `https://olmsp.artanovskaya.com/` (independent open-standard docs, Docusaurus) |
 | **OLMSP Spec Repo** | `https://github.com/OLMSP/OLMSP` (currently private/pending Public switch) |
 | **Public MCP Endpoint** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only tools, anonymous) |
 | **Public Data API Plans** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
@@ -54,7 +54,7 @@ Identify your active agent role and follow the exact entrypoints and execution c
 | **Role B: Core Platform Engineering Agent** | Ship thin horizontal slices in order: data integrity (`Q-1..Q-4`), AI-Era Navigator & OLMSP Core (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), OLMSP Ecosystem, Registry & Personal Workspace (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`), and Universal Connectors (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Product Roadmap](/guide/roadmap) (`Agent Execution Contract`) <br>3. [Core Connectors](/guide/ingestion-architecture) & [Source Rubric](/guide/source-rubric) | Live platform (`career.artanovskaya.com` codebase) |
 | **Role C: Career, Hiring & OLMSP MCP Agent** (`career_hiring_standard_mcp_agent`) | Advise candidates on pivots, support HR/ATS teams with external demand anchors & skills-first checks, verify companies/roles, and draft `[C#]`-cited insights for any platform | 1. Section 4 below <br>2. [OLMSP Open Protocol](/guide/olmsp-standard) <br>3. [Public MCP Guide](/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
 | **Role D: Docs Maintenance Agent** | Keep EN/RU docs, `site-map.mjs`, `llms.txt`, `llms-full.txt`, and `agent-manifest.json` synchronized | 1. [Governance Article IV](/guide/governance) <br>2. [Roadmap](/guide/roadmap) (`Synced App Commit`) | `labourlens.pages.dev` repo (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
-| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the Docusaurus docs portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.pages.dev/` |
+| **Role E: OLMSP Standard & Spec Docs Agent** (`olmsp_standard_agent`) | Author `OLMSP v0.1` open specifications, JSON Schemas (`OLMSP-1..OLMSP-4`), interop bridges, and the Docusaurus docs portal without closed LabourLens internals | 1. `/agent-manifest.json` <br> 2. [OLMSP Open Protocol](/guide/olmsp-standard) <br> 3. [Roadmap](/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
 
 ---
 
@@ -86,7 +86,7 @@ Create or reconcile these **6 top-level categories** using exact slugs so extern
 | 3 | **Roadmap & Feature Voting** | `roadmap-voting` | `4F46E5` | **ON** | All Members create & vote | Community RFCs for new modules, countries, O\*NET-SOC professions, industries, and employers (requires North Star Gate) |
 | 4 | **Source Nominations & Audits** | `source-nominations` | `0369A1` | **ON** | All Members create & vote | Nominating new T1/T1.5/T2 feeds with 100-point rubric score + filing **Source Challenges** to demote noisy/biased feeds |
 | 5 | **Methodology & Data Corrections** | `methodology-audits` | `B45309` | Off | All Members create & reply | False-positive entity matches, macro-anchor checks, citation audits, and index calibration discussions |
-| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Off | All Members create & reply | `OLMSP` open-spec RFCs ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · [olmsp.pages.dev](https://olmsp.pages.dev/)), `[C#]`-cited posts across any platform, MCP agent workflows, Data API scripts, and open-data research |
+| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Off | All Members create & reply | `OLMSP` open-spec RFCs ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/)), `[C#]`-cited posts across any platform, MCP agent workflows, Data API scripts, and open-data research |
 
 ### 3.3. Canonical Tag Taxonomy
 

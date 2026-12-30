@@ -33,7 +33,7 @@ export const NAVIGATION: Record<LocaleKey, LocaleNavigation> = {
       { label: 'Public Roadmap', href: '/guide/roadmap' },
     ],
     communityExternalLinks: [
-      { label: 'OLMSP Standard Portal ↗', href: 'https://olmsp.pages.dev/', external: true },
+      { label: 'OLMSP Standard Portal ↗', href: 'https://olmsp.artanovskaya.com/', external: true },
       { label: 'OLMSP GitHub Repo ↗', href: 'https://github.com/OLMSP/OLMSP', external: true },
       { label: 'ARTANOVSKAYA Community ↗', href: 'https://community.artanovskaya.com', external: true },
       { label: 'ARTANOVSKAYA Education ↗', href: 'https://www.artanovskaya.com/', external: true },
@@ -61,7 +61,7 @@ export const NAVIGATION: Record<LocaleKey, LocaleNavigation> = {
       { label: 'Публичный Roadmap', href: '/ru/guide/roadmap' },
     ],
     communityExternalLinks: [
-      { label: 'Портал стандарта OLMSP ↗', href: 'https://olmsp.pages.dev/', external: true },
+      { label: 'Портал стандарта OLMSP ↗', href: 'https://olmsp.artanovskaya.com/', external: true },
       { label: 'GitHub стандарта OLMSP ↗', href: 'https://github.com/OLMSP/OLMSP', external: true },
       { label: 'ARTANOVSKAYA Community ↗', href: 'https://community.artanovskaya.com', external: true },
       { label: 'Обучение ARTANOVSKAYA ↗', href: 'https://www.artanovskaya.com/', external: true },

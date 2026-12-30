@@ -27,7 +27,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 | **Сообщество (Discourse)** | `https://community.artanovskaya.com` |
 | **Официальный LinkedIn** | `https://www.linkedin.com/in/artanovskaya/` |
 | **Портал поддержки** | `https://support.artanovskaya.com/` |
-| **Портал стандарта OLMSP** | `https://olmsp.pages.dev/` (независимая документация стандарта, Docusaurus) |
+| **Портал стандарта OLMSP** | `https://olmsp.artanovskaya.com/` (независимая документация стандарта, Docusaurus) |
 | **Репозиторий спецификации OLMSP** | `https://github.com/OLMSP/OLMSP` (инициализирован; ожидается открытие Public) |
 | **Публичный MCP-эндпоинт** | `POST https://career.artanovskaya.com/api/mcp` (13 read-only инструментов, без авторизации) |
 | **Тарифы Data API** | `GET https://career.artanovskaya.com/api/data/v1/plans` |
@@ -55,7 +55,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 | **Роль B: Инженерный агент ядра** | Поставлять тонкие горизонтальные срезы по порядку: качество данных (`Q-1..Q-4`), навигатор и ядро OLMSP (`NAV-1..NAV-4`, `OLMSP-1`, `OLMSP-2`), экосистема OLMSP, реестр и личный кабинет (`STD-1..STD-4`, `OLMSP-3`, `OLMSP-4`, `SRC-1`, `MY-1..MY-4`) и коннекторы (`CON-1..CON-4`) | 1. `/agent-manifest.json` <br>2. [Дорожная карта](/ru/guide/roadmap) (`Контракт исполнения`) <br>3. [Ядро и коннекторы](/ru/guide/ingestion-architecture) и [Рубрика источников](/ru/guide/source-rubric) | Кодовая база платформы `career.artanovskaya.com` |
 | **Роль C: Агент карьеры, найма и OLMSP (MCP)** (`career_hiring_standard_mcp_agent`) | Консультировать специалистов по переходам, помогать HR/ATS-командам с внешними якорями спроса и навыками, проверять компании/роли и готовить `[C#]`-выводы для любых площадок | 1. Раздел 4 ниже <br>2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br>3. [Руководство по MCP](/ru/developers/mcp-guide) | `POST https://career.artanovskaya.com/api/mcp` |
 | **Роль D: Агент поддержки документации** | Держать в синхронизации EN/RU страницы, `site-map.mjs`, `llms.txt`, `llms-full.txt` и `agent-manifest.json` | 1. [Конституция, Статья IV](/ru/guide/governance) <br>2. [Roadmap](/ru/guide/roadmap) (`Synced App Commit`) | Репозиторий `labourlens.artanovskaya.com` (`docs:llms`, `docs:check`, `docs:build`, `docs:smoke`) |
-| **Роль E: Агент стандарта и документации OLMSP** (`olmsp_standard_agent`) | Разрабатывать спецификацию `OLMSP v0.1`, JSON-схемы (`OLMSP-1..OLMSP-4`), мосты совместимости и Docusaurus-портал без закрытого кода LabourLens | 1. `/agent-manifest.json` <br> 2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br> 3. [Дорожная карта](/ru/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.pages.dev/` |
+| **Роль E: Агент стандарта и документации OLMSP** (`olmsp_standard_agent`) | Разрабатывать спецификацию `OLMSP v0.1`, JSON-схемы (`OLMSP-1..OLMSP-4`), мосты совместимости и Docusaurus-портал без закрытого кода LabourLens | 1. `/agent-manifest.json` <br> 2. [Открытый протокол OLMSP](/ru/guide/olmsp-standard) <br> 3. [Дорожная карта](/ru/guide/roadmap) (`OLMSP-1..OLMSP-4`) | `https://github.com/OLMSP/OLMSP` → `https://olmsp.artanovskaya.com/` |
 
 ---
 
@@ -87,7 +87,7 @@ description: "Машиночитаемый протокол для ИИ-аген
 | 3 | **Roadmap & Feature Voting** | `roadmap-voting` | `4F46E5` | **ВКЛ** | Создают и голосуют все | RFC на новые модули, страны, профессии O\*NET-SOC, отрасли и компании (обязателен North Star Gate) |
 | 4 | **Source Nominations & Audits** | `source-nominations` | `0369A1` | **ВКЛ** | Создают и голосуют все | Номинация новых лент по 100-балльной рубрике + подача **Source Challenge** против шумных источников |
 | 5 | **Methodology & Data Corrections** | `methodology-audits` | `B45309` | Выкл | Создают и отвечают все | Ложные совпадения компаний/профессий, аудит макро-якорей, проверка цитат `[C#]` и калибровка индексов |
-| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Выкл | Создают и отвечают все | RFC открытой спецификации `OLMSP` ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · [olmsp.pages.dev](https://olmsp.pages.dev/)), `[C#]`-публикации на любых площадках, сценарии MCP-агентов, скрипты Data API и открытые исследования |
+| 6 | **OLMSP, Creators, API & MCP** | `standard-api-mcp` | `7C3AED` | Выкл | Создают и отвечают все | RFC открытой спецификации `OLMSP` ([`OLMSP/OLMSP`](https://github.com/OLMSP/OLMSP) · [olmsp.artanovskaya.com](https://olmsp.artanovskaya.com/)), `[C#]`-публикации на любых площадках, сценарии MCP-агентов, скрипты Data API и открытые исследования |
 
 ### 3.3. Каноническая таксономия тегов
 

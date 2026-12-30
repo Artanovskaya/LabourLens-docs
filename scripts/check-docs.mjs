@@ -298,14 +298,14 @@ if (!fs.existsSync(path.join(root, "public/agent-manifest.json")) || readText("p
     if (parsed?.open_standard_spec?.acronym !== "OLMSP") {
       errors.push(`public/agent-manifest.json: open_standard_spec.acronym must be 'OLMSP' (got '${parsed?.open_standard_spec?.acronym}')`);
     }
-    if (parsed?.open_standard_spec?.spec_docs_url !== "https://olmsp.pages.dev") {
-      errors.push(`public/agent-manifest.json: open_standard_spec.spec_docs_url must be 'https://olmsp.pages.dev'`);
+    if (parsed?.open_standard_spec?.spec_docs_url !== "https://olmsp.artanovskaya.com") {
+      errors.push(`public/agent-manifest.json: open_standard_spec.spec_docs_url must be 'https://olmsp.artanovskaya.com'`);
     }
     if (parsed?.open_standard_spec?.spec_repo !== "https://github.com/OLMSP/OLMSP") {
       errors.push(`public/agent-manifest.json: open_standard_spec.spec_repo must be 'https://github.com/OLMSP/OLMSP'`);
     }
-    if (parsed?.official_urls?.olmsp_docs !== "https://olmsp.pages.dev/") {
-      errors.push(`public/agent-manifest.json: official_urls.olmsp_docs must be 'https://olmsp.pages.dev/'`);
+    if (parsed?.official_urls?.olmsp_docs !== "https://olmsp.artanovskaya.com/") {
+      errors.push(`public/agent-manifest.json: official_urls.olmsp_docs must be 'https://olmsp.artanovskaya.com/'`);
     }
   } catch (err) {
     errors.push(`public/agent-manifest.json: invalid JSON (${err.message})`);

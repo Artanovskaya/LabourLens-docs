@@ -4,7 +4,7 @@ export const ARTANOVSKAYA_URL = "https://www.artanovskaya.com";
 export const COMMUNITY_URL = "https://community.artanovskaya.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/artanovskaya/";
 export const SUPPORT_URL = "https://support.artanovskaya.com";
-export const OLMSP_DOCS_URL = "https://olmsp.pages.dev";
+export const OLMSP_DOCS_URL = "https://olmsp.artanovskaya.com";
 export const OLMSP_REPO_URL = "https://github.com/OLMSP/OLMSP";
 
 export const EN_SECTIONS = [
