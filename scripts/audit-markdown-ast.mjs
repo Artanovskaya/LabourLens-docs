@@ -69,11 +69,27 @@ export function validateFrontmatterInventory(observedSource, observedTarget, map
   if (observedSource.totalPages !== mapping.sourceInventory.totalPages) {
     errors.push(`observedSource.totalPages expected ${mapping.sourceInventory.totalPages}, got ${observedSource.totalPages}`);
   }
+  if (observedSource.enumeratedFileCount !== undefined) {
+    if (observedSource.enumeratedFileCount !== mapping.sourceInventory.totalPages) {
+      errors.push(`observedSource.enumeratedFileCount expected ${mapping.sourceInventory.totalPages}, got ${observedSource.enumeratedFileCount}`);
+    }
+    if (observedSource.totalPages !== observedSource.enumeratedFileCount) {
+      errors.push(`observedSource.totalPages (${observedSource.totalPages}) !== enumeratedFileCount (${observedSource.enumeratedFileCount})`);
+    }
+  }
   if (observedSource.totalPages !== observedSource.contentPages + observedSource.splashPages) {
     errors.push(`observedSource.totalPages (${observedSource.totalPages}) !== contentPages + splashPages (${observedSource.contentPages + observedSource.splashPages})`);
   }
   if (observedTarget.totalPages !== mapping.targetInventory.totalPages) {
     errors.push(`observedTarget.totalPages expected ${mapping.targetInventory.totalPages}, got ${observedTarget.totalPages}`);
+  }
+  if (observedTarget.enumeratedFileCount !== undefined) {
+    if (observedTarget.enumeratedFileCount !== mapping.targetInventory.totalPages) {
+      errors.push(`observedTarget.enumeratedFileCount expected ${mapping.targetInventory.totalPages}, got ${observedTarget.enumeratedFileCount}`);
+    }
+    if (observedTarget.totalPages !== observedTarget.enumeratedFileCount) {
+      errors.push(`observedTarget.totalPages (${observedTarget.totalPages}) !== enumeratedFileCount (${observedTarget.enumeratedFileCount})`);
+    }
   }
   if (observedTarget.totalPages !== observedTarget.contentPages + observedTarget.splashPages) {
     errors.push(`observedTarget.totalPages (${observedTarget.totalPages}) !== contentPages + splashPages (${observedTarget.contentPages + observedTarget.splashPages})`);
@@ -232,6 +248,150 @@ function walkSource(dir, out = []) {
     else if (entry.isFile() && entry.name.endsWith('.md')) out.push(full);
   }
   return out.sort();
+}
+
+export function walkTarget(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkTarget(full, out);
+    else if (entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx'))) out.push(full);
+  }
+  return out.sort();
+}
+
+export function targetRelToRoute(rel) {
+  if (rel === 'index.md' || rel === 'index.mdx') return '/';
+  if (rel === 'ru/index.md' || rel === 'ru/index.mdx') return '/ru/';
+  return '/' + rel.replace(/\.(md|mdx)$/, '');
+}
+
+export function enumerateSourceInventory(docsDir) {
+  const sourceFiles = walkSource(docsDir);
+  const incCounts = (map, keys) => {
+    for (const k of keys) map[k] = (map[k] || 0) + 1;
+  };
+  const inv = {
+    enumeratedFileCount: sourceFiles.length,
+    totalPages: sourceFiles.length,
+    contentPages: 0,
+    splashPages: 0,
+    splashActionTotal: 0,
+    splashActionsPerPage: {},
+    splashFeatureTotal: 0,
+    splashFeaturesPerPage: {},
+    contentKeyCounts: {},
+    splashKeyCounts: {},
+    splashHeroKeyCounts: {},
+    splashActionKeyCounts: {},
+    splashFeatureKeyCounts: {},
+    files: [],
+    byRoute: new Map(),
+  };
+
+  for (const absPath of sourceFiles) {
+    const rel = path.relative(docsDir, absPath).replace(/\\/g, '/');
+    const route = relToRoute(rel);
+    const raw = fs.readFileSync(absPath, 'utf8');
+    const { fm } = splitFm(raw);
+    const observedPageType = fm.layout === 'home' ? 'splash' : 'content';
+    const keys = Object.keys(fm).sort();
+
+    inv.files.push(rel);
+    inv.byRoute.set(route, { rel, absPath, observedPageType });
+
+    if (observedPageType === 'splash') {
+      inv.splashPages++;
+      const actions = Array.isArray(fm.hero?.actions) ? fm.hero.actions : [];
+      const features = Array.isArray(fm.features) ? fm.features : [];
+      inv.splashActionTotal += actions.length;
+      inv.splashActionsPerPage[route] = actions.length;
+      inv.splashFeatureTotal += features.length;
+      inv.splashFeaturesPerPage[route] = features.length;
+      incCounts(inv.splashKeyCounts, keys);
+      if (isPlainObject(fm.hero)) incCounts(inv.splashHeroKeyCounts, Object.keys(fm.hero).sort());
+      for (const a of actions) {
+        if (isPlainObject(a)) incCounts(inv.splashActionKeyCounts, Object.keys(a).sort());
+      }
+      for (const f of features) {
+        if (isPlainObject(f)) incCounts(inv.splashFeatureKeyCounts, Object.keys(f).sort());
+      }
+    } else {
+      inv.contentPages++;
+      incCounts(inv.contentKeyCounts, keys);
+    }
+  }
+
+  return inv;
+}
+
+export function enumerateTargetInventory(starlightDir) {
+  const targetFiles = walkTarget(starlightDir);
+  const incCounts = (map, keys) => {
+    for (const k of keys) map[k] = (map[k] || 0) + 1;
+  };
+  const inv = {
+    enumeratedFileCount: targetFiles.length,
+    totalPages: targetFiles.length,
+    mdCount: 0,
+    mdxCount: 0,
+    contentPages: 0,
+    splashPages: 0,
+    splashActionTotal: 0,
+    splashActionsPerPage: {},
+    splashCardGridTotal: 0,
+    splashCardGridPerPage: {},
+    contentKeyCounts: {},
+    splashKeyCounts: {},
+    splashHeroKeyCounts: {},
+    splashActionKeyCounts: {},
+    files: [],
+    duplicateTargetRoutes: [],
+    byRoute: new Map(),
+  };
+
+  for (const absPath of targetFiles) {
+    const rel = path.relative(starlightDir, absPath).replace(/\\/g, '/');
+    const route = targetRelToRoute(rel);
+    if (rel.endsWith('.mdx')) inv.mdxCount++;
+    else inv.mdCount++;
+
+    const raw = fs.readFileSync(absPath, 'utf8');
+    const { fm, body } = splitFm(raw);
+    const observedPageType = fm.template === 'splash' ? 'splash' : 'content';
+    const keys = Object.keys(fm).sort();
+
+    inv.files.push(rel);
+    if (inv.byRoute.has(route)) {
+      inv.duplicateTargetRoutes.push({
+        route,
+        existingFile: inv.byRoute.get(route).rel,
+        duplicateFile: rel,
+      });
+    } else {
+      inv.byRoute.set(route, { rel, absPath, observedPageType });
+    }
+
+    if (observedPageType === 'splash') {
+      inv.splashPages++;
+      const actions = Array.isArray(fm.hero?.actions) ? fm.hero.actions : [];
+      const cards = extractTargetCardGrid(body);
+      inv.splashActionTotal += actions.length;
+      inv.splashActionsPerPage[route] = actions.length;
+      inv.splashCardGridTotal += cards.length;
+      inv.splashCardGridPerPage[route] = cards.length;
+      incCounts(inv.splashKeyCounts, keys);
+      if (isPlainObject(fm.hero)) incCounts(inv.splashHeroKeyCounts, Object.keys(fm.hero).sort());
+      for (const a of actions) {
+        if (isPlainObject(a)) incCounts(inv.splashActionKeyCounts, Object.keys(a).sort());
+      }
+    } else {
+      inv.contentPages++;
+      incCounts(inv.contentKeyCounts, keys);
+    }
+  }
+
+  return inv;
 }
 
 function splitFm(raw) {
@@ -1213,69 +1373,87 @@ export function runFullAstAudit(outPath = null) {
   }
   const enRuParitySchemaAssertion = assertEnRuParitySchema(enRuParity);
 
-  const incCounts = (map, keys) => {
-    for (const k of keys) map[k] = (map[k] || 0) + 1;
-  };
-  const observedSource = {
-    totalPages: perPageResults.length,
-    contentPages: 0,
-    splashPages: 0,
-    splashActionTotal: 0,
-    splashActionsPerPage: {},
-    splashFeatureTotal: 0,
-    splashFeaturesPerPage: {},
-    contentKeyCounts: {},
-    splashKeyCounts: {},
-    splashHeroKeyCounts: {},
-    splashActionKeyCounts: {},
-    splashFeatureKeyCounts: {},
-  };
-  const observedTarget = {
-    totalPages: perPageResults.length,
-    contentPages: 0,
-    splashPages: 0,
-    splashActionTotal: 0,
-    splashActionsPerPage: {},
-    splashCardGridTotal: 0,
-    splashCardGridPerPage: {},
-    contentKeyCounts: {},
-    splashKeyCounts: {},
-    splashHeroKeyCounts: {},
-    splashActionKeyCounts: {},
-  };
+  const sourceInv = enumerateSourceInventory(docsDir);
+  const targetInv = enumerateTargetInventory(starlightDir);
 
-  for (const p of perPageResults) {
-    const fv = p.frontmatterValidation;
-    if (!fv) continue;
-    if (fv.observedSourcePageType === 'splash') {
-      observedSource.splashPages++;
-      observedSource.splashActionTotal += fv.sourceActionCount;
-      observedSource.splashActionsPerPage[p.route] = fv.sourceActionCount;
-      observedSource.splashFeatureTotal += fv.sourceFeatureCount;
-      observedSource.splashFeaturesPerPage[p.route] = fv.sourceFeatureCount;
-      incCounts(observedSource.splashKeyCounts, fv.sourceKeys);
-      incCounts(observedSource.splashHeroKeyCounts, fv.sourceHeroKeys);
-      for (const kl of fv.sourceActionKeyLists) incCounts(observedSource.splashActionKeyCounts, kl);
-      for (const kl of fv.sourceFeatureKeyLists) incCounts(observedSource.splashFeatureKeyCounts, kl);
-    } else {
-      observedSource.contentPages++;
-      incCounts(observedSource.contentKeyCounts, fv.sourceKeys);
-    }
+  const pairedRoutes = [];
+  const missingTargetFiles = [];
+  const unpairedTargetFiles = [];
 
-    if (fv.observedTargetPageType === 'splash') {
-      observedTarget.splashPages++;
-      observedTarget.splashActionTotal += fv.targetActionCount;
-      observedTarget.splashActionsPerPage[p.route] = fv.targetActionCount;
-      observedTarget.splashCardGridTotal += fv.targetCardGridCount;
-      observedTarget.splashCardGridPerPage[p.route] = fv.targetCardGridCount;
-      incCounts(observedTarget.splashKeyCounts, fv.targetKeys);
-      incCounts(observedTarget.splashHeroKeyCounts, fv.targetHeroKeys);
-      for (const kl of fv.targetActionKeyLists) incCounts(observedTarget.splashActionKeyCounts, kl);
+  for (const [route, srcMeta] of sourceInv.byRoute.entries()) {
+    if (targetInv.byRoute.has(route)) {
+      pairedRoutes.push(route);
     } else {
-      observedTarget.contentPages++;
-      incCounts(observedTarget.contentKeyCounts, fv.targetKeys);
+      missingTargetFiles.push({ file: srcMeta.rel, route, observedPageType: srcMeta.observedPageType });
     }
   }
+  for (const [route, tgtMeta] of targetInv.byRoute.entries()) {
+    if (!sourceInv.byRoute.has(route)) {
+      unpairedTargetFiles.push({ file: tgtMeta.rel, route, observedPageType: tgtMeta.observedPageType });
+    }
+  }
+  pairedRoutes.sort();
+
+  const sourceTargetPairing = {
+    sourceCount: sourceInv.totalPages,
+    targetCount: targetInv.totalPages,
+    pairedCount: pairedRoutes.length,
+    pairedRoutes,
+    unpairedTargetFiles,
+    missingTargetFiles,
+    duplicateTargetRoutes: targetInv.duplicateTargetRoutes,
+    passed:
+      unpairedTargetFiles.length === 0 &&
+      missingTargetFiles.length === 0 &&
+      targetInv.duplicateTargetRoutes.length === 0 &&
+      pairedRoutes.length === FRONTMATTER_SEMANTIC_MAPPING.sourceInventory.totalPages &&
+      sourceInv.totalPages === targetInv.totalPages,
+  };
+
+  for (const unpaired of unpairedTargetFiles) {
+    unexplainedDiffs.push({
+      file: unpaired.file,
+      dim: 'targetInventory',
+      message: `Unpaired target file with no source counterpart: ${unpaired.file} (route=${unpaired.route})`,
+    });
+  }
+  for (const dup of targetInv.duplicateTargetRoutes) {
+    unexplainedDiffs.push({
+      file: dup.duplicateFile,
+      dim: 'targetInventory',
+      message: `Duplicate target route ${dup.route}: ${dup.existingFile} and ${dup.duplicateFile}`,
+    });
+  }
+
+  const observedSource = {
+    enumeratedFileCount: sourceInv.enumeratedFileCount,
+    totalPages: sourceInv.totalPages,
+    contentPages: sourceInv.contentPages,
+    splashPages: sourceInv.splashPages,
+    splashActionTotal: sourceInv.splashActionTotal,
+    splashActionsPerPage: sourceInv.splashActionsPerPage,
+    splashFeatureTotal: sourceInv.splashFeatureTotal,
+    splashFeaturesPerPage: sourceInv.splashFeaturesPerPage,
+    contentKeyCounts: sourceInv.contentKeyCounts,
+    splashKeyCounts: sourceInv.splashKeyCounts,
+    splashHeroKeyCounts: sourceInv.splashHeroKeyCounts,
+    splashActionKeyCounts: sourceInv.splashActionKeyCounts,
+    splashFeatureKeyCounts: sourceInv.splashFeatureKeyCounts,
+  };
+  const observedTarget = {
+    enumeratedFileCount: targetInv.enumeratedFileCount,
+    totalPages: targetInv.totalPages,
+    contentPages: targetInv.contentPages,
+    splashPages: targetInv.splashPages,
+    splashActionTotal: targetInv.splashActionTotal,
+    splashActionsPerPage: targetInv.splashActionsPerPage,
+    splashCardGridTotal: targetInv.splashCardGridTotal,
+    splashCardGridPerPage: targetInv.splashCardGridPerPage,
+    contentKeyCounts: targetInv.contentKeyCounts,
+    splashKeyCounts: targetInv.splashKeyCounts,
+    splashHeroKeyCounts: targetInv.splashHeroKeyCounts,
+    splashActionKeyCounts: targetInv.splashActionKeyCounts,
+  };
 
   const inventoryValidation = validateFrontmatterInventory(observedSource, observedTarget, FRONTMATTER_SEMANTIC_MAPPING);
   for (const err of inventoryValidation.errors) {
@@ -1291,6 +1469,26 @@ export function runFullAstAudit(outPath = null) {
     inventoryValidation,
   };
 
+  const sourceInventoryEnumeration = {
+    totalPages: sourceInv.totalPages,
+    enumeratedFileCount: sourceInv.enumeratedFileCount,
+    contentPages: sourceInv.contentPages,
+    splashPages: sourceInv.splashPages,
+    filesCount: sourceInv.files.length,
+    files: sourceInv.files,
+  };
+  const targetInventoryEnumeration = {
+    totalPages: targetInv.totalPages,
+    enumeratedFileCount: targetInv.enumeratedFileCount,
+    mdCount: targetInv.mdCount,
+    mdxCount: targetInv.mdxCount,
+    contentPages: targetInv.contentPages,
+    splashPages: targetInv.splashPages,
+    duplicateTargetRoutes: targetInv.duplicateTargetRoutes,
+    filesCount: targetInv.files.length,
+    files: targetInv.files,
+  };
+
   const lowInDegreeAfter = {
     '/guide/why-labourlens': linkGraph.get('/guide/why-labourlens'),
     '/guide/use-cases': linkGraph.get('/guide/use-cases'),
@@ -1304,6 +1502,10 @@ export function runFullAstAudit(outPath = null) {
     checkedPages: sourceFiles.length,
     passed:
       sourceFiles.length === 54 &&
+      observedSource.totalPages === 54 &&
+      observedTarget.totalPages === 54 &&
+      perPageResults.length === 54 &&
+      sourceTargetPairing.passed === true &&
       unexplainedDiffs.length === 0 &&
       perPageResults.every((p) => p.counts.frontmatterValid === true) &&
       frontmatterSummary.inventoryValidation.passed === true &&
@@ -1322,6 +1524,9 @@ export function runFullAstAudit(outPath = null) {
     unexplainedDiffs,
     frontmatterMapping: FRONTMATTER_SEMANTIC_MAPPING,
     frontmatterSummary,
+    sourceInventoryEnumeration,
+    targetInventoryEnumeration,
+    sourceTargetPairing,
     cardGridComparison,
     perPageResults,
     intentionalTransformations,
@@ -1354,6 +1559,30 @@ if (isCli) {
     passed: result.passed,
     unexplainedDiffCount: result.unexplainedDiffCount,
     unexplainedDiffs: result.unexplainedDiffs,
+    sourceInventoryEnumeration: {
+      totalPages: result.sourceInventoryEnumeration.totalPages,
+      enumeratedFileCount: result.sourceInventoryEnumeration.enumeratedFileCount,
+      contentPages: result.sourceInventoryEnumeration.contentPages,
+      splashPages: result.sourceInventoryEnumeration.splashPages,
+    },
+    targetInventoryEnumeration: {
+      totalPages: result.targetInventoryEnumeration.totalPages,
+      enumeratedFileCount: result.targetInventoryEnumeration.enumeratedFileCount,
+      mdCount: result.targetInventoryEnumeration.mdCount,
+      mdxCount: result.targetInventoryEnumeration.mdxCount,
+      contentPages: result.targetInventoryEnumeration.contentPages,
+      splashPages: result.targetInventoryEnumeration.splashPages,
+      duplicateTargetRoutes: result.targetInventoryEnumeration.duplicateTargetRoutes,
+    },
+    sourceTargetPairing: {
+      sourceCount: result.sourceTargetPairing.sourceCount,
+      targetCount: result.sourceTargetPairing.targetCount,
+      pairedCount: result.sourceTargetPairing.pairedCount,
+      unpairedTargetFiles: result.sourceTargetPairing.unpairedTargetFiles,
+      missingTargetFiles: result.sourceTargetPairing.missingTargetFiles,
+      duplicateTargetRoutes: result.sourceTargetPairing.duplicateTargetRoutes,
+      passed: result.sourceTargetPairing.passed,
+    },
     frontmatterSummary: result.frontmatterSummary,
     cardGridMatched: result.cardGridComparison.filter((c) => c.matched).length,
     cardGridTotal: result.cardGridComparison.length,

@@ -499,6 +499,186 @@ cardNegResults.push(
   });
 }
 
+// ---------------------------------------------------------------------------
+// Independent Inventory Negative Suite (5 cases)
+// ---------------------------------------------------------------------------
+const indepNegResults = [];
+
+// INDEP-1. add_unpaired_target_content_page
+{
+  const rel = 'src/content/docs/guide/__unpaired-content-test.md';
+  const abs = path.resolve(rel);
+  try {
+    fs.writeFileSync(
+      abs,
+      `---\ntitle: Unpaired Content Test\ndescription: "Synthetic unpaired Starlight content page with description >= 60 chars for C5-T7-REM."\n---\n\nUnpaired test body.\n`,
+      'utf8'
+    );
+    const { exitCode, parsed } = runAuditCli();
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    const unpaired = parsed?.sourceTargetPairing?.unpairedTargetFiles || [];
+    indepNegResults.push({
+      name: 'add_unpaired_target_content_page',
+      file: rel,
+      exitCode,
+      observedTargetTotalPages: parsed?.frontmatterSummary?.observedTarget?.totalPages,
+      detectedDims: dims,
+      unpairedTargetFiles: unpaired,
+      passed:
+        exitCode === 1 &&
+        dims.includes('targetInventory') &&
+        dims.includes('frontmatterInventory') &&
+        parsed?.frontmatterSummary?.observedTarget?.totalPages === 55 &&
+        unpaired.some((u) => u.file === 'guide/__unpaired-content-test.md'),
+    });
+  } finally {
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
+}
+
+// INDEP-2. add_unpaired_target_splash_like_page
+{
+  const rel = 'src/content/docs/__unpaired-splash-test.mdx';
+  const abs = path.resolve(rel);
+  try {
+    fs.writeFileSync(
+      abs,
+      `---\ntitle: Unpaired Splash Test\ndescription: "Synthetic unpaired Starlight splash page with description >= 60 chars for C5-T7-REM."\ntemplate: splash\nhero:\n  title: Unpaired Splash\n  tagline: Synthetic splash tagline\n  actions:\n    - text: Open\n      link: /guide/overview\n      variant: primary\n---\n\nUnpaired splash body.\n`,
+      'utf8'
+    );
+    const { exitCode, parsed } = runAuditCli();
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    indepNegResults.push({
+      name: 'add_unpaired_target_splash_like_page',
+      file: rel,
+      exitCode,
+      observedTargetTotalPages: parsed?.frontmatterSummary?.observedTarget?.totalPages,
+      observedTargetSplashPages: parsed?.frontmatterSummary?.observedTarget?.splashPages,
+      detectedDims: dims,
+      passed:
+        exitCode === 1 &&
+        parsed?.frontmatterSummary?.observedTarget?.totalPages === 55 &&
+        parsed?.frontmatterSummary?.observedTarget?.splashPages === 3 &&
+        dims.includes('targetInventory') &&
+        dims.includes('frontmatterInventory'),
+    });
+  } finally {
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
+}
+
+// INDEP-3. remove_target_page
+{
+  const rel = 'src/content/docs/guide/glossary.md';
+  const abs = path.resolve(rel);
+  const backup = fs.readFileSync(abs, 'utf8');
+  try {
+    fs.unlinkSync(abs);
+    const { exitCode, parsed } = runAuditCli();
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    const missing = parsed?.sourceTargetPairing?.missingTargetFiles || [];
+    indepNegResults.push({
+      name: 'remove_target_page',
+      file: rel,
+      exitCode,
+      observedSourceTotalPages: parsed?.frontmatterSummary?.observedSource?.totalPages,
+      observedTargetTotalPages: parsed?.frontmatterSummary?.observedTarget?.totalPages,
+      detectedDims: dims,
+      missingTargetFiles: missing,
+      passed:
+        exitCode === 1 &&
+        parsed?.frontmatterSummary?.observedTarget?.totalPages === 53 &&
+        parsed?.frontmatterSummary?.observedSource?.totalPages === 54 &&
+        dims.includes('existence') &&
+        dims.includes('frontmatterInventory') &&
+        missing.some((m) => m.file === 'guide/glossary.md'),
+    });
+  } finally {
+    fs.writeFileSync(abs, backup, 'utf8');
+  }
+}
+
+// INDEP-4. add_unpaired_source_page
+{
+  const rel = 'docs/guide/__unpaired-source-test.md';
+  const abs = path.resolve(rel);
+  try {
+    fs.writeFileSync(
+      abs,
+      `---\ndescription: "Synthetic unpaired VitePress source page with description >= 60 chars for C5-T7-REM."\n---\n\n# Unpaired Source Test\n\nBody.\n`,
+      'utf8'
+    );
+    const { exitCode, parsed } = runAuditCli();
+    const dims = Array.from(new Set((parsed?.unexplainedDiffs || []).map((d) => d.dim)));
+    indepNegResults.push({
+      name: 'add_unpaired_source_page',
+      file: rel,
+      exitCode,
+      observedSourceTotalPages: parsed?.frontmatterSummary?.observedSource?.totalPages,
+      observedTargetTotalPages: parsed?.frontmatterSummary?.observedTarget?.totalPages,
+      detectedDims: dims,
+      passed:
+        exitCode === 1 &&
+        parsed?.frontmatterSummary?.observedSource?.totalPages === 55 &&
+        parsed?.frontmatterSummary?.observedTarget?.totalPages === 54 &&
+        dims.includes('existence') &&
+        dims.includes('frontmatterInventory'),
+    });
+  } finally {
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
+}
+
+// INDEP-5. independent_target_total_mismatch
+{
+  const validSource = {
+    enumeratedFileCount: 54,
+    totalPages: 54,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 6,
+    splashActionsPerPage: { '/': 3, '/ru/': 3 },
+    splashFeatureTotal: 8,
+    splashFeaturesPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52 },
+    splashKeyCounts: { description: 2, features: 2, hero: 2, layout: 2 },
+    splashHeroKeyCounts: { actions: 2, name: 2, tagline: 2, text: 2 },
+    splashActionKeyCounts: { link: 6, text: 6, theme: 6 },
+    splashFeatureKeyCounts: { details: 8, link: 8, title: 8 },
+  };
+  const baseTarget = {
+    enumeratedFileCount: 54,
+    totalPages: 55,
+    contentPages: 52,
+    splashPages: 2,
+    splashActionTotal: 6,
+    splashActionsPerPage: { '/': 3, '/ru/': 3 },
+    splashCardGridTotal: 8,
+    splashCardGridPerPage: { '/': 4, '/ru/': 4 },
+    contentKeyCounts: { description: 52, title: 52 },
+    splashKeyCounts: { description: 2, hero: 2, template: 2, title: 2 },
+    splashHeroKeyCounts: { actions: 2, tagline: 2, title: 2 },
+    splashActionKeyCounts: { link: 6, text: 6, variant: 6 },
+  };
+  const resA = validateFrontmatterInventory(validSource, baseTarget, FRONTMATTER_SEMANTIC_MAPPING);
+  const resB = validateFrontmatterInventory(
+    validSource,
+    { ...baseTarget, totalPages: 54, enumeratedFileCount: 55 },
+    FRONTMATTER_SEMANTIC_MAPPING
+  );
+  indepNegResults.push({
+    name: 'independent_target_total_mismatch',
+    mode: 'direct-inventory-call',
+    subcaseA_errors: resA.errors,
+    subcaseB_errors: resB.errors,
+    passed:
+      resA.passed === false &&
+      resA.errors.some((e) => e.includes('observedTarget.')) &&
+      resB.passed === false &&
+      resB.errors.some((e) => e.includes('observedTarget.')),
+  });
+}
+
 // Verify zero leftover modifications in docs/ and src/content/docs/
 execFileSync('git', ['diff', '--quiet', 'docs/', 'src/content/docs/']);
 const cleanStatusOut = execFileSync(
@@ -513,6 +693,7 @@ if (cleanStatusOut.trim().length > 0) {
 const all8Passed = results.length === 8 && results.every((r) => r.passed);
 const all11FmPassed = fmNegResults.length === 11 && fmNegResults.every((r) => r.passed);
 const all5CardPassed = cardNegResults.length === 5 && cardNegResults.every((r) => r.passed);
+const all5IndepPassed = indepNegResults.length === 5 && indepNegResults.every((r) => r.passed);
 const output = {
   totalCases: results.length,
   all8Passed,
@@ -526,6 +707,11 @@ const output = {
     totalCases: cardNegResults.length,
     allPassed: all5CardPassed,
     results: cardNegResults,
+  },
+  independentInventoryNegativeSuite: {
+    totalCases: indepNegResults.length,
+    allPassed: all5IndepPassed,
+    results: indepNegResults,
   },
   cleanTreeVerified: true,
   governance: {
@@ -542,4 +728,4 @@ if (outPath) {
 }
 
 console.log(JSON.stringify(output, null, 2));
-if (!all8Passed || !all11FmPassed || !all5CardPassed) process.exit(1);
+if (!all8Passed || !all11FmPassed || !all5CardPassed || !all5IndepPassed) process.exit(1);
