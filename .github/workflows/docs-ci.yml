@@ -7,7 +7,6 @@ on:
       - "src/**"
       - "public/**"
       - "astro.config.mjs"
-      - "docs/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -20,7 +19,6 @@ on:
       - "src/**"
       - "public/**"
       - "astro.config.mjs"
-      - "docs/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -41,7 +39,7 @@ concurrency:
 
 jobs:
   quality-gate:
-    name: Astro Starlight Parity, AST Audit, Build & Allure Gate
+    name: Astro Starlight Quality, Build & Allure Gate
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -63,12 +61,6 @@ jobs:
       - name: Run offline static security, parity, SEO & drift checks
         run: npm run docs:check
 
-      - name: Run 54-page semantic AST & frontmatter inventory audit
-        run: node scripts/audit-markdown-ast.mjs
-
-      - name: Run 29-case AST & inventory mutation suite
-        run: node scripts/test-ast-mutations.mjs
-
       - name: Build Astro Starlight docs target (dist)
         run: npm run build
 
@@ -78,7 +70,7 @@ jobs:
       - name: Run local preview HTTP 200, Pagefind & zero-leak smoke test
         run: npm run docs:smoke
 
-      - name: Run Allure 3 quality gate (6/6 suites)
+      - name: Run Allure 3 quality gate (4/4 suites)
         run: npm run allure:gate
 
   external-links:

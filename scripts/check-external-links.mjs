@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const docsDir = path.join(root, "docs");
+const docsDir = path.join(root, "src/content/docs");
 const skipSelfPages = process.argv.includes("--skip-self-pages");
 const liveOnly = process.argv.includes("--live-only");
 
@@ -18,22 +18,23 @@ const PENDING_PUBLIC_URLS = new Set(["https://github.com/OLMSP/OLMSP"]);
 
 function walkMarkdown(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".vitepress") || entry.name === "node_modules") continue;
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkMarkdown(full, out);
-    else if (entry.name.endsWith(".md")) out.push(full);
+    else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) out.push(full);
   }
   return out.sort();
 }
 
 const scanFiles = [
   path.join(root, "README.md"),
-  path.join(docsDir, ".vitepress/config.mts"),
-  path.join(docsDir, ".vitepress/site-map.mjs"),
-  path.join(docsDir, "public/llms.txt"),
-  path.join(docsDir, "public/llms-full.txt"),
-  path.join(docsDir, "public/agent-manifest.json"),
-  path.join(docsDir, "public/robots.txt"),
+  path.join(root, "astro.config.mjs"),
+  path.join(root, "src/data/sidebar.ts"),
+  path.join(root, "src/data/site-map.mjs"),
+  path.join(root, "public/llms.txt"),
+  path.join(root, "public/llms-full.txt"),
+  path.join(root, "public/agent-manifest.json"),
+  path.join(root, "public/robots.txt"),
   ...walkMarkdown(docsDir),
 ].filter((p) => fs.existsSync(p));
 

@@ -25,6 +25,10 @@ function walkContentFiles(dir, out = []) {
 
 const markdownFiles = walkContentFiles(docsDir);
 
+if (markdownFiles.length < 54) {
+  errors.push(`Expected at least 54 Starlight markdown files in src/content/docs/, found ${markdownFiles.length}`);
+}
+
 // 1. Verify Synced App Commit header in EN & RU roadmaps
 for (const rel of ["src/content/docs/guide/roadmap.md", "src/content/docs/ru/guide/roadmap.md"]) {
   const txt = readText(rel);
@@ -61,6 +65,7 @@ const scanFiles = [
   path.join(root, "README.md"),
   path.join(root, "astro.config.mjs"),
   path.join(root, "src/data/sidebar.ts"),
+  path.join(root, "src/data/site-map.mjs"),
   path.join(root, "src/routeData.ts"),
   path.join(root, "src/styles/labour-docs.css"),
   ...markdownFiles,
@@ -266,10 +271,10 @@ for (const asset of requiredAssets) {
 
 // 9. Verify public/llms.txt, llms-full.txt, and agent-manifest.json match auto-generated output
 if (readText("public/llms.txt") !== buildLlmsTxt()) {
-  errors.push("public/llms.txt: out of sync with docs/.vitepress/site-map.mjs or Starlight page descriptions (run 'npm run docs:llms')");
+  errors.push("public/llms.txt: out of sync with src/data/site-map.mjs or Starlight page descriptions (run 'npm run docs:llms')");
 }
 if (readText("public/llms-full.txt") !== buildLlmsFullTxt()) {
-  errors.push("public/llms-full.txt: out of sync with docs/.vitepress/site-map.mjs or Starlight EN docs content (run 'npm run docs:llms')");
+  errors.push("public/llms-full.txt: out of sync with src/data/site-map.mjs or Starlight EN docs content (run 'npm run docs:llms')");
 }
 if (!fs.existsSync(path.join(root, "public/agent-manifest.json")) || readText("public/agent-manifest.json") !== buildAgentManifest()) {
   errors.push("public/agent-manifest.json: missing or out of sync with scripts/generate-llms.mjs (run 'npm run docs:llms')");

@@ -11,7 +11,7 @@ import {
   OLMSP_REPO_URL,
   SITE_URL,
   SUPPORT_URL,
-} from "../docs/.vitepress/site-map.mjs";
+} from "../src/data/site-map.mjs";
 
 const root = process.cwd();
 const starlightDocsDir = path.join(root, "src/content/docs");
