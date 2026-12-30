@@ -35,7 +35,15 @@ td,
   font-variant-numeric: tabular-nums;
 }
 
-/* Hero gradient & tagline parity with labour-docs */
+/* Hero gradient, compact 2-line headline, single-row CTAs & above-the-fold CardGrid */
+.hero {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) !important;
+}
+
+.hero > .stack {
+  max-width: 64rem;
+}
+
 .hero h1[data-page-title],
 .hero h1 {
   background-image: var(--ll-hero-gradient);
@@ -43,10 +51,27 @@ td,
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  font-size: clamp(1.625rem, 2.7vw, 2.45rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  max-width: 62rem;
 }
 
 .hero .tagline {
-  max-width: 640px;
+  max-width: 44rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+}
+
+@media (min-width: 50rem) {
+  .hero .actions {
+    gap: 0.75rem;
+  }
+
+  .hero .actions .sl-link-button {
+    padding: 0.625rem 1.125rem;
+    font-size: 0.9375rem;
+  }
 }
 
 /* Responsive tables matching docs/.vitepress/theme/custom.css */
@@ -68,6 +93,10 @@ td,
 .sl-markdown-content table th,
 .sl-markdown-content table td {
   vertical-align: top;
+}
+
+.sl-markdown-content table td code {
+  white-space: nowrap;
 }
 
 /* High-visibility keyboard focus in both Light and Dark themes */

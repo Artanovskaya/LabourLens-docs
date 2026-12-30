@@ -222,14 +222,14 @@ const shouldRenderSearch =
     }
   }
 
-  /* Wide desktop (>= 80rem, including 1440px): full Starlight search pill + comfortable spacing */
+  /* Wide desktop (>= 80rem, including 1440px): full Starlight search pill + untruncated EN/RU selects */
   @media (min-width: 80rem) {
     .ll-header {
-      gap: 1rem;
+      gap: 0.625rem;
     }
 
     .ll-top-nav-list {
-      gap: 0.875rem;
+      gap: 0.5rem;
     }
 
     .ll-top-nav-link,
@@ -239,11 +239,17 @@ const shouldRenderSearch =
     }
 
     .ll-search-wrap :global(button[data-open-modal]) {
-      width: 11.5rem;
+      width: 9rem;
     }
 
     .right-group {
-      gap: 0.875rem;
+      gap: 0.5rem;
+    }
+
+    .right-group :global(starlight-theme-select select),
+    .right-group :global(starlight-lang-select select) {
+      width: auto;
+      max-width: none;
     }
   }
 
