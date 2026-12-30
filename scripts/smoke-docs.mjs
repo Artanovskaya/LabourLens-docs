@@ -169,6 +169,9 @@ try {
       if (!body.includes('name="labourlens-locale"')) {
         failures.push(`${p}: missing labourlens-locale Pagefind filter meta tag`);
       }
+      if (body.includes('/favicon.svg')) {
+        failures.push(`${p}: broken Starlight default /favicon.svg reference found (set starlight({ favicon: '/favicon.ico' }))`);
+      }
     }
 
     if (p.startsWith("/ru")) {

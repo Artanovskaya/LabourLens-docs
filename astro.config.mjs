@@ -51,6 +51,7 @@ export default defineConfig({
     ruRootOptionBPrePagefind(),
     starlight({
       title: 'LabourLens Docs',
+      favicon: '/favicon.ico',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
